@@ -1,0 +1,349 @@
+{
+  "ok": true,
+  "n_checks": 57,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "pressure_schema",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "pressure_rows",
+      "ok": true,
+      "detail": "rows=21 required>=1",
+      "severity": "error"
+    },
+    {
+      "name": "unscorable rows have NaN score (nothing imputed)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "signal vocabulary",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "csv counts == run_summary signal_counts",
+      "ok": true,
+      "detail": "{'WARNING': 0, 'WATCH': 8, 'EASING': 12, 'INSUFFICIENT DATA': 1}",
+      "severity": "error"
+    },
+    {
+      "name": "run_summary 'signals' list matches csv",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "EASING base-effect count == EASING & mom>0",
+      "ok": true,
+      "detail": "2",
+      "severity": "error"
+    },
+    {
+      "name": "PDF caption count line",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF section headers carry the same counts",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF group-size line sums to total",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF table footnote counts",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF table row counts per signal match",
+      "ok": true,
+      "detail": "table rows W0 Wt8 E12 (base 2) none1 total21",
+      "severity": "error"
+    },
+    {
+      "name": "PDF KPI tile text present (month-to-date banner + counts)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "every table row's MoM and score equal the CSV",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "PDF has charts and expected pages",
+      "ok": true,
+      "detail": "7 pages",
+      "severity": "error"
+    },
+    {
+      "name": "PDF embeds 2 chart images",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF text: no 'nan'/'None' artifacts",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "PDF: no High/Medium/Low confidence tiers shown; 'guaranteed' only appears negated",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "MoM, YoY and state counts recomputed from raw state rows match",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "CPI YoY per row equals the raw MoSPI pull",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "unscorable rows have NaN score (nothing imputed)",
+      "ok": true,
+      "detail": "['Wheat atta']",
+      "severity": "error"
+    },
+    {
+      "name": "rows with missing inputs have no trailing/speed metrics invented (Wheat atta)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history store holds closed months only (no month-to-date)",
+      "ok": true,
+      "detail": "max stored=202611 < 202612",
+      "severity": "error"
+    },
+    {
+      "name": "stored closed months equal this run's live pull",
+      "ok": true,
+      "detail": "147 rows compared",
+      "severity": "error"
+    },
+    {
+      "name": "pressure_score == weight*(0.5*mom+0.5*accel)",
+      "ok": true,
+      "detail": "max abs diff 0.0000",
+      "severity": "error"
+    },
+    {
+      "name": "easing_but_rising fires exactly on EASING & MoM>0",
+      "ok": true,
+      "detail": "['Garlic', 'Mustard oil']",
+      "severity": "error"
+    },
+    {
+      "name": "watch_but_falling fires exactly on WATCH & MoM<0",
+      "ok": true,
+      "detail": "['Tur/Arhar (whole)', 'Apple']",
+      "severity": "error"
+    },
+    {
+      "name": "every flagged row has a note and sub-label",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "signal values unchanged vocabulary (WARNING flip logic safe)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "trailing metrics + speed tags unchanged when data after as_of is truncated or replaced with garbage",
+      "ok": true,
+      "detail": "16 as-of/perturbation combos, leaks=[]",
+      "severity": "error"
+    },
+    {
+      "name": "live trailing window ends at the last PUBLISHED CPI month, not the month-to-date month",
+      "ok": true,
+      "detail": "2023-12..2026-11",
+      "severity": "error"
+    },
+    {
+      "name": "replayed signals reproduce the earlier backtest replay exactly (same code path, no hindsight)",
+      "ok": true,
+      "detail": "1974 rows",
+      "severity": "error"
+    },
+    {
+      "name": "min 24 observations enforced",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "OOS validation panel only pairs as_of with the NEXT month's outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "page 1 has a low-coverage caution naming every thin WARNING/WATCH item",
+      "ok": true,
+      "detail": "['Chana dal']",
+      "severity": "error"
+    },
+    {
+      "name": "signal-section lines for thin WARNING/WATCH items carry a THIN COVERAGE tag",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "table marks thin WARNING/WATCH rows with a dagger",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "no negative-zero artifacts anywhere in the PDF text",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "no negative-zero in notes/CSV text fields",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "Apple (YoY-driven WATCH) reads as flat/not a price rise and shows 0.0, not -0.0",
+      "ok": true,
+      "detail": "WATCH is YoY-driven (YoY acceleration +3.1pp), not a current-month price rise: mandi price is flat this month (0.0% MoM)",
+      "severity": "error"
+    },
+    {
+      "name": "right chart x-limits leave 20% of data range of clear space beyond the extreme data labels (parameters in chart.py)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "value labels use point-offset padding (>=7pt) on both signs",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "early_warning: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)",
+      "ok": true,
+      "detail": "{'n_text_text': 0, 'n_text_bar': 0, 'n_ylabel': 0, 'n_title': 0, 'n_outside': 0}",
+      "severity": "error"
+    },
+    {
+      "name": "score_drivers: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)",
+      "ok": true,
+      "detail": "{'n_text_text': 0, 'n_text_bar': 0, 'n_ylabel': 0, 'n_title': 0, 'n_outside': 0}",
+      "severity": "error"
+    },
+    {
+      "name": "early_warning: >=25px clear gap between the subtitle lines and the plot titles",
+      "ok": true,
+      "detail": "29.4",
+      "severity": "error"
+    },
+    {
+      "name": "score_drivers: >=20px clear gap between subtitle lines and plot",
+      "ok": true,
+      "detail": "25.7",
+      "severity": "error"
+    },
+    {
+      "name": "overlap detector self-test flags a deliberately overlapping figure",
+      "ok": true,
+      "detail": "text_text=1 text_bar=3",
+      "severity": "error"
+    },
+    {
+      "name": "score_drivers.png is opaque RGB (no alpha/soft-mask layer)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "score_drivers: widest label is Tur/Arhar (whole) * and >=30px whitespace sits to its left in the PNG",
+      "ok": true,
+      "detail": "leftmost label='Tur/Arhar (whole)', first dark px column=48",
+      "severity": "error"
+    },
+    {
+      "name": "PDF chart images carry no soft-mask layer",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "no '1 states' anywhere; Wheat atta reads '1 state'",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "every 'N state(s)' phrase is correctly pluralised",
+      "ok": true,
+      "detail": "23 phrases",
+      "severity": "error"
+    },
+    {
+      "name": "early_warning.png: nothing touches the image edges (no clipping)",
+      "ok": true,
+      "detail": "edge min px=255",
+      "severity": "error"
+    },
+    {
+      "name": "score_drivers.png: nothing touches the image edges (no clipping)",
+      "ok": true,
+      "detail": "edge min px=255",
+      "severity": "error"
+    },
+    {
+      "name": "HTML report has jump nav, search, and freshness section",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "HTML uses tabular numerals",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "client PDF carries adapted/derived licence footer",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    }
+  ]
+}
