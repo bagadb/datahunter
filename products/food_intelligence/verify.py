@@ -27,6 +27,24 @@ def _pdf_pages(pdf: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
+def pressure_formula_max_diff(df: pd.DataFrame) -> float:
+    """Max abs diff of pressure_score vs weight*(0.5*mom+0.5*accel) on aligned scored rows."""
+    scored = df.dropna(subset=["pressure_score", "cpi_weight_pct", "mandi_mom_pct", "yoy_accel_pp"])
+    if scored.empty:
+        return 0.0
+    calc = scored.cpi_weight_pct * (0.5 * scored.mandi_mom_pct + 0.5 * scored.yoy_accel_pp)
+    return float(np.nanmax(np.abs(calc - scored.pressure_score)))
+
+
+def pressure_formula_ok(df: pd.DataFrame, atol: float = 0.01) -> tuple[bool, float]:
+    diff = pressure_formula_max_diff(df)
+    scored = df.dropna(subset=["pressure_score", "cpi_weight_pct", "mandi_mom_pct", "yoy_accel_pp"])
+    if scored.empty:
+        return True, diff
+    calc = scored.cpi_weight_pct * (0.5 * scored.mandi_mom_pct + 0.5 * scored.yoy_accel_pp)
+    return bool(np.allclose(calc, scored.pressure_score, atol=atol)), diff
+
+
 def run_checks(ctx, analysis) -> list[CheckResult]:
     res: list[CheckResult] = []
 
@@ -132,9 +150,11 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     chk("history store holds closed months only (no month-to-date)", nat_h.ym.max() < cur_ym, f"max stored={nat_h.ym.max()} < {cur_ym}")
     mrg = nat_live[nat_live.ym < cur_ym].merge(nat_h, on=["label", "ym"], suffixes=("", "_h"))
     chk("stored closed months equal this run's live pull", np.allclose(mrg.price, mrg.price_h, equal_nan=True) and len(mrg) > 20, f"{len(mrg)} rows compared")
-    calc = df.cpi_weight_pct * (0.5 * df.mandi_mom_pct + 0.5 * df.yoy_accel_pp)
-    chk("pressure_score == weight*(0.5*mom+0.5*accel)", np.allclose(calc.dropna(), df.pressure_score.dropna(), atol=0.01),
-        f"max abs diff {np.nanmax(abs(calc - df.pressure_score)):.4f}")
+    formula_df = analysis.get("table")
+    if formula_df is None or getattr(formula_df, "empty", True):
+        formula_df = df
+    formula_ok, formula_diff = pressure_formula_ok(formula_df, atol=0.01)
+    chk("pressure_score == weight*(0.5*mom+0.5*accel)", formula_ok, f"max abs diff {formula_diff:.4f}")
 
     exp_e = (df.signal == "EASING") & (df.mandi_mom_pct > 0)
     exp_w = (df.signal == "WATCH") & (df.mandi_mom_pct < 0)

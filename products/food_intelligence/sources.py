@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 import os
+import random
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -16,6 +17,17 @@ from engine.ingestion.http import FetchError
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
+PACE_MIN_S = 0.25
+PACE_MAX_S = 0.5
+
+
+def pace_live_source(http, base_s: float = 0.0) -> float:
+    """Jitter live Agmarknet / data.gov.in calls to reduce HTTP 429s."""
+    if getattr(http, "fixtures", None) is not None:
+        return 0.0
+    delay = float(base_s) + random.uniform(PACE_MIN_S, PACE_MAX_S)
+    time.sleep(delay)
+    return delay
 
 
 def commodities_from_config(cfg: dict) -> list[tuple]:
@@ -77,8 +89,8 @@ def fetch_agmarknet(http, cfg, commodities, months, status, workers=3, polite=Tr
 
     def work(job):
         (label, cid, _, _), y, m = job
-        if polite and http.fixtures is None:
-            time.sleep(0.3)
+        if polite:
+            pace_live_source(http)
         try:
             sdf, avg = agmarknet_month(http, cfg, cid, y, m)
             return label, y, m, sdf, avg, None
@@ -124,8 +136,8 @@ def fetch_datagovin_snapshot(http, cfg, commodities, status, polite=True):
             })
         except Exception as e:  # noqa: BLE001
             errors.append(f"{label}: {e}")
-        if polite and http.fixtures is None:
-            time.sleep(1.5)
+        if polite:
+            pace_live_source(http, base_s=1.5)
     status["data_gov_in"] = {
         "endpoint": cfg["sources"]["datagovin_resource"],
         "key": "public sample key (10 rows/call)" if using_sample else "DATAGOVIN_API_KEY",

@@ -4,7 +4,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from engine.paths import ROOT
 from products.food_intelligence import analysis_core as analysis
+
+BUNDLED_FIXTURES = ROOT / "tests" / "fixtures" / "food_intelligence"
+HISTORY_FILES = ("mandi_history_national.csv", "cpi_panel_spliced.csv")
+HISTORY_EXTRAS = ("replayed_signals.csv", "trailing_oos_panel.csv")
 
 DUP_ITEMS = {"Wheat atta"}
 WINDOW = 36
@@ -36,29 +41,131 @@ def load_store(hist: Path):
     cpi_path = hist / "cpi_panel_spliced.csv"
     if not nat_path.exists() or not cpi_path.exists():
         return pd.DataFrame(), pd.DataFrame()
-    return pd.read_csv(nat_path), pd.read_csv(cpi_path)
+    nat = pd.read_csv(nat_path)
+    cpi = pd.read_csv(cpi_path)
+    if len(nat) and "ym" not in nat.columns and {"year", "month"} <= set(nat.columns):
+        nat["ym"] = nat.year * 100 + nat.month
+    return nat, cpi
+
+
+def _ym_values(df: pd.DataFrame) -> set[int]:
+    if df is None or df.empty:
+        return set()
+    if "ym" in df.columns:
+        return {int(v) for v in df["ym"].dropna().tolist()}
+    if {"year", "month"} <= set(df.columns):
+        return {int(y) * 100 + int(m) for y, m in zip(df["year"], df["month"])}
+    return set()
+
+
+def history_month_count(nat_h: pd.DataFrame, cpi_h: pd.DataFrame | None = None) -> int:
+    months = _ym_values(nat_h)
+    if cpi_h is not None and len(cpi_h):
+        cpi_months = _ym_values(cpi_h)
+        if cpi_months:
+            months &= cpi_months
+    return len(months)
+
+
+def bundled_history_dir() -> Path:
+    return BUNDLED_FIXTURES
+
+
+def _merge_history_csv(dst: Path, src: Path, keys: list[str]) -> None:
+    incoming = pd.read_csv(src)
+    if not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+        return
+    existing = pd.read_csv(dst)
+    if existing.empty:
+        dst.write_bytes(src.read_bytes())
+        return
+    for col in keys:
+        if col not in existing.columns or col not in incoming.columns:
+            dst.write_bytes(src.read_bytes())
+            return
+    have = set(zip(*(existing[k] for k in keys)))
+    missing = incoming[[tuple(row) not in have for row in incoming[keys].itertuples(index=False, name=None)]]
+    if missing.empty:
+        return
+    merged = pd.concat([existing, missing], ignore_index=True)
+    merged.to_csv(dst, index=False)
 
 
 def seed_store_from_fixtures(hist: Path, fixtures: Path | None):
     hist.mkdir(parents=True, exist_ok=True)
     if fixtures is None:
         return
-    for name in ("mandi_history_national.csv", "cpi_panel_spliced.csv"):
+    for name in HISTORY_FILES:
         src = Path(fixtures) / "history" / name
         dst = hist / name
         if src.exists() and not dst.exists():
             dst.write_bytes(src.read_bytes())
-    for extra in ("replayed_signals.csv", "trailing_oos_panel.csv"):
+    for extra in HISTORY_EXTRAS:
         src = Path(fixtures) / "history" / extra
         dst = hist / extra
         if src.exists() and not dst.exists():
             dst.write_bytes(src.read_bytes())
 
 
+def ensure_history_store(hist: Path, fixtures: Path | None = None, min_months: int = MIN_PAIRS) -> dict:
+    """Seed the bundled historical baseline when the local store is short.
+
+    Live GitHub Actions runners start with an empty gitignored ``data/`` dir.
+    Offline fixture runs still seed from the provided fixture pack. Existing
+    rows win over the baseline so a later live overlay can replace recent months.
+    """
+    hist.mkdir(parents=True, exist_ok=True)
+    baseline = Path(fixtures) if fixtures is not None else BUNDLED_FIXTURES
+    nat_h, cpi_h = load_store(hist)
+    months_before = history_month_count(nat_h, cpi_h)
+    seeded = False
+    if months_before < min_months:
+        history_src = baseline / "history"
+        key_map = {
+            "mandi_history_national.csv": ["label", "year", "month"],
+            "cpi_panel_spliced.csv": ["commodity", "ym"],
+        }
+        for name in HISTORY_FILES:
+            src = history_src / name
+            dst = hist / name
+            if src.exists():
+                _merge_history_csv(dst, src, key_map[name])
+                seeded = True
+        for extra in HISTORY_EXTRAS:
+            src = history_src / extra
+            dst = hist / extra
+            if src.exists() and not dst.exists():
+                dst.write_bytes(src.read_bytes())
+        nat_h, cpi_h = load_store(hist)
+    months_after = history_month_count(nat_h, cpi_h)
+    source = "offline_fixtures" if fixtures is not None else "bundled_historical_baseline"
+    meta = {
+        "seeded": seeded,
+        "history_baseline": source if seeded or months_before < min_months else "local_store",
+        "baseline_dir": str(baseline),
+        "months_before_seed": months_before,
+        "months_after_seed": months_after,
+        "min_months": min_months,
+        "live_overlay": False,
+    }
+    if seeded:
+        print(
+            f"History store seeded from {source}: {months_before} -> {months_after} months "
+            f"(min {min_months})",
+            flush=True,
+        )
+    return meta
+
+
 def update_store(hist: Path, nat_h, cpi_h, nat_live, cpi_live, cur_ym):
     if nat_h is None or nat_h.empty:
         nat_h = pd.DataFrame(columns=["label", "year", "month", "price", "price_prev_month", "price_prev_year",
                                       "mandi_mom_pct", "mandi_yoy_pct", "n_states_mom", "n_states_yoy", "ym"])
+    elif "ym" not in nat_h.columns and {"year", "month"} <= set(nat_h.columns):
+        nat_h = nat_h.copy()
+        nat_h["ym"] = nat_h.year * 100 + nat_h.month
     if cpi_h is None or cpi_h.empty:
         cpi_h = pd.DataFrame(columns=["ym", "commodity", "idx24", "off_yoy24", "mom24", "yoy24", "cpi_mom", "cpi_yoy"])
     if nat_live is not None and len(nat_live):
@@ -81,8 +188,7 @@ def update_store(hist: Path, nat_h, cpi_h, nat_live, cpi_live, cur_ym):
             have = cpi_h[cpi_h.commodity == label].set_index("ym") if len(cpi_h) else pd.DataFrame()
             infl = g.set_index("ym")["inflation"]
             for v in sorted(idx.index):
-                if len(have) and v in have.index and pd.notna(have.cpi_mom.get(v) if "cpi_mom" in have.columns else np.nan):
-                    continue
+                # Live CPI always wins for months present in this pull.
                 pv = prev(v)
                 p_idx = idx.get(pv, have.idx24.get(pv, np.nan) if len(have) and "idx24" in have.columns else np.nan)
                 mom = (idx[v] / p_idx - 1) * 100 if pd.notna(p_idx) and p_idx else np.nan

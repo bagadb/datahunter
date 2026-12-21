@@ -28,6 +28,7 @@ def e2e_run(tmp_path_factory):
 def test_e2e_outputs_and_checks(e2e_run):
     work, proc = e2e_run
     assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
+    assert "Commentary source:" in (proc.stdout + proc.stderr)
     out = work / "output" / "food_intelligence" / "2026-12-21"
     for name in (
         "pressure_scores.csv", "mandi_national.csv", "mandi_states.csv", "cpi_items.csv",

@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from engine.approval import APPROVED, approved_fields, pending_fields
+from engine.llm.adapter import commentary_source_label
 from engine.paths import ROOT
 from engine.portal.build import build_portal
 
@@ -153,8 +154,16 @@ def build_pr_body(workdir: Path, run_date: str) -> str:
     return "\n".join(lines)
 
 
+def _product_commentary_label(summary: dict) -> str:
+    source = summary.get("commentary_source")
+    if source:
+        return commentary_source_label(str(source), summary.get("commentary_detail"))
+    return "n/a"
+
+
 def run_products(workdir: Path, run_date: str, offline: bool) -> None:
     python = sys.executable
+    failures: list[str] = []
     for product in PRODUCTS:
         cmd = [
             python, "-m", "engine.run",
@@ -166,8 +175,15 @@ def run_products(workdir: Path, run_date: str, offline: bool) -> None:
         if offline:
             cmd += ["--offline-fixtures", str(FIXTURES[product])]
         proc = subprocess.run(cmd, cwd=ROOT, text=True)
+        summary = _read_json(workdir / "output" / product / run_date / "run_summary.json")
+        label = _product_commentary_label(summary)
+        status = summary.get("generation_status") or f"exit_{proc.returncode}"
+        print(f"{product} commentary_source: {label}", flush=True)
+        print(f"{product} generation_status: {status}", flush=True)
         if proc.returncode != 0:
-            raise SystemExit(f"{product} run failed with status {proc.returncode}")
+            failures.append(f"{product} run failed with status {proc.returncode}")
+    if failures:
+        raise SystemExit("product runs failed: " + "; ".join(failures))
     stamp_approval(workdir, run_date, pending_fields())
     index = build_portal(workdir, workdir / "site", cname="datahunter.shreyasl.work")
     if not index.exists() or not (workdir / "site" / "bts" / "evidence.json").exists():

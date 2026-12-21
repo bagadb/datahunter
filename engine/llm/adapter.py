@@ -142,6 +142,26 @@ def llm_configured(cfg: dict[str, str] | None = None) -> bool:
     return bool(cfg.get("api_key"))
 
 
+def commentary_source_label(
+    source: str | None,
+    detail: str | None = None,
+    model: str | None = None,
+) -> str:
+    """Human-readable commentary source for logs and run summaries."""
+    text = (source or "").strip()
+    if text.startswith("llm"):
+        if "(" in text:
+            return text
+        resolved = (model or llm_config().get("model") or DEFAULT_KAGGLE_MODEL).strip()
+        return f"llm ({resolved})"
+    if text.startswith("fallback:"):
+        return text
+    reason = (detail or text or "deterministic fallback").strip()
+    if reason.lower().startswith("fallback"):
+        reason = reason.split(":", 1)[-1].strip() or "deterministic fallback"
+    return f"fallback: {reason}"
+
+
 def _product_kind(evidence: dict) -> str:
     product = str(evidence.get("product") or "")
     if product == "trade_intelligence" or "pulse_index" in evidence or evidence.get("ports"):
