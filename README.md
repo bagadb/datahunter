@@ -51,9 +51,12 @@ Outputs land in `output/<product>/<YYYY-MM-DD>/` and are copied to `output/<prod
 | Variable | Purpose |
 |---|---|
 | `DATAGOVIN_API_KEY` | Optional personal data.gov.in key. Sample key is used if unset. |
-| `LLM_API_KEY` | Optional OpenAI-compatible key. If unset, commentary falls back to a deterministic summary. |
-| `LLM_BASE_URL` | Default `https://api.openai.com/v1` |
-| `LLM_MODEL` | Default `gpt-4o-mini` |
+| `DATAHUNTER_LLM_BASE_URL` | Hosted Kaggle OpenAI-compatible vLLM endpoint, e.g. `https://rasping-retry-caboose.ngrok-free.dev/v1`. |
+| `DATAHUNTER_LLM_API_KEY` | Key for the hosted Kaggle endpoint. |
+| `DATAHUNTER_LLM_MODEL` | Default `kaggle-llm` (serving `Qwen/Qwen3-8B-AWQ`). |
+| `LLM_API_KEY` | Legacy alias. If unset and no Kaggle URL is set, commentary falls back to a deterministic summary. |
+| `LLM_BASE_URL` | Legacy alias. Default `https://api.openai.com/v1` |
+| `LLM_MODEL` | Legacy alias. Default `gpt-4o-mini` |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Cloudflare R2 sync. If any is unset, storage stays local. |
 | `R2_ENDPOINT` | Optional custom S3 endpoint |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO` | Email alerts. No-op if unset. |
@@ -120,7 +123,15 @@ Type: CNAME    Host: datahunter    Value: <project>.pages.dev    TTL: Automatic
 
 Use the `*.pages.dev` hostname Cloudflare shows for the project. The apex domain `shreyasl.work` stays on Namecheap DNS.
 
-`.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. If a live product run fails, that workflow falls back to the offline fixtures for the failed product so the portal still publishes.
+`.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. On `master` it publishes pre-built outputs when they are present, otherwise it rebuilds from the offline fixtures.
+
+Live daily runs belong on the OCI Always Free VM:
+
+```bash
+scripts/oci_daily_run.sh
+```
+
+That script runs both products, asks the hosted Kaggle LLM for a grounded catchy headline and layman summary, builds the portal and `/bts/` bundle, then opens a dated `reports/YYYY-MM-DD` pull request. It does not push to `master`. Merge the pull request after review to publish `datahunter.shreyasl.work`.
 
 ## Schedule
 
@@ -135,3 +146,5 @@ Use the `*.pages.dev` hostname Cloudflare shows for the project. The apex domain
 5. Validation runs before a successful publish. Missing values are `n/a`.
 6. Every report records run date, freshness, git SHA, code version, and generation status.
 7. `--mode client` writes the commercial PDF and CSV pack. `--mode personal` writes Markdown, HTML, and exploratory outputs. `--mode both` writes all of them.
+8. The LLM never invents numbers. Every report carries a grounded `catchy_headline` and `layman_summary`.
+9. Fresh runs start as `pending_review`. Publishing to the live portal waits for a human merge.

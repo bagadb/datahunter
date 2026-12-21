@@ -9,6 +9,7 @@ import zipfile
 from datetime import date, datetime
 from pathlib import Path
 
+from engine.approval import normalize as approval_fields
 from engine.portal.evidence import build_evidence
 from engine.product import list_products, load_config
 
@@ -177,6 +178,8 @@ nav.jump {{ top: 52px !important; }}
 def _card(product: str, cfg: dict, run_date: str | None, summary: dict, base: str) -> str:
     title = cfg.get("name") or product
     blurb = PRODUCT_BLURB.get(product) or cfg.get("description") or ""
+    headline = summary.get("catchy_headline") or ""
+    approval = approval_fields(summary)
     badge, klass = _freshness(run_date, summary)
     kpis = "".join(
         f'<div class="kpi"><b>{_esc(val)}</b><span>{_esc(label)}</span></div>'
@@ -200,10 +203,12 @@ def _card(product: str, cfg: dict, run_date: str | None, summary: dict, base: st
         <div>
           <div class="kicker">{_esc(cfg.get('short_name') or product)}</div>
           <h2>{_esc(title)}</h2>
+          {f'<p class="catchy">{_esc(headline)}</p>' if headline else ''}
         </div>
         <span class="pill {klass}">{_esc(badge)}</span>
       </div>
       <p class="blurb">{_esc(blurb)}</p>
+      <div class="meta">Review <b>{_esc(approval['approval_status'].replace('_', ' '))}</b></div>
       <div class="meta">Latest run <b class="num">{_esc(date_txt)}</b></div>
       <div class="kpis">{kpis}</div>
       <div class="pills">{pills}</div>
@@ -243,6 +248,7 @@ main {{ padding:28px 0 72px; }}
 .card-top {{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }}
 .kicker {{ letter-spacing:.12em; text-transform:uppercase; font-size:11px; color:var(--muted); }}
 h2 {{ font-family:"IBM Plex Serif", Georgia, serif; font-size:24px; line-height:1.18; margin:6px 0 0; }}
+.catchy {{ font-family:"IBM Plex Serif", Georgia, serif; font-size:16px; line-height:1.35; color:#1f2933; margin:8px 0 0; }}
 .blurb {{ color:#3d4450; line-height:1.45; margin:12px 0; }}
 .meta {{ color:var(--muted); font-size:13px; }}
 .kpis {{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 12px; }}

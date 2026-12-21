@@ -1,15 +1,22 @@
 """Optional OpenAI-compatible commentary adapter.
 
 Python computes every metric. The LLM may only write grounded interpretation
-that references those values. When LLM_API_KEY is unset, a deterministic
-fallback is used. Fabricated numbers fail closed to the fallback.
+that references those values. When no LLM endpoint is configured, a
+deterministic fallback is used. Fabricated numbers fail closed to the fallback.
+
+Hosted Kaggle / vLLM wiring (preferred):
+  DATAHUNTER_LLM_BASE_URL  e.g. https://rasping-retry-caboose.ngrok-free.dev/v1
+  DATAHUNTER_LLM_API_KEY
+  DATAHUNTER_LLM_MODEL     default kaggle-llm (Qwen/Qwen3-8B-AWQ)
+
+Legacy aliases LLM_API_KEY, LLM_BASE_URL and LLM_MODEL still work.
 """
 from __future__ import annotations
 
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Any
 
 import requests
@@ -17,6 +24,13 @@ import requests
 from engine.analytics.helpers import json_safe
 
 NUMBER_RE = re.compile(r"(?<![A-Za-z])[-+]?\d+(?:\.\d+)?")
+THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+JSON_RE = re.compile(r"\{.*\}", re.DOTALL)
+SENTENCE_RE = re.compile(r"[^.!?]+[.!?]+")
+
+DEFAULT_KAGGLE_MODEL = "kaggle-llm"
+DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
+DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
 
 
 @dataclass
@@ -25,6 +39,11 @@ class CommentaryResult:
     source: str  # llm | fallback
     grounded: bool
     detail: str = ""
+    catchy_headline: str = ""
+    layman_summary: str = ""
+
+    def as_dict(self) -> dict[str, Any]:
+        return asdict(self)
 
 
 def _collect_numbers(obj: Any, out: set[str]) -> None:
@@ -82,15 +101,179 @@ def fabricated_numbers(text: str, evidence: dict) -> list[str]:
     return bad
 
 
-def fallback_commentary(evidence: dict) -> str:
+def word_count(text: str) -> int:
+    return len([w for w in re.split(r"\s+", (text or "").strip()) if w])
+
+
+def sentence_count(text: str) -> int:
+    bits = SENTENCE_RE.findall((text or "").strip())
+    if bits:
+        return len(bits)
+    return 1 if (text or "").strip() else 0
+
+
+def llm_config() -> dict[str, str]:
+    """Resolve hosted Kaggle vars first, then legacy LLM_* aliases."""
+    kaggle_base = os.environ.get("DATAHUNTER_LLM_BASE_URL", "").strip()
+    legacy_base = os.environ.get("LLM_BASE_URL", "").strip()
+    base = (kaggle_base or legacy_base or DEFAULT_OPENAI_BASE).rstrip("/")
+    api_key = (
+        os.environ.get("DATAHUNTER_LLM_API_KEY", "").strip()
+        or os.environ.get("LLM_API_KEY", "").strip()
+    )
+    model = os.environ.get("DATAHUNTER_LLM_MODEL", "").strip()
+    if not model:
+        if kaggle_base:
+            model = DEFAULT_KAGGLE_MODEL
+        else:
+            model = os.environ.get("LLM_MODEL", "").strip() or DEFAULT_OPENAI_MODEL
+    return {
+        "base_url": base,
+        "api_key": api_key,
+        "model": model,
+        "kaggle": "1" if kaggle_base else "",
+    }
+
+
+def llm_configured(cfg: dict[str, str] | None = None) -> bool:
+    cfg = cfg or llm_config()
+    if cfg.get("kaggle"):
+        return True
+    return bool(cfg.get("api_key"))
+
+
+def _product_kind(evidence: dict) -> str:
+    product = str(evidence.get("product") or "")
+    if product == "trade_intelligence" or "pulse_index" in evidence or evidence.get("ports"):
+        return "trade_intelligence"
+    return "food_intelligence"
+
+
+def _food_bits(evidence: dict) -> dict[str, Any]:
     counts = evidence.get("signal_counts") or {}
+    top = evidence.get("top_signals") or []
+    leader = (top[0] or {}).get("commodity") if top else None
+    food = None
+    for row in evidence.get("cpi_headline") or []:
+        if row.get("code") == "01.1":
+            food = row.get("inflation")
+            break
+    return {
+        "warning": counts.get("WARNING", 0),
+        "watch": counts.get("WATCH", 0),
+        "easing": counts.get("EASING", 0),
+        "leader": leader or "Staple foods",
+        "food_inflation": food,
+        "partial": bool(evidence.get("mandi_latest_is_month_to_date")),
+        "mandi_month": evidence.get("mandi_latest_month") or "this month",
+    }
+
+
+def _trade_bits(evidence: dict) -> dict[str, Any]:
+    counts = evidence.get("counts") or {}
+    ports = evidence.get("ports") or []
+    congested = [p for p in ports if p.get("status") == "CONGESTED"]
+    elevated = [p for p in ports if p.get("status") == "ELEVATED"]
+    lead = congested[0] if congested else (elevated[0] if elevated else (ports[0] if ports else {}))
+    return {
+        "pulse": evidence.get("pulse_index"),
+        "congested": counts.get("CONGESTED", 0),
+        "elevated": counts.get("ELEVATED", 0),
+        "normal": counts.get("NORMAL", 0),
+        "missing": counts.get("n/a", 0),
+        "lead_port": lead.get("port") or "A major port",
+        "lead_status": lead.get("status") or "n/a",
+        "lead_anchorage": lead.get("anchorage"),
+        "lead_cargo": lead.get("cargo_t"),
+    }
+
+
+def fallback_headline(evidence: dict) -> str:
+    if _product_kind(evidence) == "trade_intelligence":
+        bits = _trade_bits(evidence)
+        pulse = bits["pulse"]
+        pulse_txt = "n/a" if pulse is None else str(pulse)
+        if bits["congested"]:
+            headline = f"{bits['lead_port']} is jammed and the pulse sits at {pulse_txt}"
+        elif bits["elevated"]:
+            headline = f"{bits['lead_port']} looks stretched and the pulse sits at {pulse_txt}"
+        else:
+            headline = f"Most ports look calm and the pulse sits at {pulse_txt}"
+    else:
+        bits = _food_bits(evidence)
+        if bits["warning"]:
+            headline = f"{bits['leader']} leads {bits['warning']} foods flashing a warning"
+        elif bits["watch"]:
+            headline = f"{bits['leader']} leads {bits['watch']} foods on a caution watch"
+        else:
+            headline = f"{bits['leader']} stays quiet as most food prices ease"
+    words = headline.split()
+    if len(words) > 12:
+        headline = " ".join(words[:12])
+    if len(headline.split()) < 6:
+        headline = headline + " in this brief"
+    return headline
+
+
+def fallback_layman(evidence: dict) -> str:
+    if _product_kind(evidence) == "trade_intelligence":
+        bits = _trade_bits(evidence)
+        pulse = bits["pulse"]
+        pulse_txt = "n/a" if pulse is None else str(pulse)
+        wait = bits["lead_anchorage"]
+        if bits["lead_status"] == "CONGESTED" and wait not in (None, "", "n/a"):
+            reason = f"{bits['lead_port']} looking jammed with {int(float(wait))} ships waiting"
+        elif bits["congested"] or bits["elevated"]:
+            reason = f"{bits['lead_port']} looking busy on the latest daily print"
+        else:
+            reason = "most scored ports still moving cargo without a long queue"
+        sentences = [
+            (
+                f"Port delays are likely to linger due to {reason}, and additionally this is going "
+                "to impact how quickly goods move through Indian harbours."
+            ),
+            f"The overall port score sits at {pulse_txt}.",
+        ]
+        if bits["missing"]:
+            sentences.append("One harbour could not be scored, so that gap stays blank rather than guessed.")
+        else:
+            sentences.append("Every scored harbour is shown as printed; missing numbers stay blank.")
+        return " ".join(sentences)
+
+    bits = _food_bits(evidence)
+    if bits["warning"]:
+        reason = f"{bits['warning']} foods flashing a warning, led by {bits['leader']}"
+        outlook = "Kitchen prices are likely to jump"
+    elif bits["watch"]:
+        reason = f"{bits['watch']} foods on a caution list, led by {bits['leader']}"
+        outlook = "Kitchen prices are likely to stay sticky"
+    else:
+        reason = f"most tracked foods cooling, with {bits['leader']} still the one to watch"
+        outlook = "Kitchen prices are likely to ease"
+    sentences = [
+        (
+            f"{outlook} due to {reason}, and additionally this is going to impact "
+            "what shoppers pay after the next official food inflation print."
+        )
+    ]
+    if bits["food_inflation"] is not None:
+        sentences.append(f"Official food inflation last came in at {bits['food_inflation']} percent.")
+    if bits["partial"]:
+            sentences.append("Wholesale prices this month are still a partial snapshot, so the picture can still move.")
+    else:
+        sentences.append("The latest wholesale month is closed, so this reading is the full-month picture.")
+    return " ".join(sentences)
+
+
+def fallback_commentary(evidence: dict) -> str:
+    counts = evidence.get("signal_counts") or evidence.get("counts") or {}
     headline = evidence.get("headline") or "Deterministic summary of this run."
     bits = [headline]
     if counts:
         bits.append(
             "Signals: "
             + ", ".join(f"{k} {v}" for k, v in counts.items() if k != "total")
-            + f" (total {counts.get('total', 'n/a')})."
+            + f" (total {counts.get('total', counts.get('ports', 'n/a'))})."
         )
     top = evidence.get("top_signals") or []
     if top:
@@ -101,46 +284,177 @@ def fallback_commentary(evidence: dict) -> str:
     return " ".join(bits)
 
 
-def generate_commentary(evidence: dict, timeout: int = 30) -> CommentaryResult:
-    api_key = os.environ.get("LLM_API_KEY", "").strip()
-    fallback = fallback_commentary(evidence)
-    if not api_key:
-        return CommentaryResult(text=fallback, source="fallback", grounded=True, detail="LLM_API_KEY unset")
+def fallback_narrative(evidence: dict) -> CommentaryResult:
+    return CommentaryResult(
+        text=fallback_commentary(evidence),
+        source="fallback",
+        grounded=True,
+        detail="deterministic fallback",
+        catchy_headline=fallback_headline(evidence),
+        layman_summary=fallback_layman(evidence),
+    )
 
-    base = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model = os.environ.get("LLM_MODEL", "gpt-4o-mini")
-    prompt = (
-        "You write a short grounded commentary for a research brief. "
-        "Use ONLY numbers that appear in the evidence JSON. Do not calculate, estimate, "
-        "or invent any figure. If a value is missing, say n/a. "
-        "Do not claim official endorsement.\n\nEVIDENCE:\n"
+
+def _strip_model_text(text: str) -> str:
+    cleaned = THINK_RE.sub("", text or "")
+    cleaned = cleaned.replace("```json", "").replace("```", "")
+    return cleaned.strip()
+
+
+def parse_narrative_payload(text: str) -> dict[str, str] | None:
+    cleaned = _strip_model_text(text)
+    candidates = [cleaned]
+    match = JSON_RE.search(cleaned)
+    if match:
+        candidates.append(match.group(0))
+    for blob in candidates:
+        try:
+            data = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(data, dict):
+            continue
+        headline = str(data.get("catchy_headline") or "").strip()
+        layman = str(data.get("layman_summary") or "").strip()
+        commentary = str(data.get("commentary") or data.get("text") or "").strip()
+        if headline and layman and commentary:
+            return {
+                "catchy_headline": headline,
+                "layman_summary": layman,
+                "commentary": commentary,
+            }
+    return None
+
+
+def narrative_issues(payload: dict[str, str], evidence: dict) -> list[str]:
+    issues = []
+    headline = payload.get("catchy_headline") or ""
+    layman = payload.get("layman_summary") or ""
+    commentary = payload.get("commentary") or ""
+    n_words = word_count(headline)
+    if n_words < 6 or n_words > 12:
+        issues.append(f"headline word count {n_words} outside 6-12")
+    n_sent = sentence_count(layman)
+    if n_sent < 2 or n_sent > 4:
+        issues.append(f"layman sentence count {n_sent} outside 2-4")
+    blob = " ".join([headline, layman, commentary])
+    bad = fabricated_numbers(blob, evidence)
+    if bad:
+        issues.append(f"ungrounded numbers: {bad[:8]}")
+    return issues
+
+
+def _request_headers(cfg: dict[str, str]) -> dict[str, str]:
+    headers = {"Content-Type": "application/json"}
+    key = cfg.get("api_key") or "kaggle-llm"
+    headers["Authorization"] = f"Bearer {key}"
+    if cfg.get("kaggle") or "ngrok" in (cfg.get("base_url") or ""):
+        headers["ngrok-skip-browser-warning"] = "true"
+        headers["User-Agent"] = "datahunter-report-factory"
+    return headers
+
+
+def _chat_payload(cfg: dict[str, str], prompt: str, json_mode: bool) -> dict[str, Any]:
+    body: dict[str, Any] = {
+        "model": cfg["model"],
+        "temperature": 0,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You write grounded narrative for a research brief. "
+                    "Python already computed every metric. Never invent, estimate, or calculate a number. "
+                    "Return JSON only with keys catchy_headline, layman_summary, commentary."
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+    }
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    if cfg.get("kaggle") or cfg.get("model") == DEFAULT_KAGGLE_MODEL:
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    return body
+
+
+def _call_llm(cfg: dict[str, str], prompt: str, timeout: int) -> str:
+    url = f"{cfg['base_url']}/chat/completions"
+    headers = _request_headers(cfg)
+    last_error: Exception | None = None
+    for json_mode in (True, False):
+        try:
+            response = requests.post(
+                url,
+                headers=headers,
+                json=_chat_payload(cfg, prompt, json_mode=json_mode),
+                timeout=timeout,
+            )
+            response.raise_for_status()
+            return str(response.json()["choices"][0]["message"]["content"])
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            continue
+    raise RuntimeError(str(last_error) if last_error else "LLM call failed")
+
+
+def _prompt(evidence: dict) -> str:
+    return (
+        "Write narrative for this research brief using ONLY numbers that appear in the evidence JSON. "
+        "Do not calculate, estimate, or invent any figure. If a value is missing, say n/a. "
+        "Do not claim official endorsement.\n\n"
+        "Return a JSON object with exactly these keys:\n"
+        "- catchy_headline: a punchy, memorable, slightly informal 6-12 word headline "
+        "summarizing the biggest takeaway.\n"
+        "- layman_summary: 2-4 crisp plain-English sentences for non-experts, zero jargon, "
+        "following the pattern: X is likely to happen due to Y reasons, and additionally X is "
+        "going to impact Z.\n"
+        "- commentary: a short grounded commentary paragraph for the technical reader.\n\n"
+        "EVIDENCE:\n"
         + json.dumps(json_safe(evidence), indent=2)
     )
-    try:
-        r = requests.post(
-            f"{base}/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "temperature": 0,
-                "messages": [
-                    {"role": "system", "content": "Grounded commentary only. Never invent numbers."},
-                    {"role": "user", "content": prompt},
-                ],
-            },
-            timeout=timeout,
-        )
-        r.raise_for_status()
-        text = r.json()["choices"][0]["message"]["content"].strip()
-    except Exception as exc:  # noqa: BLE001
-        return CommentaryResult(text=fallback, source="fallback", grounded=True, detail=f"LLM call failed: {exc}")
 
-    bad = fabricated_numbers(text, evidence)
-    if bad:
+
+def generate_commentary(evidence: dict, timeout: int | None = None) -> CommentaryResult:
+    fallback = fallback_narrative(evidence)
+    cfg = llm_config()
+    if not llm_configured(cfg):
+        fallback.detail = "LLM endpoint unset"
+        return fallback
+
+    wait = timeout if timeout is not None else (90 if cfg.get("kaggle") else 30)
+    try:
+        raw = _call_llm(cfg, _prompt(evidence), wait)
+    except Exception as exc:  # noqa: BLE001
+        fallback.detail = f"LLM call failed: {exc}"
+        return fallback
+
+    parsed = parse_narrative_payload(raw)
+    if not parsed:
+        # Accept a plain commentary paragraph from older prompts, but still fill headline/layman.
+        text = _strip_model_text(raw)
+        bad = fabricated_numbers(text, evidence)
+        if bad or not text:
+            fallback.detail = f"rejected ungrounded or empty LLM text: {bad[:8]}"
+            return fallback
+        fallback.detail = "LLM returned unstructured text; used deterministic headline and layman summary"
         return CommentaryResult(
-            text=fallback,
-            source="fallback",
+            text=text,
+            source="llm",
             grounded=True,
-            detail=f"rejected ungrounded numbers: {bad[:8]}",
+            detail=fallback.detail,
+            catchy_headline=fallback.catchy_headline,
+            layman_summary=fallback.layman_summary,
         )
-    return CommentaryResult(text=text, source="llm", grounded=True, detail="ok")
+
+    issues = narrative_issues(parsed, evidence)
+    if issues:
+        fallback.detail = "rejected LLM narrative: " + "; ".join(issues)
+        return fallback
+    return CommentaryResult(
+        text=parsed["commentary"],
+        source="llm",
+        grounded=True,
+        detail="ok",
+        catchy_headline=parsed["catchy_headline"],
+        layman_summary=parsed["layman_summary"],
+    )

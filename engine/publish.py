@@ -1,0 +1,235 @@
+"""OCI daily publish helper with a human approval gate.
+
+Runs both products, builds the static portal, then opens a dated GitHub
+pull request instead of pushing straight to master.
+
+    python -m engine.publish
+    python -m engine.publish --date 2026-12-21 --offline-fixtures
+    python -m engine.publish --stamp-approved --approved-by master-merge
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from engine.approval import APPROVED, approved_fields, pending_fields
+from engine.paths import ROOT
+from engine.portal.build import build_portal
+
+PRODUCTS = ("food_intelligence", "trade_intelligence")
+FIXTURES = {
+    "food_intelligence": ROOT / "tests" / "fixtures" / "food_intelligence",
+    "trade_intelligence": ROOT / "tests" / "fixtures" / "trade_intelligence",
+}
+
+
+def _run(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, check=check, text=True, capture_output=True)
+
+
+def _read_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())
+
+
+def _write_json(path: Path, payload: dict) -> None:
+    path.write_text(json.dumps(payload, indent=2, default=str) + "\n")
+
+
+def summary_paths(workdir: Path, product: str, run_date: str) -> list[Path]:
+    base = workdir / "output" / product
+    return [
+        base / run_date / "run_summary.json",
+        base / "latest" / "run_summary.json",
+        base / run_date / "csv_pack" / "run_summary.json",
+        base / "latest" / "csv_pack" / "run_summary.json",
+    ]
+
+
+def stamp_approval(workdir: Path, run_date: str, fields: dict) -> None:
+    for product in PRODUCTS:
+        paths = summary_paths(workdir, product, run_date)
+        latest = _read_json(workdir / "output" / product / "latest" / "run_summary.json")
+        latest_date = latest.get("run_date")
+        if latest_date and latest_date != run_date:
+            paths.extend(summary_paths(workdir, product, str(latest_date)))
+        seen = set()
+        for path in paths:
+            if path in seen or not path.exists():
+                continue
+            seen.add(path)
+            payload = _read_json(path)
+            payload.update(fields)
+            _write_json(path, payload)
+
+
+def freshness_summary(summary: dict) -> str:
+    rows = summary.get("freshness") or {}
+    if not rows:
+        return "n/a"
+    bits = []
+    for source, row in rows.items():
+        stamp = row.get("last_updated") or "n/a"
+        state = "ok" if row.get("ok") else "degraded"
+        bits.append(f"{source} {stamp} ({state})")
+    return "; ".join(bits)
+
+
+def validation_summary(summary: dict) -> str:
+    validation = summary.get("validation") or {}
+    status = summary.get("generation_status") or "n/a"
+    checks = validation.get("n_checks", "n/a")
+    failed = validation.get("n_failed", "n/a")
+    return f"{status}; {checks} checks, {failed} failed"
+
+
+def build_pr_body(workdir: Path, run_date: str) -> str:
+    lines = [
+        f"## Daily report review · {run_date}",
+        "",
+        "Human approval gate: merge this pull request only after reading each brief.",
+        "Nothing goes live on `datahunter.shreyasl.work` until this lands on `master`.",
+        "",
+    ]
+    for product in PRODUCTS:
+        summary = _read_json(workdir / "output" / product / run_date / "run_summary.json")
+        title = product.replace("_", " ")
+        lines += [
+            f"### {title}",
+            "",
+            f"**Catchy headline:** {summary.get('catchy_headline') or 'n/a'}",
+            "",
+            f"**Layman summary:** {summary.get('layman_summary') or 'n/a'}",
+            "",
+            f"**Validation:** {validation_summary(summary)}",
+            "",
+            f"**Freshness:** {freshness_summary(summary)}",
+            "",
+            f"**Approval status:** {summary.get('approval_status') or 'pending_review'}",
+            "",
+            f"**Commentary source:** {summary.get('commentary_source') or 'n/a'}",
+            "",
+        ]
+    lines += [
+        "Python computed every metric. Commentary is grounded in those metrics or a deterministic fallback.",
+        "Missing values stay n/a.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def run_products(workdir: Path, run_date: str, offline: bool) -> None:
+    python = sys.executable
+    for product in PRODUCTS:
+        cmd = [
+            python, "-m", "engine.run",
+            "--product", product,
+            "--mode", "both",
+            "--date", run_date,
+            "--workdir", str(workdir),
+        ]
+        if offline:
+            cmd += ["--offline-fixtures", str(FIXTURES[product])]
+        proc = subprocess.run(cmd, cwd=ROOT, text=True)
+        if proc.returncode != 0:
+            raise SystemExit(f"{product} run failed with status {proc.returncode}")
+    stamp_approval(workdir, run_date, pending_fields())
+    build_portal(workdir, workdir / "site", cname="datahunter.shreyasl.work")
+
+
+def _git(workdir: Path, args: list[str], check: bool = True) -> subprocess.CompletedProcess:
+    return _run(["git", *args], cwd=workdir, check=check)
+
+
+def open_review_pr(workdir: Path, run_date: str, dry_run: bool = False) -> str:
+    branch = f"reports/{run_date}"
+    body = build_pr_body(workdir, run_date)
+    body_path = workdir / "output" / f"pr_body_{run_date}.md"
+    body_path.parent.mkdir(parents=True, exist_ok=True)
+    body_path.write_text(body)
+    if dry_run:
+        return body
+
+    _git(workdir, ["checkout", "-B", branch])
+    _git(workdir, ["add", "-f", "output", "data_cache", "site"])
+    status = _git(workdir, ["status", "--porcelain"], check=False)
+    if status.stdout.strip():
+        _git(workdir, ["commit", "-m", f"Daily reports for {run_date} pending review"])
+    _git(workdir, ["push", "-u", "origin", branch])
+
+    title = f"Daily reports {run_date}: review before publish"
+    gh = _run(
+        ["gh", "pr", "create", "--base", "master", "--head", branch, "--title", title, "--body", body],
+        cwd=workdir,
+        check=False,
+    )
+    if gh.returncode == 0:
+        return (gh.stdout or "").strip() or body
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY", "bagadb/datahunter")
+    if not token:
+        raise SystemExit(
+            "Could not open a pull request with gh, and GITHUB_TOKEN is unset.\n"
+            + (gh.stderr or gh.stdout or "")
+        )
+    import requests
+
+    response = requests.post(
+        f"https://api.github.com/repos/{repo}/pulls",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+        },
+        json={"title": title, "head": branch, "base": "master", "body": body},
+        timeout=30,
+    )
+    response.raise_for_status()
+    return response.json().get("html_url") or body
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--date", dest="run_date", default=None, help="Run date YYYY-MM-DD (default: today)")
+    ap.add_argument("--workdir", default=None)
+    ap.add_argument("--offline-fixtures", action="store_true", help="Use recorded fixtures instead of live APIs")
+    ap.add_argument("--dry-run", action="store_true", help="Build reports and print the PR body without git/GitHub")
+    ap.add_argument("--skip-run", action="store_true", help="Reuse existing outputs and only open the review PR")
+    ap.add_argument("--stamp-approved", action="store_true", help="Mark existing manifests approved")
+    ap.add_argument("--approved-by", default="master-merge")
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    workdir = Path(args.workdir).resolve() if args.workdir else ROOT
+    run_date = args.run_date or date.today().isoformat()
+
+    if args.stamp_approved:
+        stamp_approval(
+            workdir,
+            run_date,
+            approved_fields(args.approved_by, datetime.now(timezone.utc).replace(microsecond=0).isoformat()),
+        )
+        print(f"Stamped {APPROVED} for {run_date}")
+        return 0
+
+    if not args.skip_run:
+        run_products(workdir, run_date, offline=args.offline_fixtures)
+    else:
+        stamp_approval(workdir, run_date, pending_fields())
+        build_portal(workdir, workdir / "site", cname="datahunter.shreyasl.work")
+
+    result = open_review_pr(workdir, run_date, dry_run=args.dry_run)
+    print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

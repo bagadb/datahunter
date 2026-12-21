@@ -42,6 +42,8 @@ def build_html(out_dir: Path, analysis: dict, summary: dict) -> Path:
     df = analysis["table"]
     counts = analysis["counts"]
     commentary = summary.get("commentary") or ""
+    catchy = summary.get("catchy_headline") or ""
+    layman = summary.get("layman_summary") or ""
     freshness = summary.get("freshness") or {}
     context = analysis.get("context") or {}
 
@@ -127,6 +129,11 @@ nav.jump {{ position:sticky; top:0; z-index:20; background:rgba(247,245,241,.94)
   border-bottom:1px solid var(--line); }}
 nav.jump .wrap {{ display:flex; gap:18px; flex-wrap:wrap; padding:12px 22px; }}
 nav.jump a {{ text-decoration:none; font-size:13px; color:var(--muted); }}
+.meaning {{ background:var(--card); border:1px solid var(--line); border-left:4px solid var(--navy);
+  padding:22px 24px 18px; margin:22px 0 8px; }}
+.meaning .eyebrow {{ letter-spacing:.14em; text-transform:uppercase; font-size:11px; color:var(--muted); }}
+.meaning h2 {{ font-family:"IBM Plex Serif", Georgia, serif; font-size:28px; line-height:1.2; margin:8px 0 10px; }}
+.meaning .layman {{ font-size:16px; line-height:1.55; color:#2b3138; margin:0; max-width:68ch; }}
 .kpis {{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0; }}
 .kpi {{ background:var(--card); border:1px solid var(--line); padding:16px 16px 14px; }}
 .kpi b {{ display:block; font-size:28px; letter-spacing:-.03em; }}
@@ -159,6 +166,8 @@ details.drawer {{ background:#fff; border:1px solid var(--line); padding:12px 14
 footer {{ margin-top:48px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }}
 @media (max-width:800px) {{
   h1 {{ font-size:26px; }}
+  .meaning {{ padding:18px 16px; }}
+  .meaning h2 {{ font-size:22px; }}
   .kpis {{ grid-template-columns:1fr 1fr; }}
   .swipe-hint {{ display:block; color:var(--muted); font-size:12px; }}
   .chart {{ min-height:320px; }}
@@ -172,12 +181,18 @@ footer {{ margin-top:48px; color:var(--muted); font-size:12px; border-top:1px so
   <div class="sub">{_esc(summary.get('run_date'))} · {counts['scored']} of {counts['ports']} ports scored · missing values stay n/a</div>
 </div></header>
 <nav class="jump"><div class="wrap">
+  <a href="#meaning">What this means</a>
   <a href="#overview">Overview</a>
   <a href="#ports">Ports</a>
   <a href="#context">Context</a>
   <a href="#freshness">Freshness</a>
 </div></nav>
 <div class="wrap">
+  <section id="meaning" class="meaning">
+    <div class="eyebrow">What this actually means</div>
+    <h2>{_esc(catchy)}</h2>
+    <p class="layman">{_esc(layman)}</p>
+  </section>
   <section id="overview">
     <div class="kpis">
       <div class="kpi"><b class="num">{_esc(pulse_txt)}</b><span>India Port Pulse index · 0–100</span></div>
