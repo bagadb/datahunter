@@ -8,6 +8,7 @@ from engine.paths import ROOT
 from products.food_intelligence import analysis_core as analysis
 
 BUNDLED_FIXTURES = ROOT / "tests" / "fixtures" / "food_intelligence"
+REAL_BASELINE = ROOT / "baselines" / "food_intelligence"
 HISTORY_FILES = ("mandi_history_national.csv", "cpi_panel_spliced.csv")
 HISTORY_EXTRAS = ("replayed_signals.csv", "trailing_oos_panel.csv")
 
@@ -68,7 +69,14 @@ def history_month_count(nat_h: pd.DataFrame, cpi_h: pd.DataFrame | None = None) 
 
 
 def bundled_history_dir() -> Path:
-    return BUNDLED_FIXTURES
+    return REAL_BASELINE
+
+
+def _baseline_history_dir(baseline: Path) -> Path:
+    nested = Path(baseline) / "history"
+    if (nested / "mandi_history_national.csv").exists():
+        return nested
+    return Path(baseline)
 
 
 def _merge_history_csv(dst: Path, src: Path, keys: list[str]) -> None:
@@ -113,16 +121,17 @@ def ensure_history_store(hist: Path, fixtures: Path | None = None, min_months: i
     """Seed the bundled historical baseline when the local store is short.
 
     Live GitHub Actions runners start with an empty gitignored ``data/`` dir.
-    Offline fixture runs still seed from the provided fixture pack. Existing
-    rows win over the baseline so a later live overlay can replace recent months.
+    The seeded baseline is the real 2018/2019-2026 Agmarknet + MoSPI history
+    under ``baselines/food_intelligence/``, never the synthetic fixture sines.
+    Existing rows win over the baseline so a later live overlay can replace recent months.
     """
     hist.mkdir(parents=True, exist_ok=True)
-    baseline = Path(fixtures) if fixtures is not None else BUNDLED_FIXTURES
+    baseline = REAL_BASELINE
     nat_h, cpi_h = load_store(hist)
     months_before = history_month_count(nat_h, cpi_h)
     seeded = False
     if months_before < min_months:
-        history_src = baseline / "history"
+        history_src = _baseline_history_dir(baseline)
         key_map = {
             "mandi_history_national.csv": ["label", "year", "month"],
             "cpi_panel_spliced.csv": ["commodity", "ym"],
@@ -140,7 +149,7 @@ def ensure_history_store(hist: Path, fixtures: Path | None = None, min_months: i
                 dst.write_bytes(src.read_bytes())
         nat_h, cpi_h = load_store(hist)
     months_after = history_month_count(nat_h, cpi_h)
-    source = "offline_fixtures" if fixtures is not None else "bundled_historical_baseline"
+    source = "real_historical_baseline"
     meta = {
         "seeded": seeded,
         "history_baseline": source if seeded or months_before < min_months else "local_store",

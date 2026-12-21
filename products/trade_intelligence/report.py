@@ -68,6 +68,7 @@ def _write_summary_stub(ctx, analysis, commentary):
     existing = json.loads(path.read_text()) if path.exists() else {}
     merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
               "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
+              "report_copy": commentary.report_copy, "backtest": analysis.get("backtest"),
               "freshness": ctx.freshness.as_dict(), "run_date": ctx.run_id}
     path.write_text(json.dumps(json_safe(merged), indent=2))
     return merged
@@ -89,6 +90,9 @@ def build(ctx, analysis, mode: str) -> None:
             for r in analysis["summary"]["ports"]
         ],
         "run_date": ctx.run_id,
+        "backtest": analysis.get("backtest") or analysis["summary"].get("backtest"),
+        "forward_calls": analysis["summary"].get("forward_calls") or [],
+        "freshness": ctx.freshness.as_dict(),
     }
     commentary = generate_commentary(evidence)
     ctx.extras["commentary"] = commentary
@@ -101,7 +105,8 @@ def build(ctx, analysis, mode: str) -> None:
         build_report(out, pdf, mode="client")
         pack = out / "csv_pack"
         pack.mkdir(exist_ok=True)
-        for name in ("port_pulse.csv", "port_history.csv", "run_summary.json"):
+        for name in ("port_pulse.csv", "port_history.csv", "port_daily_history.csv",
+                     "signals_and_backtest.json", "forward_calls.csv", "run_summary.json"):
             src = out / name
             if src.exists():
                 shutil.copyfile(src, pack / name)

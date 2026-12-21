@@ -25,8 +25,8 @@ def make_charts(out_dir: Path, table: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(8.4, 4.2))
     vals = [0 if v is None else v for v in cargo]
     ax.barh(labels[::-1], vals[::-1], color=colors[::-1], height=0.62)
-    ax.set_xlabel("Cargo, tonnes")
-    ax.set_title("Daily cargo throughput", loc="left", color=NAVY, fontsize=12)
+    ax.set_xlabel("Cargo handled, tonnes")
+    ax.set_title("How much cargo each port handled", loc="left", color=NAVY, fontsize=12)
     ax.grid(axis="x", color="#eee")
     xmax = max(vals) if vals else 1
     ax.set_xlim(0, xmax * 1.22 if xmax else 1)
@@ -39,8 +39,8 @@ def make_charts(out_dir: Path, table: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(8.4, 4.2))
     vals = [0 if v is None else v for v in anch]
     ax.barh(labels[::-1], vals[::-1], color=colors[::-1], height=0.62)
-    ax.set_xlabel("Vessels waiting")
-    ax.set_title("Anchorage queue", loc="left", color=NAVY, fontsize=12)
+    ax.set_xlabel("Ships waiting")
+    ax.set_title("How many ships are waiting outside each port", loc="left", color=NAVY, fontsize=12)
     ax.grid(axis="x", color="#eee")
     xmax = max(vals) if vals else 1
     ax.set_xlim(0, max(xmax * 1.28, 1))

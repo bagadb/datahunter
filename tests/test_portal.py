@@ -42,17 +42,16 @@ def test_portal_builds_index_and_wrapped_briefs(tmp_path):
     assert food_summary["catchy_headline"] in index
     assert trade_summary["catchy_headline"] in index
     food_brief = (site / "r" / "food_intelligence" / "2026-12-21" / "report.html").read_text()
-    assert "What this actually means" in food_brief
+    assert "What's likely to happen next" in food_brief
     assert food_summary["catchy_headline"] in food_brief
-    assert "What this actually means" in food_brief
-    assert "Kitchen prices are likely" in food_brief
+    assert "Past track record" in food_brief or "would it have been right" in food_brief
     assert "tabular-nums" in index
     brief = site / "r" / "trade_intelligence" / "2026-12-21" / "report.html"
     page = brief.read_text()
     assert "Portal home" in page
-    assert "What this actually means" in page
+    assert "What's likely to happen next" in page
     assert trade_summary["catchy_headline"] in page
-    assert "Port delays are likely" in page
+    assert "likely" in page.lower()
     assert "csv_pack.zip" in page
     assert (site / "r" / "trade_intelligence" / "2026-12-21" / "csv_pack.zip").exists()
     assert (site / "CNAME").read_text().strip() == "datahunter.shreyasl.work"

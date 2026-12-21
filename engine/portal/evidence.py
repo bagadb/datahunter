@@ -286,7 +286,11 @@ def build_evidence(workdir: Path, site: Path) -> Path:
             processed_dir = bts / "processed" / product / run_date
             processed_dir.mkdir(parents=True, exist_ok=True)
             processed = []
-            for src in sorted(out_dir.glob("*.csv")) + [out_dir / "run_summary.json", out_dir / "validation.json"]:
+            for src in sorted(out_dir.glob("*.csv")) + [
+                out_dir / "run_summary.json",
+                out_dir / "validation.json",
+                out_dir / "signals_and_backtest.json",
+            ]:
                 if not src.exists():
                     continue
                 dest = processed_dir / src.name

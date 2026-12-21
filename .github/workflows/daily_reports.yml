@@ -6,6 +6,8 @@ name: Daily reports
 # Optional Kaggle LLM secrets: DATAHUNTER_LLM_BASE_URL, DATAHUNTER_LLM_API_KEY,
 # DATAHUNTER_LLM_MODEL (default kaggle-llm). If unset or unreachable, reports
 # use deterministic grounded headlines and layman summaries.
+# Food history seeds from baselines/food_intelligence (real 2019-2026 history).
+# Trade history seeds from baselines/trade_intelligence and appends daily snapshots.
 
 on:
   schedule:

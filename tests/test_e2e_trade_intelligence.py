@@ -24,6 +24,7 @@ def test_trade_intelligence_offline_run(tmp_path):
     for name in (
         "port_pulse.csv", "port_history.csv", "run_summary.json", "summary.md",
         "report.html", "trade_intelligence_report.pdf", "csv_pack/port_pulse.csv",
+        "signals_and_backtest.json", "forward_calls.csv",
     ):
         assert (out / name).exists(), name
     table = pd.read_csv(out / "port_pulse.csv", keep_default_na=False)
@@ -41,10 +42,15 @@ def test_trade_intelligence_offline_run(tmp_path):
     html = (out / "report.html").read_text()
     assert "tabular-nums" in html
     assert "n/a" in html
-    assert "What this actually means" in html
+    assert "What's likely to happen next" in html
     assert summary["catchy_headline"]
     assert summary["layman_summary"]
     assert summary["approval_status"] == "pending_review"
     assert summary["catchy_headline"] in html
+    backtest = json.loads((out / "signals_and_backtest.json").read_text())
+    assert backtest.get("today", {}).get("calls")
+    span = backtest.get("backtest_span") or {}
+    assert span.get("first_date") and span.get("last_date")
+    assert (backtest.get("data_notes") or {}).get("never_synthesized") is True
     archived = list((tmp_path / "data_cache" / "trade_intelligence" / "2026-12-21" / "pdfs").glob("*.pdf"))
     assert len(archived) >= 8

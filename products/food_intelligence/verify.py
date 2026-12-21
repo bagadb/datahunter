@@ -294,7 +294,8 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     if html.exists():
         h = html.read_text()
         chk("HTML report has jump nav, search, and freshness section",
-            all(s in h for s in ["Overview", "Signals", "Commodities", "Freshness", "id=\"q\""]))
+            all(s in h for s in ["What's next", "Past track record", "Under the hood", "Freshness", "id=\"q\""]))
+        chk("HTML report has a forward-looking call table", "What's likely next" in h or "What's likely to happen next" in h)
         chk("HTML uses tabular numerals", "tabular-nums" in h)
     if pdf.exists() and ctx.mode in ("client", "both"):
         chk("client PDF carries adapted/derived licence footer", "adapted/derived" in low or "adapted or derived" in low)

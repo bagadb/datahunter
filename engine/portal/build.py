@@ -59,6 +59,13 @@ def _freshness(run_date: str | None, summary: dict) -> tuple[str, str]:
 
 def _kpis(product: str, summary: dict) -> list[tuple[str, str]]:
     if product == "food_intelligence":
+        groups = summary.get("call_groups") or ((summary.get("backtest") or {}).get("today") or {}).get("groups") or {}
+        if groups:
+            return [
+                (str(len(groups.get("Likely pricier next") or [])), "Likely pricier next"),
+                (str(len(groups.get("Likely to cool off next") or [])), "Likely to cool off"),
+                (str(len(groups.get("Mixed") or [])), "Mixed"),
+            ]
         counts = summary.get("signal_counts") or summary.get("counts") or {}
         return [
             (str(counts.get("WARNING", "n/a")), "WARNING"),
@@ -66,6 +73,16 @@ def _kpis(product: str, summary: dict) -> list[tuple[str, str]]:
             (str(counts.get("EASING", "n/a")), "EASING"),
         ]
     if product == "trade_intelligence":
+        calls = summary.get("forward_calls") or ((summary.get("backtest") or {}).get("today") or {}).get("calls") or []
+        if calls:
+            busy = sum(1 for c in calls if "congested" in str(c.get("call") or ""))
+            easing = sum(1 for c in calls if "easing" in str(c.get("call") or ""))
+            mixed = sum(1 for c in calls if "mixed" in str(c.get("call") or "").lower() or "Watch" in str(c.get("call") or ""))
+            return [
+                (str(busy), "Likely more congested"),
+                (str(easing), "Likely easing"),
+                (str(mixed), "Watch / mixed"),
+            ]
         counts = summary.get("counts") or {}
         pulse = summary.get("pulse_index")
         return [
