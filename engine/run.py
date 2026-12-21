@@ -22,6 +22,7 @@ from engine.analytics.helpers import json_safe
 from engine.approval import pending_fields
 from engine.context import RunContext
 from engine.ingestion.cache import SnapshotCache
+from engine.ingestion.fallback import annotate_freshness, fallback_fixture_dir
 from engine.ingestion.freshness import FreshnessTracker
 from engine.ingestion.http import FixtureStore, HttpClient
 from engine.paths import DEFAULT_DB, ROOT, run_output_dir, snapshot_dir
@@ -77,7 +78,12 @@ def main(argv: list[str] | None = None) -> int:
     store = Store(db_path)
 
     fixtures = FixtureStore(Path(args.offline_fixtures)) if args.offline_fixtures else None
-    http = HttpClient(cache=SnapshotCache(cache), fixtures=fixtures)
+    fallback = None
+    if fixtures is None:
+        fixture_dir = fallback_fixture_dir(args.product)
+        if (fixture_dir / "index.json").exists():
+            fallback = FixtureStore(fixture_dir)
+    http = HttpClient(cache=SnapshotCache(cache), fixtures=fixtures, fallback_fixtures=fallback)
     ctx = RunContext(
         product=args.product,
         config=product.config,
@@ -99,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     summary: dict = {}
     try:
         fetched = product.sources.fetch_all(ctx)
+        ingestion = annotate_freshness(ctx.freshness, http)
         analysis = product.analysis.run(ctx, fetched)
         validator = Validator()
         if hasattr(product.analysis, "validate"):
@@ -124,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             "generation_status": "ok" if validator.ok else "validation_failed",
             "offline_fixtures": bool(args.offline_fixtures),
             "freshness": ctx.freshness.as_dict(),
+            "ingestion": ingestion,
             "validation": validator.as_dict(),
             "storage": {"sqlite": str(db_path), "r2": r2.enabled},
             "commentary": narrative.get("text") or (commentary.text if commentary else None),

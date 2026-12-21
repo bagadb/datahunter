@@ -1,17 +1,27 @@
-"""HTTP client with retry/backoff for 429 and 5xx, snapshot caching, and offline fixtures."""
+"""HTTP client with bounded timeouts, one retry, snapshot caching, and fixture fallback."""
 from __future__ import annotations
 
 import json
+import threading
 import time
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 import requests
 
 from engine.ingestion.cache import SnapshotCache
 
 DEFAULT_UA = "data-hunter-report-factory/0.1 (research; contact via data-hunter)"
+
+# Strict bounds so a slow Indian government or port feed cannot stall a CI job.
+CONNECT_TIMEOUT_S = 10
+READ_TIMEOUT_S = 20
+DEFAULT_TIMEOUT = (CONNECT_TIMEOUT_S, READ_TIMEOUT_S)
+MAX_ATTEMPTS = 2  # initial try + at most 1 retry
+DEFAULT_BACKOFF_S = 0.5
+MAX_RETRY_AFTER_S = 2.0
+HOST_FAILURE_THRESHOLD = 2
 
 
 class FetchError(RuntimeError):
@@ -61,31 +71,81 @@ class FixtureStore:
             raise FetchError(f"Fixture file missing: {path}")
         return path.read_bytes()
 
+    def has(self, url: str, params: dict | None = None) -> bool:
+        key = self.key(url, params)
+        return key in self.index or url in self.index
+
+    def has_post(self, url: str, payload: dict | None = None) -> bool:
+        key = "POST " + self.key(url, payload)
+        return key in self.index or url in self.index
+
+
+def bound_timeout(timeout: int | float | tuple | None = None) -> tuple[float, float]:
+    """Clamp any caller timeout to the strict connect/read budget."""
+    if timeout is None:
+        return DEFAULT_TIMEOUT
+    if isinstance(timeout, (tuple, list)) and len(timeout) == 2:
+        connect = min(float(timeout[0]), CONNECT_TIMEOUT_S)
+        read = min(float(timeout[1]), READ_TIMEOUT_S)
+        return (connect, read)
+    value = min(float(timeout), READ_TIMEOUT_S)
+    return (min(CONNECT_TIMEOUT_S, value), value)
+
+
+def bound_attempts(retries: int | None = None) -> int:
+    if retries is None:
+        return MAX_ATTEMPTS
+    return max(1, min(int(retries), MAX_ATTEMPTS))
+
+
+def bound_backoff(backoff: float | None = None) -> float:
+    if backoff is None:
+        return DEFAULT_BACKOFF_S
+    return max(0.0, min(float(backoff), DEFAULT_BACKOFF_S))
+
 
 class HttpClient:
     def __init__(
         self,
         cache: SnapshotCache | None = None,
         fixtures: FixtureStore | None = None,
+        fallback_fixtures: FixtureStore | None = None,
         user_agent: str = DEFAULT_UA,
         session: requests.Session | None = None,
         sleeper=time.sleep,
     ):
         self.cache = cache or SnapshotCache(None)
         self.fixtures = fixtures
+        self.fallback_fixtures = fallback_fixtures
         self.sleeper = sleeper
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": user_agent, "Accept": "application/json"})
         self.calls = 0
         self.failures = 0
+        self.fallback_events: list[dict[str, Any]] = []
+        self._host_failures: dict[str, int] = {}
+        self._open_hosts: set[str] = set()
+        self._lock = threading.Lock()
+
+    def ingestion_summary(self) -> dict[str, Any]:
+        with self._lock:
+            events = list(self.fallback_events)
+            open_hosts = sorted(self._open_hosts)
+        return {
+            "timeouts": {"connect_s": CONNECT_TIMEOUT_S, "read_s": READ_TIMEOUT_S},
+            "max_attempts": MAX_ATTEMPTS,
+            "live_failures": len(events),
+            "fallbacks": events,
+            "circuit_open_hosts": open_hosts,
+        }
 
     def get_json(
         self,
         url: str,
         params: dict | None = None,
-        retries: int = 6,
-        timeout: int = 60,
-        backoff: float = 2.0,
+        retries: int = MAX_ATTEMPTS,
+        timeout: int | tuple | None = None,
+        backoff: float = DEFAULT_BACKOFF_S,
         use_cache: bool = True,
     ) -> Any:
         if use_cache:
@@ -95,9 +155,15 @@ class HttpClient:
         if self.fixtures is not None:
             data = self.fixtures.lookup_json(url, params)
             self.cache.write_json(url, params, data, resolved_url=FixtureStore.key(url, params))
-            self.calls += 1
+            self._count_call()
             return data
-        data, resolved = self._request_json(url, params, retries, timeout, backoff)
+        try:
+            data, resolved = self._request_json(
+                url, params, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
+            )
+        except FetchError as exc:
+            data = self._fallback_json(url, params, str(exc))
+            resolved = FixtureStore.key(url, params)
         self.cache.write_json(url, params, data, resolved_url=resolved)
         return data
 
@@ -105,9 +171,9 @@ class HttpClient:
         self,
         url: str,
         params: dict | None = None,
-        retries: int = 5,
-        timeout: int = 120,
-        backoff: float = 2.0,
+        retries: int = MAX_ATTEMPTS,
+        timeout: int | tuple | None = None,
+        backoff: float = DEFAULT_BACKOFF_S,
         filename: str | None = None,
         use_cache: bool = True,
     ) -> bytes:
@@ -118,9 +184,14 @@ class HttpClient:
         if self.fixtures is not None:
             content = self.fixtures.lookup_bytes(url, params)
             self.cache.write_bytes(url, content, filename)
-            self.calls += 1
+            self._count_call()
             return content
-        content = self._request_bytes(url, params, retries, timeout, backoff)
+        try:
+            content = self._request_bytes(
+                url, params, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
+            )
+        except FetchError as exc:
+            content = self._fallback_bytes(url, params, str(exc))
         self.cache.write_bytes(url, content, filename)
         return content
 
@@ -128,9 +199,9 @@ class HttpClient:
         self,
         url: str,
         params: dict | None = None,
-        retries: int = 5,
-        timeout: int = 60,
-        backoff: float = 2.0,
+        retries: int = MAX_ATTEMPTS,
+        timeout: int | tuple | None = None,
+        backoff: float = DEFAULT_BACKOFF_S,
         filename: str | None = None,
     ) -> str:
         return self.get_bytes(url, params, retries, timeout, backoff, filename).decode("utf-8", errors="replace")
@@ -139,9 +210,9 @@ class HttpClient:
         self,
         url: str,
         payload: dict | None = None,
-        retries: int = 5,
-        timeout: int = 60,
-        backoff: float = 2.0,
+        retries: int = MAX_ATTEMPTS,
+        timeout: int | tuple | None = None,
+        backoff: float = DEFAULT_BACKOFF_S,
     ) -> Any:
         cache_key = "POST " + FixtureStore.key(url, payload)
         cached = self.cache.read_json(cache_key, None)
@@ -150,95 +221,187 @@ class HttpClient:
         if self.fixtures is not None:
             data = json.loads(self.fixtures.lookup_post_bytes(url, payload).decode())
             self.cache.write_json(cache_key, None, data, resolved_url=cache_key)
-            self.calls += 1
+            self._count_call()
             return data
-        data = self._request_post_json(url, payload or {}, retries, timeout, backoff)
+        try:
+            data = self._request_post_json(
+                url, payload or {}, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
+            )
+        except FetchError as exc:
+            data = self._fallback_post_json(url, payload, str(exc))
         self.cache.write_json(cache_key, None, data, resolved_url=url)
         return data
 
-    def _retry_after(self, response: requests.Response, attempt: int, backoff: float) -> float:
+    def _count_call(self) -> None:
+        with self._lock:
+            self.calls += 1
+
+    def _host(self, url: str) -> str:
+        return urlparse(url).netloc or url
+
+    def _circuit_open(self, url: str) -> bool:
+        with self._lock:
+            return self._host(url) in self._open_hosts
+
+    def _note_host_success(self, url: str) -> None:
+        host = self._host(url)
+        with self._lock:
+            self._host_failures[host] = 0
+
+    def _note_host_failure(self, url: str) -> None:
+        host = self._host(url)
+        with self._lock:
+            n = self._host_failures.get(host, 0) + 1
+            self._host_failures[host] = n
+            if n >= HOST_FAILURE_THRESHOLD:
+                self._open_hosts.add(host)
+
+    def _record_fallback(self, url: str, reason: str, kind: str) -> None:
+        event = {
+            "url": url,
+            "host": self._host(url),
+            "reason": reason,
+            "fallback": kind,
+            "live_ok": False,
+            "stale": True,
+        }
+        with self._lock:
+            self.fallback_events.append(event)
+
+    def _fallback_json(self, url: str, params: dict | None, reason: str) -> Any:
+        store = self.fallback_fixtures
+        if store is None or not store.has(url, params):
+            raise FetchError(reason)
+        data = store.lookup_json(url, params)
+        self._record_fallback(url, reason, "fixture")
+        return data
+
+    def _fallback_bytes(self, url: str, params: dict | None, reason: str) -> bytes:
+        store = self.fallback_fixtures
+        if store is None or not store.has(url, params):
+            raise FetchError(reason)
+        content = store.lookup_bytes(url, params)
+        self._record_fallback(url, reason, "fixture")
+        return content
+
+    def _fallback_post_json(self, url: str, payload: dict | None, reason: str) -> Any:
+        store = self.fallback_fixtures
+        if store is None or not store.has_post(url, payload):
+            raise FetchError(reason)
+        data = json.loads(store.lookup_post_bytes(url, payload).decode())
+        self._record_fallback(url, reason, "fixture")
+        return data
+
+    def _retry_after(self, response: requests.Response, backoff: float) -> float:
         header = response.headers.get("Retry-After")
         if header:
             try:
-                return max(float(header), 0.5)
+                return min(max(float(header), 0.5), MAX_RETRY_AFTER_S)
             except ValueError:
                 pass
-        return backoff * (2 ** attempt)
+        return min(backoff, DEFAULT_BACKOFF_S)
 
-    def _request_json(self, url, params, retries, timeout, backoff):
+    def _maybe_sleep(self, attempt: int, attempts: int, delay: float) -> None:
+        if attempt < attempts - 1:
+            self.sleeper(delay)
+
+    def _request_json(self, url, params, attempts, timeout, backoff):
+        if self._circuit_open(url):
+            raise FetchError(f"Live fetch skipped; host circuit open for {self._host(url)}: {url}")
         last = None
-        for attempt in range(retries):
-            self.calls += 1
+        for attempt in range(attempts):
+            self._count_call()
             try:
                 r = self.session.get(url, params=params, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
-                    self.sleeper(self._retry_after(r, attempt, backoff))
+                    self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:
-                    self.failures += 1
+                    self._note_host_failure(url)
+                    with self._lock:
+                        self.failures += 1
                     raise FetchError(f"HTTP {r.status_code} for {r.url}: {r.text[:200]}")
+                self._note_host_success(url)
                 return r.json(), r.url
             except requests.exceptions.SSLError as e:
                 last = repr(e)
                 try:
                     r = self.session.get(url, params=params, timeout=timeout, verify=False)
                     if r.status_code == 200:
+                        self._note_host_success(url)
                         return r.json(), r.url
                 except (requests.Timeout, requests.ConnectionError, ValueError) as inner:
                     last = repr(inner)
-                self.sleeper(backoff * (2 ** attempt))
+                self._maybe_sleep(attempt, attempts, backoff)
             except (requests.Timeout, requests.ConnectionError, ValueError) as e:
                 last = repr(e)
-                self.sleeper(backoff * (2 ** attempt))
-        self.failures += 1
-        raise FetchError(f"Failed after {retries} tries: {url} ({last})")
+                self._maybe_sleep(attempt, attempts, backoff)
+        self._note_host_failure(url)
+        with self._lock:
+            self.failures += 1
+        raise FetchError(f"Failed after {attempts} tries: {url} ({last})")
 
-    def _request_bytes(self, url, params, retries, timeout, backoff) -> bytes:
+    def _request_bytes(self, url, params, attempts, timeout, backoff) -> bytes:
+        if self._circuit_open(url):
+            raise FetchError(f"Live fetch skipped; host circuit open for {self._host(url)}: {url}")
         last = None
-        for attempt in range(retries):
-            self.calls += 1
+        for attempt in range(attempts):
+            self._count_call()
             try:
                 r = self.session.get(url, params=params, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
-                    self.sleeper(self._retry_after(r, attempt, backoff))
+                    self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:
-                    self.failures += 1
+                    self._note_host_failure(url)
+                    with self._lock:
+                        self.failures += 1
                     raise FetchError(f"HTTP {r.status_code} for {r.url}")
+                self._note_host_success(url)
                 return r.content
             except requests.exceptions.SSLError as e:
                 last = repr(e)
                 try:
                     r = self.session.get(url, params=params, timeout=timeout, verify=False)
                     if r.status_code == 200:
+                        self._note_host_success(url)
                         return r.content
                 except (requests.Timeout, requests.ConnectionError) as inner:
                     last = repr(inner)
-                self.sleeper(backoff * (2 ** attempt))
+                self._maybe_sleep(attempt, attempts, backoff)
             except (requests.Timeout, requests.ConnectionError) as e:
                 last = repr(e)
-                self.sleeper(backoff * (2 ** attempt))
-        self.failures += 1
-        raise FetchError(f"Failed after {retries} tries: {url} ({last})")
+                self._maybe_sleep(attempt, attempts, backoff)
+        self._note_host_failure(url)
+        with self._lock:
+            self.failures += 1
+        raise FetchError(f"Failed after {attempts} tries: {url} ({last})")
 
-    def _request_post_json(self, url, payload, retries, timeout, backoff):
+    def _request_post_json(self, url, payload, attempts, timeout, backoff):
+        if self._circuit_open(url):
+            raise FetchError(f"Live fetch skipped; host circuit open for {self._host(url)}: {url}")
         last = None
-        for attempt in range(retries):
-            self.calls += 1
+        for attempt in range(attempts):
+            self._count_call()
             try:
                 r = self.session.post(url, json=payload, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
-                    self.sleeper(self._retry_after(r, attempt, backoff))
+                    self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:
-                    self.failures += 1
+                    self._note_host_failure(url)
+                    with self._lock:
+                        self.failures += 1
                     raise FetchError(f"HTTP {r.status_code} for {r.url}: {r.text[:200]}")
+                self._note_host_success(url)
                 return r.json()
             except (requests.Timeout, requests.ConnectionError, ValueError) as e:
                 last = repr(e)
-                self.sleeper(backoff * (2 ** attempt))
-        self.failures += 1
-        raise FetchError(f"Failed after {retries} tries: POST {url} ({last})")
+                self._maybe_sleep(attempt, attempts, backoff)
+        self._note_host_failure(url)
+        with self._lock:
+            self.failures += 1
+        raise FetchError(f"Failed after {attempts} tries: POST {url} ({last})")

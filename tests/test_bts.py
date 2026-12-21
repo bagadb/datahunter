@@ -61,6 +61,11 @@ def test_bts_evidence_ledger_and_cname(tmp_path):
     assert "bagadb.github.io" in readme
     assert "bagadb/datahunter" in readme
     workflow = (ROOT / ".github" / "workflows" / "portal.yml").read_text()
+    daily = (ROOT / ".github" / "workflows" / "daily_reports.yml").read_text()
     assert "bagadb/datahunter" in workflow
     assert "datahunter.shreyasl.work" in workflow
     assert "reports.shreyasl.work" not in readme
+    assert "GitHub Actions" in workflow
+    assert "OCI" not in workflow
+    assert "OCI" not in daily
+    assert 'cron: "30 1 * * *"' in daily

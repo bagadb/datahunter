@@ -1,17 +1,39 @@
 name: Daily reports
 
+# Primary $0 daily compute runner for Data Hunter.
+# Live ingestion is bounded (connect 10s, read 20s, one retry) and falls back
+# to bundled fixtures without pretending a failed live fetch succeeded.
+# Optional Kaggle LLM secrets: DATAHUNTER_LLM_BASE_URL, DATAHUNTER_LLM_API_KEY,
+# DATAHUNTER_LLM_MODEL (default kaggle-llm). If unset or unreachable, reports
+# use deterministic grounded headlines and layman summaries.
+
 on:
   schedule:
-    - cron: "45 1 * * *"  # 07:15 IST
+    - cron: "30 1 * * *"  # 07:00 IST
   workflow_dispatch:
+    inputs:
+      run_date:
+        description: Run date YYYY-MM-DD (defaults to today in Asia/Kolkata)
+        required: false
+        type: string
+      offline:
+        description: Use offline fixtures instead of live APIs
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-reports
+  cancel-in-progress: false
 
 jobs:
   report:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        product: [food_intelligence, trade_intelligence]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,47 +43,55 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-      - name: Restore SQLite from R2 when configured
-        env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      - name: Resolve run date
+        id: meta
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          from engine.storage.r2 import R2Sync
-          Path("data").mkdir(exist_ok=True)
-          R2Sync().restore_sqlite(Path("data/report_factory.sqlite"))
-          PY
-      - name: Run product
+          RUN_DATE="${{ inputs.run_date }}"
+          if [ -z "$RUN_DATE" ]; then
+            RUN_DATE="$(TZ=Asia/Kolkata date +%F)"
+          fi
+          echo "run_date=$RUN_DATE" >> "$GITHUB_OUTPUT"
+          echo "Using run date $RUN_DATE"
+      - name: Run both products and open review PR
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATAGOVIN_API_KEY: ${{ secrets.DATAGOVIN_API_KEY }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          DATAHUNTER_LLM_API_KEY: ${{ secrets.DATAHUNTER_LLM_API_KEY }}
           DATAHUNTER_LLM_BASE_URL: ${{ secrets.DATAHUNTER_LLM_BASE_URL }}
+          DATAHUNTER_LLM_API_KEY: ${{ secrets.DATAHUNTER_LLM_API_KEY }}
           DATAHUNTER_LLM_MODEL: ${{ secrets.DATAHUNTER_LLM_MODEL }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
-        run: python -m engine.run --product ${{ matrix.product }} --mode both
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export DATAHUNTER_LLM_MODEL="${DATAHUNTER_LLM_MODEL:-kaggle-llm}"
+          ARGS=(--date "${{ steps.meta.outputs.run_date }}")
+          if [ "${{ inputs.offline }}" = "true" ]; then
+            ARGS+=(--offline-fixtures)
+          fi
+          python -m engine.publish "${ARGS[@]}"
+          test -f "output/food_intelligence/${{ steps.meta.outputs.run_date }}/run_summary.json"
+          test -f "output/trade_intelligence/${{ steps.meta.outputs.run_date }}/run_summary.json"
+          test -f output/food_intelligence/latest/run_summary.json
+          test -f output/trade_intelligence/latest/run_summary.json
+          test -f site/index.html
+          test -f site/bts/evidence.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for product in ("food_intelligence", "trade_intelligence"):
+              summary = json.loads(Path(f"output/{product}/latest/run_summary.json").read_text())
+              assert summary.get("approval_status") == "pending_review", summary.get("approval_status")
+              assert summary.get("catchy_headline"), product
+              assert summary.get("layman_summary"), product
+          print("Portal sanity check passed; approval_status is pending_review")
+          PY
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.product }}-report
+          name: daily-reports
           path: |
-            output/${{ matrix.product }}/latest/
-            data/report_factory.sqlite
+            output/food_intelligence/latest/
+            output/trade_intelligence/latest/
+            site/

@@ -53,6 +53,13 @@ class FreshnessTracker:
         self._rows[source] = row
         return row
 
+    def annotate(self, source: str, **detail: Any) -> SourceFreshness | None:
+        row = self._rows.get(source)
+        if row is None:
+            return None
+        row.detail.update(detail)
+        return row
+
     def as_dict(self) -> dict[str, dict]:
         return {k: v.as_dict() for k, v in self._rows.items()}
 
