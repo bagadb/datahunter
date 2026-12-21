@@ -1,0 +1,18 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_september_2026": 2926.1,
+   "prices_august_2026": 2937.47,
+   "prices_september_2025": null,
+   "change_over_previous_month": -0.3870677828199054,
+   "change_over_previous_year": null
+  }
+ ],
+ "average": {
+  "prices_september_2026": 2926.1,
+  "prices_august_2026": 2937.47,
+  "prices_september_2025": null
+ }
+}

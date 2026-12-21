@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_june_2026": 2784.8,
+   "prices_may_2026": 2835.68,
+   "prices_june_2025": 2728.16,
+   "change_over_previous_month": -1.7942786210009443,
+   "change_over_previous_year": 2.076124567474058
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_june_2026": 2812.65,
+   "prices_may_2026": 2864.04,
+   "prices_june_2025": 2755.44,
+   "change_over_previous_month": -1.7943185151045316,
+   "change_over_previous_year": 2.076256423656475
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_june_2026": 2840.5,
+   "prices_may_2026": 2892.4,
+   "prices_june_2025": 2782.72,
+   "change_over_previous_month": -1.7943576268842465,
+   "change_over_previous_year": 2.0763856945722248
+  },
+  {
+   "state": "Gujarat",
+   "prices_june_2026": 2868.34,
+   "prices_may_2026": 2920.75,
+   "prices_june_2025": 2810.0,
+   "change_over_previous_month": -1.7944021227424445,
+   "change_over_previous_year": 2.0761565836298956
+  },
+  {
+   "state": "Karnataka",
+   "prices_june_2026": 2896.19,
+   "prices_may_2026": 2949.11,
+   "prices_june_2025": 2837.29,
+   "change_over_previous_month": -1.7944396784114525,
+   "change_over_previous_year": 2.075924561817799
+  },
+  {
+   "state": "Rajasthan",
+   "prices_june_2026": 2924.04,
+   "prices_may_2026": 2977.47,
+   "prices_june_2025": 2864.57,
+   "change_over_previous_month": -1.794476518655097,
+   "change_over_previous_year": 2.0760532994480885
+  },
+  {
+   "state": "Punjab",
+   "prices_june_2026": 2951.89,
+   "prices_may_2026": 3005.82,
+   "prices_june_2025": 2891.85,
+   "change_over_previous_month": -1.79418594593157,
+   "change_over_previous_year": 2.076179608209272
+  },
+  {
+   "state": "West Bengal",
+   "prices_june_2026": 2979.74,
+   "prices_may_2026": 3034.18,
+   "prices_june_2025": 2919.13,
+   "change_over_previous_month": -1.7942244692140896,
+   "change_over_previous_year": 2.0763035561965237
+  }
+ ],
+ "average": {
+  "prices_june_2026": 2882.26875,
+  "prices_may_2026": 2934.9312499999996,
+  "prices_june_2025": 2823.645
+ }
+}

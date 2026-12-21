@@ -1,0 +1,64 @@
+id: food_intelligence
+name: India Food-Inflation Early-Warning
+short_name: Food Intelligence
+version: "2.0.0"
+brand: Data Hunter
+description: >
+  Flags which food commodities (and which states) are likely to push India's
+  retail food inflation up or down before the next official CPI release.
+
+report:
+  title: India Food-Inflation Early-Warning Report
+  modes: [client, personal, both]
+  client_pdf: food_inflation_report.pdf
+  personal_markdown: summary.md
+  personal_html: report.html
+
+thresholds:
+  warning_mom_pct: 5.0
+  coverage_min_states: 5
+  coverage_min_pct: 60
+  trail_window_months: 36
+  trail_min_pairs: 24
+  speed_min_pairs: 36
+  speed_floor: 0.35
+  speed_gap: 0.15
+  mandi_months: 8
+  agmarknet_workers: 3
+
+sources:
+  agmarknet_monthly: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly
+  agmarknet_filters: https://api.agmarknet.gov.in/v1/daily-price-arrival/filters
+  datagovin_resource: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070
+  datagovin_sample_key: "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b"
+  mospi_cpi: https://api.mospi.gov.in/api/cpi/getCPIData
+  cpi_weights_xlsx: https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx
+  cckp_base: https://cckpapi.worldbank.org/cckp/v1/
+  cckp_collection: "era5-x0.25_timeseries_pr_timeseries_monthly_1950-{end}_mean_historical_era5_x0.25_mean"
+  cckp_fallback_cru: "cru-x0.5_timeseries_pr_timeseries_monthly_1901-2024_mean_historical_cru_ts4.09_mean"
+
+commodities:
+  - {label: Onion, agmarknet_id: 23, agmarknet_name: Onion, cpi_item: Onion}
+  - {label: Tomato, agmarknet_id: 65, agmarknet_name: Tomato, cpi_item: Tomato}
+  - {label: Potato, agmarknet_id: 24, agmarknet_name: Potato, cpi_item: Potato}
+  - {label: "Tur/Arhar (whole)", agmarknet_id: 45, agmarknet_name: "Red gram/Arhar/Tur(whole)", cpi_item: "Arhar, tur"}
+  - {label: "Chana (whole)", agmarknet_id: 6, agmarknet_name: "Bengal Gram(Gram)(Whole)", cpi_item: "Gram: whole"}
+  - {label: "Chana dal", agmarknet_id: 217, agmarknet_name: "Bengal Gram Dal(Chana Dal)", cpi_item: "Gram: split"}
+  - {label: "Moong (whole)", agmarknet_id: 9, agmarknet_name: "Green Gram(Moong)(Whole)", cpi_item: Moong}
+  - {label: "Urad (whole)", agmarknet_id: 8, agmarknet_name: "Black Gram(Urd Beans)(Whole)", cpi_item: Urd}
+  - {label: "Masur (whole)", agmarknet_id: 52, agmarknet_name: "Lentil(Masur)(Whole)", cpi_item: Masur}
+  - {label: Rice, agmarknet_id: 3, agmarknet_name: Rice, cpi_item: Rice}
+  - {label: Wheat, agmarknet_id: 1, agmarknet_name: Wheat, cpi_item: Wheat}
+  - {label: "Wheat atta", agmarknet_id: 240, agmarknet_name: "Wheat Atta", cpi_item: "Wheat atta"}
+  - {label: "Mustard oil", agmarknet_id: 274, agmarknet_name: "Mustard Oil", cpi_item: "Mustard oil"}
+  - {label: Groundnut, agmarknet_id: 10, agmarknet_name: Groundnut, cpi_item: Groundnut}
+  - {label: Garlic, agmarknet_id: 25, agmarknet_name: Garlic, cpi_item: Garlic}
+  - {label: "Green chilli", agmarknet_id: 73, agmarknet_name: "Green Chilli", cpi_item: "Green chillies"}
+  - {label: "Dry chillies", agmarknet_id: 113, agmarknet_name: "Dry Chillies", cpi_item: "Dry chillies"}
+  - {label: "Ginger (green)", agmarknet_id: 87, agmarknet_name: "Ginger(Green)", cpi_item: Ginger}
+  - {label: Banana, agmarknet_id: 19, agmarknet_name: Banana, cpi_item: Banana}
+  - {label: Apple, agmarknet_id: 17, agmarknet_name: Apple, cpi_item: Apple}
+  - {label: Sugar, agmarknet_id: 44, agmarknet_name: Sugar, cpi_item: Sugar}
+
+licences:
+  footer: "adapted/derived; not official statistics; no endorsement"

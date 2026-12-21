@@ -1,0 +1,223 @@
+{
+ "data": [
+  {
+   "item": "Onion",
+   "code": "01.1.01",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Tomato",
+   "code": "01.1.02",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Potato",
+   "code": "01.1.03",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Gram: whole",
+   "code": "01.1.05",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Gram: split",
+   "code": "01.1.06",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Moong",
+   "code": "01.1.07",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Urd",
+   "code": "01.1.08",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Masur",
+   "code": "01.1.09",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Rice",
+   "code": "01.1.10",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Wheat",
+   "code": "01.1.11",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Wheat atta",
+   "code": "01.1.12",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Mustard oil",
+   "code": "01.1.13",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Groundnut",
+   "code": "01.1.14",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Garlic",
+   "code": "01.1.15",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Green chillies",
+   "code": "01.1.16",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Ginger",
+   "code": "01.1.18",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Banana",
+   "code": "01.1.19",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Apple",
+   "code": "01.1.20",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "item": "Sugar",
+   "code": "01.1.21",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110,
+   "inflation": 4
+  },
+  {
+   "group": "CPI (General)",
+   "code": null,
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 110.43,
+   "inflation": 6.17
+  },
+  {
+   "division": "Food and beverages",
+   "code": "01",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 113.44,
+   "inflation": 8.64
+  },
+  {
+   "division": "Food",
+   "code": "01.1",
+   "sector": "Combined",
+   "month": "November",
+   "year": "2026",
+   "index": 113.89,
+   "inflation": 9.04
+  }
+ ],
+ "meta_data": {
+  "totalPages": 1
+ }
+}

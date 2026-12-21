@@ -1,0 +1,34 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_july_2026": 2490.47,
+   "prices_june_2026": 2537.0,
+   "prices_july_2025": 2439.91,
+   "change_over_previous_month": -1.83405597162003,
+   "change_over_previous_year": 2.072207581427188
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_july_2026": 2515.38,
+   "prices_june_2026": 2562.37,
+   "prices_july_2025": 2464.31,
+   "change_over_previous_month": -1.8338491318583894,
+   "change_over_previous_year": 2.0723853735934217
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_july_2026": 2540.28,
+   "prices_june_2026": 2587.74,
+   "prices_july_2025": 2488.7,
+   "change_over_previous_month": -1.8340327853648142,
+   "change_over_previous_year": 2.0725680073934383
+  }
+ ],
+ "average": {
+  "prices_july_2026": 2515.376666666667,
+  "prices_june_2026": 2562.37,
+  "prices_july_2025": 2464.3066666666664
+ }
+}

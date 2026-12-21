@@ -1,0 +1,34 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_november_2026": 2507.33,
+   "prices_october_2026": 2465.72,
+   "prices_november_2025": 2482.5,
+   "change_over_previous_month": 1.6875395422026873,
+   "change_over_previous_year": 1.0002014098690726
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_november_2026": 2532.4,
+   "prices_october_2026": 2490.38,
+   "prices_november_2025": 2507.33,
+   "change_over_previous_month": 1.6872927023185103,
+   "change_over_previous_year": 0.9998683858925661
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_november_2026": 2557.48,
+   "prices_october_2026": 2515.03,
+   "prices_november_2025": 2532.16,
+   "change_over_previous_month": 1.6878526299884955,
+   "change_over_previous_year": 0.9999368128396302
+  }
+ ],
+ "average": {
+  "prices_november_2026": 2532.403333333333,
+  "prices_october_2026": 2490.376666666667,
+  "prices_november_2025": 2507.33
+ }
+}

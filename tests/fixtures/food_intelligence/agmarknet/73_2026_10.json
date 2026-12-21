@@ -1,0 +1,58 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_october_2026": 3268.51,
+   "prices_september_2026": 3244.9,
+   "prices_october_2025": 3202.48,
+   "change_over_previous_month": 0.7276033159727691,
+   "change_over_previous_year": 2.0618395743299045
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_october_2026": 3301.2,
+   "prices_september_2026": 3277.34,
+   "prices_october_2025": 3234.51,
+   "change_over_previous_month": 0.7280294385080488,
+   "change_over_previous_year": 2.0618269846128134
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_october_2026": 3333.88,
+   "prices_september_2026": 3309.79,
+   "prices_october_2025": 3266.53,
+   "change_over_previous_month": 0.7278407391405617,
+   "change_over_previous_year": 2.061820953733773
+  },
+  {
+   "state": "Gujarat",
+   "prices_october_2026": 3366.57,
+   "prices_september_2026": 3342.24,
+   "prices_october_2025": 3298.56,
+   "change_over_previous_month": 0.7279549044951983,
+   "change_over_previous_year": 2.061808789289876
+  },
+  {
+   "state": "Karnataka",
+   "prices_october_2026": 3399.25,
+   "prices_september_2026": 3374.69,
+   "prices_october_2025": 3330.58,
+   "change_over_previous_month": 0.7277705507765075,
+   "change_over_previous_year": 2.0618030493187334
+  },
+  {
+   "state": "Rajasthan",
+   "prices_october_2026": 3431.94,
+   "prices_september_2026": 3407.14,
+   "prices_october_2025": 3362.61,
+   "change_over_previous_month": 0.7278832099649524,
+   "change_over_previous_year": 2.061791287125181
+  }
+ ],
+ "average": {
+  "prices_october_2026": 3350.225,
+  "prices_september_2026": 3326.0166666666664,
+  "prices_october_2025": 3282.545
+ }
+}

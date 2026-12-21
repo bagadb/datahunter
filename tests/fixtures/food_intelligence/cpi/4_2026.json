@@ -1,0 +1,304 @@
+{
+ "data": [
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "January",
+   "sector": "Combined",
+   "index": 113.15,
+   "inflation": 2.53
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "January",
+   "sector": "Rural",
+   "index": 113.15,
+   "inflation": 2.53
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "January",
+   "sector": "Urban",
+   "index": 113.15,
+   "inflation": 2.53
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "February",
+   "sector": "Combined",
+   "index": 113.3,
+   "inflation": 2.5
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "February",
+   "sector": "Rural",
+   "index": 113.3,
+   "inflation": 2.5
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "February",
+   "sector": "Urban",
+   "index": 113.3,
+   "inflation": 2.5
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "March",
+   "sector": "Combined",
+   "index": 113.45,
+   "inflation": 2.51
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "March",
+   "sector": "Rural",
+   "index": 113.45,
+   "inflation": 2.51
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "March",
+   "sector": "Urban",
+   "index": 113.45,
+   "inflation": 2.51
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "April",
+   "sector": "Combined",
+   "index": 113.6,
+   "inflation": 2.54
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "April",
+   "sector": "Rural",
+   "index": 113.6,
+   "inflation": 2.54
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "April",
+   "sector": "Urban",
+   "index": 113.6,
+   "inflation": 2.54
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "May",
+   "sector": "Combined",
+   "index": 113.75,
+   "inflation": 2.61
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "May",
+   "sector": "Rural",
+   "index": 113.75,
+   "inflation": 2.61
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "May",
+   "sector": "Urban",
+   "index": 113.75,
+   "inflation": 2.61
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "June",
+   "sector": "Combined",
+   "index": 113.9,
+   "inflation": 2.7
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "June",
+   "sector": "Rural",
+   "index": 113.9,
+   "inflation": 2.7
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "June",
+   "sector": "Urban",
+   "index": 113.9,
+   "inflation": 2.7
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "July",
+   "sector": "Combined",
+   "index": 114.05,
+   "inflation": 2.82
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "July",
+   "sector": "Rural",
+   "index": 114.05,
+   "inflation": 2.82
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "July",
+   "sector": "Urban",
+   "index": 114.05,
+   "inflation": 2.82
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "August",
+   "sector": "Combined",
+   "index": 114.2,
+   "inflation": 2.95
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "August",
+   "sector": "Rural",
+   "index": 114.2,
+   "inflation": 2.95
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "August",
+   "sector": "Urban",
+   "index": 114.2,
+   "inflation": 2.95
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "September",
+   "sector": "Combined",
+   "index": 114.35,
+   "inflation": 3.1
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "September",
+   "sector": "Rural",
+   "index": 114.35,
+   "inflation": 3.1
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "September",
+   "sector": "Urban",
+   "index": 114.35,
+   "inflation": 3.1
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "October",
+   "sector": "Combined",
+   "index": 114.5,
+   "inflation": 3.26
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "October",
+   "sector": "Rural",
+   "index": 114.5,
+   "inflation": 3.26
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "October",
+   "sector": "Urban",
+   "index": 114.5,
+   "inflation": 3.26
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "November",
+   "sector": "Combined",
+   "index": 114.65,
+   "inflation": 3.42
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "November",
+   "sector": "Rural",
+   "index": 114.65,
+   "inflation": 3.42
+  },
+  {
+   "item": "Arhar, tur",
+   "code": "01.1.04",
+   "year": "2026",
+   "month": "November",
+   "sector": "Urban",
+   "index": 114.65,
+   "inflation": 3.42
+  }
+ ],
+ "meta_data": {
+  "totalPages": 1
+ }
+}

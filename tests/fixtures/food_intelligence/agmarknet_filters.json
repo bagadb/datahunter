@@ -1,0 +1,90 @@
+{
+ "data": {
+  "cmdt_data": [
+   {
+    "cmdt_id": 23,
+    "cmdt_name": "Onion"
+   },
+   {
+    "cmdt_id": 65,
+    "cmdt_name": "Tomato"
+   },
+   {
+    "cmdt_id": 24,
+    "cmdt_name": "Potato"
+   },
+   {
+    "cmdt_id": 45,
+    "cmdt_name": "Red gram/Arhar/Tur(whole)"
+   },
+   {
+    "cmdt_id": 6,
+    "cmdt_name": "Bengal Gram(Gram)(Whole)"
+   },
+   {
+    "cmdt_id": 217,
+    "cmdt_name": "Bengal Gram Dal(Chana Dal)"
+   },
+   {
+    "cmdt_id": 9,
+    "cmdt_name": "Green Gram(Moong)(Whole)"
+   },
+   {
+    "cmdt_id": 8,
+    "cmdt_name": "Black Gram(Urd Beans)(Whole)"
+   },
+   {
+    "cmdt_id": 52,
+    "cmdt_name": "Lentil(Masur)(Whole)"
+   },
+   {
+    "cmdt_id": 3,
+    "cmdt_name": "Rice"
+   },
+   {
+    "cmdt_id": 1,
+    "cmdt_name": "Wheat"
+   },
+   {
+    "cmdt_id": 240,
+    "cmdt_name": "Wheat Atta"
+   },
+   {
+    "cmdt_id": 274,
+    "cmdt_name": "Mustard Oil"
+   },
+   {
+    "cmdt_id": 10,
+    "cmdt_name": "Groundnut"
+   },
+   {
+    "cmdt_id": 25,
+    "cmdt_name": "Garlic"
+   },
+   {
+    "cmdt_id": 73,
+    "cmdt_name": "Green Chilli"
+   },
+   {
+    "cmdt_id": 113,
+    "cmdt_name": "Dry Chillies"
+   },
+   {
+    "cmdt_id": 87,
+    "cmdt_name": "Ginger(Green)"
+   },
+   {
+    "cmdt_id": 19,
+    "cmdt_name": "Banana"
+   },
+   {
+    "cmdt_id": 17,
+    "cmdt_name": "Apple"
+   },
+   {
+    "cmdt_id": 44,
+    "cmdt_name": "Sugar"
+   }
+  ]
+ }
+}

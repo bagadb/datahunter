@@ -1,1 +1,137 @@
-# datahunter
+# Data Hunter Free-Compute Report Factory
+
+Config-driven Python reporting engine. Product #1 is the India Food-Inflation Early-Warning brief.
+
+Source repository: [bagadb/datahunter](https://github.com/bagadb/datahunter). The published portal is `https://datahunter.shreyasl.work`.
+
+Python computes every indicator. The optional LLM writes grounded commentary only. Missing values stay `n/a`. Raw API responses are snapshotted per run date.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+sudo apt-get install -y poppler-utils   # pdftotext / pdfinfo / pdfimages for verification
+```
+
+## Run
+
+```bash
+# Live pull (2–5 min cold; faster with cache)
+.venv/bin/python -m engine.run --product food_intelligence --mode both
+
+# Modes: client | personal | both
+.venv/bin/python -m engine.run --product food_intelligence --mode client --date 2026-12-21
+
+# Offline fixture run (tests / CI without live APIs)
+.venv/bin/python -m engine.run --product food_intelligence --mode both \
+  --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
+
+.venv/bin/python -m engine.run --product trade_intelligence --mode both \
+  --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
+
+# Static portal (zero backend)
+.venv/bin/python -m engine.portal --output site/
+```
+
+Outputs land in `output/<product>/<YYYY-MM-DD>/` and are copied to `output/<product>/latest/`:
+
+| File | Mode | What it is |
+|---|---|---|
+| `food_inflation_report.pdf` | client | Commercial research note with sources-and-licences footer |
+| `csv_pack/` | client | CSV pack for subscribers |
+| `summary.md` | personal | Compact Markdown table + insights |
+| `report.html` | personal | Interactive brief: jump nav, KPI strip, Plotly charts, searchable tables |
+| `pressure_scores.csv` and companion CSVs | both | Deterministic analysis tables |
+| `early_warning.png`, `score_drivers.png` | both | Chart images |
+| `run_summary.json` | both | Freshness, git SHA, code version, validation, signals |
+
+## Environment variables
+
+| Variable | Purpose |
+|---|---|
+| `DATAGOVIN_API_KEY` | Optional personal data.gov.in key. Sample key is used if unset. |
+| `LLM_API_KEY` | Optional OpenAI-compatible key. If unset, commentary falls back to a deterministic summary. |
+| `LLM_BASE_URL` | Default `https://api.openai.com/v1` |
+| `LLM_MODEL` | Default `gpt-4o-mini` |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Cloudflare R2 sync. If any is unset, storage stays local. |
+| `R2_ENDPOINT` | Optional custom S3 endpoint |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO` | Email alerts. No-op if unset. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram alerts. No-op if unset. |
+
+## Tests
+
+```bash
+.venv/bin/python scripts/generate_food_fixtures.py   # refresh fixtures if needed
+.venv/bin/python scripts/generate_trade_fixtures.py
+.venv/bin/pytest
+```
+
+The fixture end-to-end test runs `python -m engine.run --product food_intelligence --mode both` and requires the original food-intelligence verification checks to pass.
+
+## Add product #2
+
+Create `products/trade_intelligence/` with:
+
+```text
+config.yaml    # metadata, sources, thresholds, report modes
+sources.py     # def fetch_all(ctx) -> dict
+analysis.py    # def run(ctx, fetched) -> dict   (+ optional validate)
+report.py      # def build(ctx, analysis, mode)  (+ optional verify)
+```
+
+Then run:
+
+```bash
+python -m engine.run --product trade_intelligence --mode both
+```
+
+The engine discovers any folder under `products/` that contains `config.yaml`. Shared HTTP retry/backoff, snapshot caching, freshness tracking, SQLite upserts, R2 sync, LLM grounding, PDF theme, PDF snapshot archiving, and alerts stay in `engine/`.
+
+## Port Pulse
+
+`products/trade_intelligence/` reads the daily port PDFs, archives each raw file under the run date, and publishes cargo throughput, anchorage queues, berth occupancy, a port status of `CONGESTED`, `ELEVATED`, `NORMAL` or `n/a`, and the India Port Pulse index. A port or metric that cannot be read stays `n/a`.
+
+## Static portal and Namecheap DNS
+
+Build the portal after the product runs:
+
+```bash
+python -m engine.portal --output site/
+```
+
+`site/` is a static website: `index.html`, wrapped interactive briefs, client PDFs, CSV packs, and the evidence ledger at `/bts`. Host it on GitHub Pages or Cloudflare Pages. Keep `shreyasl.work` DNS at Namecheap. Do not change the domain nameservers.
+
+In Namecheap, open Domain List → `shreyasl.work` → Advanced DNS → Add New Record.
+
+GitHub Pages:
+
+```text
+Type: CNAME    Host: datahunter    Value: bagadb.github.io    TTL: Automatic
+```
+
+That single record publishes the portal at `https://datahunter.shreyasl.work`. In `bagadb/datahunter` → Settings → Pages, set the custom domain to `datahunter.shreyasl.work`. The portal build writes `site/CNAME` with that hostname. GitHub Pages for this repository is served from `bagadb.github.io`.
+
+Cloudflare Pages alternative, still without moving nameservers:
+
+```text
+Type: CNAME    Host: datahunter    Value: <project>.pages.dev    TTL: Automatic
+```
+
+Use the `*.pages.dev` hostname Cloudflare shows for the project. The apex domain `shreyasl.work` stays on Namecheap DNS.
+
+`.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. If a live product run fails, that workflow falls back to the offline fixtures for the failed product so the portal still publishes.
+
+## Schedule
+
+`.github/workflows/daily_reports.yml` runs at `45 1 * * *` (07:15 IST) and on `workflow_dispatch`. The matrix uses `fail-fast: false`. When R2 secrets are present, the workflow restores the SQLite database before the run and uploads artifacts after.
+
+## Invariants
+
+1. The LLM never calculates metrics.
+2. Raw source snapshots are saved per date.
+3. Re-running the same product and date upserts SQLite rows and does not duplicate alerts.
+4. Every source records a last-updated timestamp.
+5. Validation runs before a successful publish. Missing values are `n/a`.
+6. Every report records run date, freshness, git SHA, code version, and generation status.
+7. `--mode client` writes the commercial PDF and CSV pack. `--mode personal` writes Markdown, HTML, and exploratory outputs. `--mode both` writes all of them.

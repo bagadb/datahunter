@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_november_2026": 3650.21,
+   "prices_october_2026": 3589.63,
+   "prices_november_2025": 3635.67,
+   "change_over_previous_month": 1.6876391160091764,
+   "change_over_previous_year": 0.399926285939034
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_november_2026": 3686.71,
+   "prices_october_2026": 3625.53,
+   "prices_november_2025": 3672.02,
+   "change_over_previous_month": 1.6874774170948736,
+   "change_over_previous_year": 0.4000522872969148
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_november_2026": 3723.21,
+   "prices_october_2026": 3661.42,
+   "prices_november_2025": 3708.38,
+   "change_over_previous_month": 1.687596615520759,
+   "change_over_previous_year": 0.3999050798461745
+  },
+  {
+   "state": "Gujarat",
+   "prices_november_2026": 3759.71,
+   "prices_october_2026": 3697.32,
+   "prices_november_2025": 3744.74,
+   "change_over_previous_month": 1.6874384689450794,
+   "change_over_previous_year": 0.3997607310521012
+  },
+  {
+   "state": "Karnataka",
+   "prices_november_2026": 3796.21,
+   "prices_october_2026": 3733.21,
+   "prices_november_2025": 3781.09,
+   "change_over_previous_month": 1.6875557496095928,
+   "change_over_previous_year": 0.3998846893356056
+  },
+  {
+   "state": "Rajasthan",
+   "prices_november_2026": 3832.72,
+   "prices_october_2026": 3769.11,
+   "prices_november_2025": 3817.45,
+   "change_over_previous_month": 1.6876663191045083,
+   "change_over_previous_year": 0.4000052390993991
+  },
+  {
+   "state": "Punjab",
+   "prices_november_2026": 3869.22,
+   "prices_october_2026": 3805.01,
+   "prices_november_2025": 3853.8,
+   "change_over_previous_month": 1.687511990770063,
+   "change_over_previous_year": 0.4001245523898467
+  },
+  {
+   "state": "West Bengal",
+   "prices_november_2026": 3905.72,
+   "prices_october_2026": 3840.9,
+   "prices_november_2025": 3890.16,
+   "change_over_previous_month": 1.687625296154538,
+   "change_over_previous_year": 0.3999835482345171
+  }
+ ],
+ "average": {
+  "prices_november_2026": 3777.96375,
+  "prices_october_2026": 3715.2662499999997,
+  "prices_november_2025": 3762.91375
+ }
+}
