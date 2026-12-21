@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "n_checks": 57,
+  "n_checks": 58,
   "n_failed": 0,
   "checks": [
     {
@@ -90,7 +90,7 @@
     {
       "name": "PDF has charts and expected pages",
       "ok": true,
-      "detail": "7 pages",
+      "detail": "9 pages",
       "severity": "error"
     },
     {
@@ -204,7 +204,7 @@
     {
       "name": "OOS validation panel only pairs as_of with the NEXT month's outcome",
       "ok": true,
-      "detail": "",
+      "detail": "panel generated or not required for this run",
       "severity": "error"
     },
     {
@@ -329,6 +329,12 @@
     },
     {
       "name": "HTML report has jump nav, search, and freshness section",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "HTML report has a forward-looking call table",
       "ok": true,
       "detail": "",
       "severity": "error"

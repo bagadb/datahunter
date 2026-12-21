@@ -2,9 +2,9 @@
 
 Pulse index: 42.3. Ports scored: 4 of 5. 1 CONGESTED, 1 ELEVATED, 2 NORMAL, 1 n/a.
 
-**One port congested, one elevated, others normal in latest port report**
+**Paradip likely more congested; New Mangalore easing next**
 
-One port is congested, one is elevated, and two are normal. This could affect shipping schedules and cargo movement. The report covers five ports with some data missing.
+Paradip may see longer delays as cargo and queue rise. New Mangalore could ease with fewer ships waiting. Other ports remain stable.
 
 | Port | Date | Status | Cargo t | vs baseline | Anchorage | Berthed | Occupancy |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -22,6 +22,6 @@ One port is congested, one is elevated, and two are normal. This could affect sh
 
 ## Insights
 
-The Port Pulse index of 42.3 indicates moderate congestion levels. Paradip is the only port classified as congested, while New Mangalore shows elevated conditions. Two ports are operating normally, and one has no data. Anchorage data is available for some ports but not all, suggesting variability in operational transparency.
+Paradip may see longer delays as cargo and queue rise. New Mangalore could ease with fewer ships waiting. Other ports remain stable. Vessel queues and berth waits are rising at Paradip, while New Mangalore shows a slight drop. Cargo volumes are also increasing at Paradip. Shippers may face delays at Paradip, affecting supply chains. New Mangalore's easing could lower costs for traders. Other ports remain stable for now. The rule was correct 50% of the time from 2026-12-14 to 2026-12-21 on 6 real examples. [{'port': 'Paradip', 'date': '2026-12-16', 'call': 'Likely more congested / delays next', 'outcome': 'Likely more congested / delays next', 'verdict': 'Right'}, {'port': 'Paradip', 'date': '2026-12-15', 'call': 'Likely easing / normal', 'outcome': 'Likely more congested / delays next', 'verdict': 'Wrong'}]. Short window of 8 days with only 6 real examples; treat hit rate as a first check, not a long-run proof.
 
 Missing ports and metrics are n/a. Figures adapted/derived; not official statistics; no endorsement.

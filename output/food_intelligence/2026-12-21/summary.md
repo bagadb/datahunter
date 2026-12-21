@@ -4,14 +4,14 @@ Mandi 2026-12 (month-to-date) vs CPI 2026-11.
 
 Signals: 0 WARNING, 8 WATCH, 12 EASING, 1 insufficient. 2 EASING on base effect.
 
-**Most commodities show easing, but 8 remain under watch**
+**Potato, Chana and Garlic pricier next; tomato cheaper; onions mixed**
 
-Food prices are likely to stabilize as most commodities show easing. This is due to reduced pressure on prices, and it is going to impact overall inflation trends.
+Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago.
 
 | Commodity | Signal | Score | Mandi MoM | Mandi YoY | CPI YoY | States |
 |---|---|---:|---:|---:|---:|---:|
-| Potato | WATCH | +5.98 | +0.6% | -3.4% | -16.73% | 27 |
-| Tur/Arhar (whole) | WATCH (YoY-driven) | +3.91 | -0.5% | +29.7% | +20.77% | 11 |
+| Potato | WATCH | +5.95 | +0.5% | -3.4% | -16.73% | 27 |
+| Tur/Arhar (whole) | WATCH (YoY-driven) | +3.92 | -0.5% | +29.7% | +20.77% | 11 |
 | Rice | WATCH | +1.91 | +1.1% | +2.2% | +17.21% | 8 |
 | Apple | WATCH (YoY-driven) | +0.86 | 0.0% | +3.5% | +16.57% | 8 |
 | Wheat | WATCH | +0.46 | +0.5% | +1.8% | +5.18% | 8 |
@@ -28,13 +28,13 @@ Food prices are likely to stabilize as most commodities show easing. This is due
 | Garlic | EASING (base effect) | -0.64 | +2.1% | -4.0% | +65.84% | 8 |
 | Dry chillies | EASING | -1.15 | -2.2% | -5.0% | +24.73% | 8 |
 | Mustard oil | EASING (base effect) | -1.39 | +1.4% | -2.5% | +14.57% | 8 |
-| Tomato | EASING | -6.10 | -10.1% | -41.0% | -19.23% | 26 |
-| Onion | EASING | -31.77 | -17.2% | +81.4% | +117.87% | 27 |
+| Tomato | EASING | -6.11 | -10.1% | -41.0% | -19.23% | 26 |
+| Onion | EASING | -31.78 | -17.2% | +81.4% | +117.87% | 27 |
 | Wheat atta | INSUFFICIENT DATA | n/a | +2.2% | n/a% | +3.84% | 1 |
 
 ## Insights
 
-The data indicates that while the majority of commodities are showing signs of easing, eight are still under watch, suggesting potential for price fluctuations. The CPI for food and beverages remains elevated, indicating ongoing inflationary pressures in the food sector.
+Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago. Each call looks at how wholesale prices moved over the last two months and how shop prices moved last month. If both point up, the food is likely pricier next; if both point down, it is likely to cool off. Onions disagree: wholesale moved -15.37% over two months, while shop onion prices changed 1.18% last month, so the call stays mixed. Restaurants and dhabas feel rice, dal and oil first, and packaged-food makers watch sugar, spices and wheat. Rainfall records end in December 2025, so this year's weather cannot be judged. On past months, the rule was right 897 of 1015 times (88.4%). Always saying pricier would have been right 65.3% of the time. Tomato in Jul 2023 was called 'Likely pricier next' and shop prices then changed 214.29%, which was right. Tomato in Aug 2024 was called 'Likely pricier next' but shop prices then changed -28.83%, which was a miss. On months it called, the rule matched simply repeating last month's shop-price move (88.4%). In mixed months that simple guess was right only 54.6% of the time, so the useful part is knowing when the recent trend can be trusted.
 
 ## Source freshness
 
@@ -42,7 +42,7 @@ The data indicates that while the majority of commodities are showing signs of e
 - mospi_cpi: last updated 2026-11 (ok)
 - cpi_weights: last updated CPI-2024-weights (ok)
 - cckp: last updated 2025-12 (ok)
-- data_gov_in: last updated 2026-12-21T14:00:51Z (ok)
+- data_gov_in: last updated 2026-12-21 (ok)
 - food_history: last updated 2026-11 (ok)
 
 Missing values are n/a. Figures adapted/derived; not official statistics; no endorsement.
