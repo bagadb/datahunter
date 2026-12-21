@@ -1,0 +1,59 @@
+id: trade_intelligence
+name: India Port & Trade Pulse
+short_name: Port Pulse
+version: "1.0.0"
+brand: Data Hunter
+description: >
+  Daily India port activity nowcast: cargo throughput, anchorage queues,
+  berth occupancy, and a composite Port Pulse index. Missing ports stay n/a.
+
+report:
+  title: India Port & Trade Pulse
+  modes: [client, personal, both]
+  client_pdf: trade_intelligence_report.pdf
+  personal_markdown: summary.md
+  personal_html: report.html
+
+thresholds:
+  congested_anchorage: 8
+  elevated_anchorage: 4
+  congested_occupancy_pct: 90
+  elevated_occupancy_pct: 75
+  throughput_drop_pct: -15
+  pulse_min_ports: 3
+  history_days: 7
+  paradip_typical_berths: 16
+  mangalore_typical_berths: 16
+  jnpa_typical_berths: 24
+  chennai_typical_berths: 20
+
+ports:
+  - {id: paradip, name: Paradip, locode: INPRT, registry: DH-0874}
+  - {id: jnpa, name: JNPA, locode: INNSA, registry: DH-0872}
+  - {id: mangalore, name: New Mangalore, locode: INNML, registry: DH-2176}
+  - {id: chennai, name: Chennai, locode: INMAA, registry: DH-1591}
+  - {id: deendayal, name: Deendayal, locode: INIXY, registry: DH-1567}
+
+sources:
+  paradip_pdf: "https://www.paradipport.gov.in/uploads/{yyyy}/{mm}/dtr{ddmm}.pdf"
+  jnpa_page: "https://www.jnport.gov.in/page/daily-performance-report/L0RSb0dEcWVrQUxEM1VkaStJdG5xQT09"
+  mangalore_pdf: "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/{dd}-{mm}-{yyyy}.pdf"
+  mangalore_pdf_alt: "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/{dd}-{mm}-{yyyy}_0.pdf"
+  mangalore_archive: "https://newmangaloreport.gov.in/archive-daily-vessel-position"
+  chennai_index: "https://api.chennaiport.gov.in/api/vessel-report-list"
+  chennai_pdf: "https://www.chennaiport.gov.in/api/static/default/vessel_report/{name}.pdf"
+  deendayal_json: "https://www.deendayalport.gov.in/api/berthing-status-page?populate=*"
+  coal_index: "https://coal.gov.in/public-information/monthly-statistics-at-glance"
+  steel_index: "https://steel.gov.in/monthly-summary"
+  grid_file: "https://webapi.grid-india.in/api/v1/file"
+  grid_cdn: "https://webcdn.grid-india.in/"
+
+context_sources:
+  coal: DH-1592
+  steel: DH-1593
+  grid_india: DH-1443
+
+relationships: [RL-0083, RL-0065, RL-0035]
+
+licences:
+  footer: "adapted/derived; not official statistics; no endorsement"

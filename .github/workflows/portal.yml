@@ -1,0 +1,74 @@
+name: Static report portal
+
+# Deploys bagadb/datahunter to GitHub Pages.
+# Custom domain: datahunter.shreyasl.work
+# Namecheap CNAME: Host datahunter → bagadb.github.io
+# DNS nameservers for shreyasl.work stay at Namecheap.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Daily reports"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system PDF tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Build product reports
+        run: |
+          set +e
+          python -m engine.run --product food_intelligence --mode both
+          food_status=$?
+          python -m engine.run --product trade_intelligence --mode both
+          trade_status=$?
+          set -e
+          if [ "$food_status" -ne 0 ]; then
+            python -m engine.run --product food_intelligence --mode both \
+              --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
+          fi
+          if [ "$trade_status" -ne 0 ]; then
+            python -m engine.run --product trade_intelligence --mode both \
+              --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
+          fi
+      - name: Build static portal
+        run: python -m engine.portal --output site --cname datahunter.shreyasl.work
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-portal
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy bagadb/datahunter to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

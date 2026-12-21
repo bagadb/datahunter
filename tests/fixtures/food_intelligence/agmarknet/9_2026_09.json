@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_september_2026": 2527.6,
+   "prices_august_2026": 2537.43,
+   "prices_september_2025": 2476.45,
+   "change_over_previous_month": -0.3873998494539732,
+   "change_over_previous_year": 2.0654566011831577
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_september_2026": 2552.88,
+   "prices_august_2026": 2562.8,
+   "prices_september_2025": 2501.22,
+   "change_over_previous_month": -0.3870766349305499,
+   "change_over_previous_year": 2.0653920886607446
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_september_2026": 2578.16,
+   "prices_august_2026": 2588.18,
+   "prices_september_2025": 2525.98,
+   "change_over_previous_month": -0.3871446344535512,
+   "change_over_previous_year": 2.065732903665096
+  },
+  {
+   "state": "Gujarat",
+   "prices_september_2026": 2603.43,
+   "prices_august_2026": 2613.55,
+   "prices_september_2025": 2550.75,
+   "change_over_previous_month": -0.3872127948575832,
+   "change_over_previous_year": 2.0652749191414133
+  },
+  {
+   "state": "Karnataka",
+   "prices_september_2026": 2628.71,
+   "prices_august_2026": 2638.92,
+   "prices_september_2025": 2575.51,
+   "change_over_previous_month": -0.3869007018022508,
+   "change_over_previous_year": 2.065610306308252
+  },
+  {
+   "state": "Rajasthan",
+   "prices_september_2026": 2653.98,
+   "prices_august_2026": 2664.3,
+   "prices_september_2025": 2600.28,
+   "change_over_previous_month": -0.3873437675937508,
+   "change_over_previous_year": 2.065162213300109
+  },
+  {
+   "state": "Punjab",
+   "prices_september_2026": 2679.26,
+   "prices_august_2026": 2689.67,
+   "prices_september_2025": 2625.04,
+   "change_over_previous_month": -0.3870363278766442,
+   "change_over_previous_year": 2.0654923353548904
+  },
+  {
+   "state": "West Bengal",
+   "prices_september_2026": 2704.54,
+   "prices_august_2026": 2715.05,
+   "prices_september_2025": 2649.81,
+   "change_over_previous_month": -0.387101526675393,
+   "change_over_previous_year": 2.0654311063812214
+  }
+ ],
+ "average": {
+  "prices_september_2026": 2616.07,
+  "prices_august_2026": 2626.2375,
+  "prices_september_2025": 2563.13
+ }
+}

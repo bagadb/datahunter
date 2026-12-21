@@ -1,0 +1,331 @@
+{
+ "data": [
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "January",
+   "sector": "Combined",
+   "index": 111.35,
+   "inflation": 3.52
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "January",
+   "sector": "Rural",
+   "index": 111.35,
+   "inflation": 3.52
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "January",
+   "sector": "Urban",
+   "index": 111.35,
+   "inflation": 3.52
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "February",
+   "sector": "Combined",
+   "index": 111.5,
+   "inflation": 3.43
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "February",
+   "sector": "Rural",
+   "index": 111.5,
+   "inflation": 3.43
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "February",
+   "sector": "Urban",
+   "index": 111.5,
+   "inflation": 3.43
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "March",
+   "sector": "Combined",
+   "index": 111.65,
+   "inflation": 3.32
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "March",
+   "sector": "Rural",
+   "index": 111.65,
+   "inflation": 3.32
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "March",
+   "sector": "Urban",
+   "index": 111.65,
+   "inflation": 3.32
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "April",
+   "sector": "Combined",
+   "index": 111.8,
+   "inflation": 3.19
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "April",
+   "sector": "Rural",
+   "index": 111.8,
+   "inflation": 3.19
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "April",
+   "sector": "Urban",
+   "index": 111.8,
+   "inflation": 3.19
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "May",
+   "sector": "Combined",
+   "index": 111.95,
+   "inflation": 3.04
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "May",
+   "sector": "Rural",
+   "index": 111.95,
+   "inflation": 3.04
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "May",
+   "sector": "Urban",
+   "index": 111.95,
+   "inflation": 3.04
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "June",
+   "sector": "Combined",
+   "index": 112.1,
+   "inflation": 2.89
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "June",
+   "sector": "Rural",
+   "index": 112.1,
+   "inflation": 2.89
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "June",
+   "sector": "Urban",
+   "index": 112.1,
+   "inflation": 2.89
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "July",
+   "sector": "Combined",
+   "index": 112.25,
+   "inflation": 2.73
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "July",
+   "sector": "Rural",
+   "index": 112.25,
+   "inflation": 2.73
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "July",
+   "sector": "Urban",
+   "index": 112.25,
+   "inflation": 2.73
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "August",
+   "sector": "Combined",
+   "index": 112.4,
+   "inflation": 2.57
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "August",
+   "sector": "Rural",
+   "index": 112.4,
+   "inflation": 2.57
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "August",
+   "sector": "Urban",
+   "index": 112.4,
+   "inflation": 2.57
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "September",
+   "sector": "Combined",
+   "index": 112.55,
+   "inflation": 2.42
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "September",
+   "sector": "Rural",
+   "index": 112.55,
+   "inflation": 2.42
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "September",
+   "sector": "Urban",
+   "index": 112.55,
+   "inflation": 2.42
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "October",
+   "sector": "Combined",
+   "index": 112.7,
+   "inflation": 2.29
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "October",
+   "sector": "Rural",
+   "index": 112.7,
+   "inflation": 2.29
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "October",
+   "sector": "Urban",
+   "index": 112.7,
+   "inflation": 2.29
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "November",
+   "sector": "Combined",
+   "index": 112.85,
+   "inflation": 2.18
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "November",
+   "sector": "Rural",
+   "index": 112.85,
+   "inflation": 2.18
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "November",
+   "sector": "Urban",
+   "index": 112.85,
+   "inflation": 2.18
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "December",
+   "sector": "Combined",
+   "index": 113.0,
+   "inflation": 2.09
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "December",
+   "sector": "Rural",
+   "index": 113.0,
+   "inflation": 2.09
+  },
+  {
+   "item": "Dry chillies",
+   "code": "01.1.17",
+   "year": "2025",
+   "month": "December",
+   "sector": "Urban",
+   "index": 113.0,
+   "inflation": 2.09
+  }
+ ],
+ "meta_data": {
+  "totalPages": 1
+ }
+}

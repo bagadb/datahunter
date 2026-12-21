@@ -1,0 +1,58 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_july_2026": 3301.33,
+   "prices_june_2026": 3363.0,
+   "prices_july_2025": 3234.29,
+   "change_over_previous_month": -1.8337793636634014,
+   "change_over_previous_year": 2.0727887728063887
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_july_2026": 3334.34,
+   "prices_june_2026": 3396.63,
+   "prices_july_2025": 3266.64,
+   "change_over_previous_month": -1.8338765187847939,
+   "change_over_previous_year": 2.0724658976807975
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_july_2026": 3367.35,
+   "prices_june_2026": 3430.26,
+   "prices_july_2025": 3298.98,
+   "change_over_previous_month": -1.8339717689038193,
+   "change_over_previous_year": 2.0724587599803446
+  },
+  {
+   "state": "Gujarat",
+   "prices_july_2026": 3400.37,
+   "prices_june_2026": 3463.89,
+   "prices_july_2025": 3331.32,
+   "change_over_previous_month": -1.8337764767356934,
+   "change_over_previous_year": 2.072751942173068
+  },
+  {
+   "state": "Karnataka",
+   "prices_july_2026": 3433.38,
+   "prices_june_2026": 3497.52,
+   "prices_july_2025": 3363.67,
+   "change_over_previous_month": -1.8338708570644346,
+   "change_over_previous_year": 2.072438735072102
+  },
+  {
+   "state": "Rajasthan",
+   "prices_july_2026": 3466.39,
+   "prices_june_2026": 3531.15,
+   "prices_july_2025": 3396.01,
+   "change_over_previous_month": -1.8339634396726368,
+   "change_over_previous_year": 2.072432059976248
+  }
+ ],
+ "average": {
+  "prices_july_2026": 3383.86,
+  "prices_june_2026": 3447.0750000000003,
+  "prices_july_2025": 3315.151666666667
+ }
+}

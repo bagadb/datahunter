@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_december_2026": 2865.04,
+   "prices_november_2026": 2833.87,
+   "prices_december_2025": 2803.37,
+   "change_over_previous_month": 1.0999093112951552,
+   "change_over_previous_year": 2.199852320599849
+  },
+  {
+   "state": "Uttar Pradesh",
+   "prices_december_2026": 2893.69,
+   "prices_november_2026": 2862.2,
+   "prices_december_2025": 2831.4,
+   "change_over_previous_month": 1.1002026413248656,
+   "change_over_previous_year": 2.199971745426299
+  },
+  {
+   "state": "Madhya Pradesh",
+   "prices_december_2026": 2922.34,
+   "prices_november_2026": 2890.54,
+   "prices_december_2025": 2859.43,
+   "change_over_previous_month": 1.1001404581842955,
+   "change_over_previous_year": 2.200088828892488
+  },
+  {
+   "state": "Gujarat",
+   "prices_december_2026": 2950.99,
+   "prices_november_2026": 2918.88,
+   "prices_december_2025": 2887.47,
+   "change_over_previous_month": 1.1000794825412274,
+   "change_over_previous_year": 2.199849695408096
+  },
+  {
+   "state": "Karnataka",
+   "prices_december_2026": 2979.64,
+   "prices_november_2026": 2947.22,
+   "prices_december_2025": 2915.5,
+   "change_over_previous_month": 1.1000196795624362,
+   "change_over_previous_year": 2.199965700565931
+  },
+  {
+   "state": "Rajasthan",
+   "prices_december_2026": 3008.29,
+   "prices_november_2026": 2975.56,
+   "prices_december_2025": 2943.53,
+   "change_over_previous_month": 1.0999610157415685,
+   "change_over_previous_year": 2.2000794963869863
+  },
+  {
+   "state": "Punjab",
+   "prices_december_2026": 3036.94,
+   "prices_november_2026": 3003.9,
+   "prices_december_2025": 2971.56,
+   "change_over_previous_month": 1.0999034588368373,
+   "change_over_previous_year": 2.20019114539165
+  },
+  {
+   "state": "West Bengal",
+   "prices_december_2026": 3065.59,
+   "prices_november_2026": 3032.24,
+   "prices_december_2025": 2999.6,
+   "change_over_previous_month": 1.0998469778118025,
+   "change_over_previous_year": 2.1999599946659565
+  }
+ ],
+ "average": {
+  "prices_december_2026": 2965.315,
+  "prices_november_2026": 2933.0512499999995,
+  "prices_december_2025": 2901.4825
+ }
+}

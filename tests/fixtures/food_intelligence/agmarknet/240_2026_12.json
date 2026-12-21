@@ -1,0 +1,18 @@
+{
+ "success": true,
+ "rows": [
+  {
+   "state": "Maharashtra",
+   "prices_december_2026": 3063.44,
+   "prices_november_2026": 2997.13,
+   "prices_december_2025": null,
+   "change_over_previous_month": 2.2124499104142936,
+   "change_over_previous_year": null
+  }
+ ],
+ "average": {
+  "prices_december_2026": 3063.44,
+  "prices_november_2026": 2997.13,
+  "prices_december_2025": null
+ }
+}
