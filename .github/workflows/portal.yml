@@ -8,7 +8,7 @@ name: Static report portal
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_run:
     workflows: ["Daily reports"]
     types: [completed]
