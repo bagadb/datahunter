@@ -86,7 +86,7 @@ def build(ctx, analysis, mode: str) -> None:
         "rainfall_note": "Rainfall records end in December 2025, so this year's weather cannot be judged.",
         "freshness": ctx.freshness.as_dict(),
     }
-    commentary = generate_commentary(evidence)
+    commentary = ctx.extras.get("commentary") or generate_commentary(evidence)
     ctx.extras["commentary"] = commentary
     ctx.extras["narrative"] = commentary.as_dict()
     summary = _write_summary_stub(ctx, analysis, commentary)

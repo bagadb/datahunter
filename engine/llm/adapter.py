@@ -153,9 +153,22 @@ def commentary_source_label(
     text = (source or "").strip()
     if text.startswith("llm"):
         if "(" in text:
-            return text
-        resolved = (model or llm_config().get("model") or DEFAULT_KAGGLE_MODEL).strip()
-        return f"llm ({resolved})"
+            label = text
+        else:
+            resolved = (model or llm_config().get("model") or DEFAULT_KAGGLE_MODEL).strip()
+            label = f"llm ({resolved})"
+        if "partial fallback:" in label:
+            return label
+        detail_txt = (detail or "").strip()
+        if "fallback:" in detail_txt and any(f"{name}=llm" in detail_txt for name in ("headline_layer1", "layer2", "layer3", "layer4")):
+            failed = [
+                part.split("=", 1)[0]
+                for part in detail_txt.split(";")
+                if "=fallback:" in part.replace(" ", "")
+            ]
+            if failed:
+                return f"{label}; partial fallback: {', '.join(s.strip() for s in failed)}"
+        return label
     if text.startswith("fallback:"):
         return text
     reason = (detail or text or "deterministic fallback").strip()
@@ -447,15 +460,26 @@ def _prompt(evidence: dict) -> str:
     )
 
 
-def _progressive_payload(cfg: dict[str, str], evidence: dict, json_mode: bool) -> dict[str, Any]:
+def _progressive_payload(
+    cfg: dict[str, str],
+    evidence: dict,
+    json_mode: bool,
+    section: str,
+) -> dict[str, Any]:
     product = str(evidence.get("product") or "food_intelligence")
+    prompt = progressive.section_user_prompt(evidence, section)
+    combined = progressive.section_prompt_text(evidence, section)
+    if len(combined) > progressive.MAX_PROMPT_CHARS:
+        raise RuntimeError(
+            f"{section} prompt is {len(combined)} chars, over the {progressive.MAX_PROMPT_CHARS} char cap"
+        )
     body: dict[str, Any] = {
         "model": cfg["model"],
         "temperature": 0.4,
-        "max_tokens": 2400,
+        "max_tokens": 900,
         "messages": [
-            {"role": "system", "content": progressive.system_prompt(product)},
-            {"role": "user", "content": progressive.user_prompt(evidence)},
+            {"role": "system", "content": progressive.system_prompt(product, section)},
+            {"role": "user", "content": prompt},
         ],
     }
     if json_mode:
@@ -465,7 +489,7 @@ def _progressive_payload(cfg: dict[str, str], evidence: dict, json_mode: bool) -
     return body
 
 
-def _call_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> str:
+def _call_section(cfg: dict[str, str], evidence: dict, section: str, timeout: int) -> str:
     url = f"{cfg['base_url']}/chat/completions"
     headers = _request_headers(cfg)
     last_error: Exception | None = None
@@ -474,7 +498,7 @@ def _call_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> str:
             response = requests.post(
                 url,
                 headers=headers,
-                json=_progressive_payload(cfg, evidence, json_mode=json_mode),
+                json=_progressive_payload(cfg, evidence, json_mode=json_mode, section=section),
                 timeout=(10, min(int(timeout), 60)),
             )
             response.raise_for_status()
@@ -483,6 +507,52 @@ def _call_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> str:
             last_error = exc
             continue
     raise RuntimeError(str(last_error) if last_error else "LLM call failed")
+
+
+def _generate_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> CommentaryResult:
+    fallback_copy = progressive.fallback_copy(evidence)
+    copy = json.loads(json.dumps(fallback_copy))
+    status: dict[str, str] = {}
+    llm_sections = 0
+    for section in progressive.SECTIONS:
+        try:
+            raw = _call_section(cfg, evidence, section, timeout)
+        except Exception as exc:  # noqa: BLE001
+            status[section] = f"fallback: LLM call failed: {exc}"
+            continue
+        parsed = progressive.parse_section_copy(raw, section)
+        if not parsed:
+            status[section] = "fallback: rejected unstructured LLM section copy"
+            continue
+        issues = progressive.validate_section(parsed, evidence, section, fabricated_numbers)
+        if issues:
+            status[section] = "fallback: rejected LLM narrative: " + "; ".join(issues)
+            continue
+        copy = progressive.apply_section(copy, parsed, section)
+        status[section] = "llm"
+        llm_sections += 1
+
+    detail = progressive.section_status_detail(status)
+    if llm_sections == 0:
+        reasons = [status[s] for s in progressive.SECTIONS if s in status]
+        return CommentaryResult(
+            text=progressive.flatten_commentary(fallback_copy),
+            source="fallback",
+            grounded=True,
+            detail=detail or (reasons[0] if reasons else "deterministic fallback"),
+            catchy_headline=fallback_copy["headline"],
+            layman_summary=fallback_copy["layer1_whats_coming"],
+            report_copy=fallback_copy,
+        )
+    return CommentaryResult(
+        text=progressive.flatten_commentary(copy),
+        source="llm",
+        grounded=True,
+        detail=detail,
+        catchy_headline=copy["headline"],
+        layman_summary=copy["layer1_whats_coming"],
+        report_copy=copy,
+    )
 
 
 def generate_commentary(evidence: dict, timeout: int | None = None) -> CommentaryResult:
@@ -494,31 +564,14 @@ def generate_commentary(evidence: dict, timeout: int | None = None) -> Commentar
 
     progressive_mode = bool(evidence.get("backtest") or evidence.get("forward_calls"))
     wait = timeout if timeout is not None else (60 if progressive_mode else 20)
+    if progressive_mode:
+        return _generate_progressive(cfg, evidence, wait)
+
     try:
-        raw = _call_progressive(cfg, evidence, wait) if progressive_mode else _call_llm(cfg, _prompt(evidence), wait)
+        raw = _call_llm(cfg, _prompt(evidence), wait)
     except Exception as exc:  # noqa: BLE001
         fallback.detail = f"LLM call failed: {exc}"
         return fallback
-
-    if progressive_mode:
-        parsed = progressive.parse_report_copy(raw)
-        if not parsed:
-            fallback.detail = "rejected unstructured LLM report copy"
-            return fallback
-        copy = progressive.normalize_copy(parsed, fallback.report_copy or progressive.fallback_copy(evidence))
-        issues = progressive.validate_copy(copy, evidence, fabricated_numbers)
-        if issues:
-            fallback.detail = "rejected LLM narrative: " + "; ".join(issues)
-            return fallback
-        return CommentaryResult(
-            text=progressive.flatten_commentary(copy),
-            source="llm",
-            grounded=True,
-            detail="ok",
-            catchy_headline=copy["headline"],
-            layman_summary=copy["layer1_whats_coming"],
-            report_copy=copy,
-        )
 
     parsed = parse_narrative_payload(raw)
     if not parsed:
