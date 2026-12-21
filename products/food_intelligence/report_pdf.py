@@ -290,6 +290,82 @@ def build_report(out_dir, pdf_path, mode="client"):
         ]))
         st += [Spacer(1, 6), tc]
 
+    copy = summ.get("report_copy") or {}
+    backtest = summ.get("backtest") or {}
+    calls = ((backtest.get("today") or {}).get("calls") or [])
+    if calls:
+        st.append(Paragraph("What's likely to happen next", h1))
+        st.append(Paragraph(xml((copy.get("layer1_whats_coming") or summ.get("layman_summary") or "")), S("l1", fontSize=9, leading=12)))
+        call_header = ["Food", "Call", "Leading signal", "Past hit rate"]
+        call_data = [call_header]
+        for row in calls:
+            hit = row.get("same_direction_hit_rate_pct")
+            n = row.get("same_direction_calls_tested")
+            if hit is None:
+                hit = row.get("commodity_hit_rate_next_release_pct")
+                n = row.get("commodity_calls_tested")
+            hit_txt = "n/a" if hit is None else f"{hit}% (n={n})"
+            call_data.append([
+                str(row.get("commodity") or ""),
+                str(row.get("call") or ""),
+                str(row.get("leading_signal") or "n/a"),
+                hit_txt,
+            ])
+        ct = Table(call_data, colWidths=[W * 0.22, W * 0.24, W * 0.34, W * 0.20])
+        ct.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("FONTSIZE", (0, 0), (-1, -1), 7.2),
+            ("GRID", (0, 0), (-1, -1), 0.3, RULE),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ]))
+        st += [ct, Spacer(1, 8)]
+        layer2 = copy.get("layer2_why_and_business") or {}
+        layer3 = copy.get("layer3_track_record") or {}
+        overall = ((backtest.get("overall") or {}).get("next_release") or {})
+        span = backtest.get("backtest_span") or {}
+        st.append(Paragraph("The leading trends behind these calls", h1))
+        st.append(Paragraph(xml(layer2.get("why") or ""), S("why", fontSize=8.6, leading=11.4)))
+        st.append(Paragraph(xml(layer2.get("business") or ""), S("biz", fontSize=8.6, leading=11.4)))
+        st.append(Paragraph("If this process ran in the past, would it have been right?", h1))
+        st.append(Paragraph(xml(layer3.get("summary") or ""), S("bt", fontSize=8.6, leading=11.4)))
+        st.append(Paragraph(xml(layer3.get("examples") or ""), S("ex", fontSize=8.6, leading=11.4)))
+        st.append(Paragraph(xml(layer3.get("limits") or ""), S("lim", fontSize=8.6, leading=11.4)))
+        st.append(Paragraph(
+            f"Window {span.get('first_decision_month') or 'n/a'} to {span.get('last_decision_month') or 'n/a'}: "
+            f"{overall.get('correct') if overall.get('correct') is not None else 'n/a'} of {overall.get('calls') if overall.get('calls') is not None else 'n/a'} directional calls right "
+            f"({overall.get('hit_rate_pct') if overall.get('hit_rate_pct') is not None else 'n/a'}%). Always saying pricier: {overall.get('baseline_always_pricier_pct') if overall.get('baseline_always_pricier_pct') is not None else 'n/a'}%. "
+            f"Pricier calls {overall.get('pricier_hit_rate_pct') if overall.get('pricier_hit_rate_pct') is not None else 'n/a'}%. Cool-off calls {overall.get('cheaper_hit_rate_pct') if overall.get('cheaper_hit_rate_pct') is not None else 'n/a'}%.",
+            small,
+        ))
+        hits = backtest.get("hits_and_misses") or []
+        if hits:
+            hm = [["Food", "Month", "Call", "Next shop move %", "Verdict"]]
+            for row in hits[:8]:
+                hm.append([
+                    str(row.get("commodity") or ""),
+                    str(row.get("decision_month") or ""),
+                    str(row.get("call") or ""),
+                    str(row.get("next_retail_monthly_change_pct") if row.get("next_retail_monthly_change_pct") is not None else "n/a"),
+                    str(row.get("verdict") or ""),
+                ])
+            ht = Table(hm, colWidths=[W * 0.24, W * 0.18, W * 0.26, W * 0.16, W * 0.16])
+            ht.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTSIZE", (0, 0), (-1, -1), 7.2),
+                ("GRID", (0, 0), (-1, -1), 0.3, RULE),
+                ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ]))
+            st += [Spacer(1, 6), ht, Spacer(1, 8)]
+
     st.append(Paragraph("1. Summary", h1))
     W_ = df[df.signal == "WARNING"]
     WT = df[df.signal == "WATCH"]

@@ -23,7 +23,7 @@ def test_live_mode_seeds_baseline_on_empty_data_and_passes_min_24(tmp_path):
     assert not hist.exists()
     meta = history.ensure_history_store(hist, fixtures=None, min_months=history.MIN_PAIRS)
     assert meta["seeded"] is True
-    assert meta["history_baseline"] == "bundled_historical_baseline"
+    assert meta["history_baseline"] == "real_historical_baseline"
     assert meta["months_before_seed"] < 24
     assert meta["months_after_seed"] >= 24
 

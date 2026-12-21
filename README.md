@@ -135,7 +135,7 @@ The workflow runs `food_intelligence` and `trade_intelligence` (`--mode both`), 
 
 Live HTTP fetches use a 10s connect timeout, a 20s read timeout, and at most one retry. If a live source fails or times out, the run falls back to the bundled fixture or cached snapshot for that source and records the failure, fallback, and stale freshness in `run_summary.json` and `/bts/`. A failed live fetch is never marked as a successful live pull.
 
-On a fresh runner, Food Intelligence seeds `data/food_intelligence/history/` from the bundled historical baseline when fewer than 24 months are stored, then overlays the live closed months so recent live data wins. `engine.run` and `engine.publish` print `commentary_source` (`llm (kaggle-llm)` or `fallback: <reason>`). `engine.publish` runs every configured product before failing, and never opens a review pull request from unvalidated output.
+On a fresh runner, Food Intelligence seeds `data/food_intelligence/history/` from the real historical baseline in `baselines/food_intelligence/` when fewer than 24 months are stored, then overlays the live closed months so recent live data wins. Trade Intelligence seeds `data/trade_intelligence/history/` from `baselines/trade_intelligence/port_daily.csv` and appends each new daily snapshot. Both products write a walk-forward backtest on every run. `engine.run` and `engine.publish` print `commentary_source` (`llm (kaggle-llm)` or `fallback: <reason>`). `engine.publish` runs every configured product before failing, and never opens a review pull request from unvalidated output.
 
 Optional Kaggle LLM secrets belong in GitHub repo **Settings → Secrets and variables → Actions**:
 

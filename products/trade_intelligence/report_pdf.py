@@ -139,6 +139,54 @@ def build_report(out_dir, pdf_path, mode="client"):
         story.append(meaning)
         story.append(Spacer(1, 8))
 
+    copy = summ.get("report_copy") or {}
+    backtest = summ.get("backtest") or {}
+    calls = ((backtest.get("today") or {}).get("calls") or [])
+    if calls:
+        story.append(Paragraph("What's likely to happen next", h1))
+        story.append(Paragraph(xml(copy.get("layer1_whats_coming") or summ.get("layman_summary") or ""), body))
+        call_data = [["Port", "Call", "Leading signal", "Past hit rate"]]
+        for row in calls:
+            hit = row.get("hit_rate_pct")
+            n = row.get("calls_tested")
+            hit_txt = "n/a" if hit is None else f"{hit}% (n={n})"
+            call_data.append([
+                str(row.get("port") or ""),
+                str(row.get("call") or ""),
+                str(row.get("leading_signal") or "n/a"),
+                hit_txt,
+            ])
+        ct = Table(call_data, colWidths=[28*mm, 42*mm, 70*mm, 28*mm])
+        ct.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("FONTSIZE", (0, 0), (-1, -1), 7.2),
+            ("GRID", (0, 0), (-1, -1), 0.3, RULE),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+        ]))
+        story.append(ct)
+        story.append(Spacer(1, 8))
+        layer2 = copy.get("layer2_why_and_business") or {}
+        layer3 = copy.get("layer3_track_record") or {}
+        overall = backtest.get("overall") or {}
+        span = backtest.get("backtest_span") or {}
+        story.append(Paragraph("The leading trends behind these calls", h1))
+        story.append(Paragraph(xml(layer2.get("why") or ""), body))
+        story.append(Paragraph(xml(layer2.get("business") or ""), body))
+        story.append(Paragraph("If this process ran in the past, would it have been right?", h1))
+        story.append(Paragraph(xml(layer3.get("summary") or ""), body))
+        story.append(Paragraph(xml(layer3.get("examples") or ""), body))
+        story.append(Paragraph(xml(layer3.get("limits") or ""), body))
+        story.append(Paragraph(
+            f"Real window {span.get('first_date') or 'n/a'} to {span.get('last_date') or 'n/a'}: "
+            f"{overall.get('correct') if overall.get('correct') is not None else 'n/a'} of {overall.get('calls') if overall.get('calls') is not None else 'n/a'} scored calls right "
+            f"({overall.get('hit_rate_pct') if overall.get('hit_rate_pct') is not None else 'n/a'}%).",
+            small,
+        ))
+
     label = S("kpi-label", fontSize=7.4, leading=9, textColor=GREY)
     value = S("kpi-value", fn="Helvetica-Bold", fontSize=16, leading=19, textColor=NAVY)
     value_red = S("kpi-red", fn="Helvetica-Bold", fontSize=16, leading=19, textColor=RED)

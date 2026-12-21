@@ -33,7 +33,7 @@ def test_e2e_outputs_and_checks(e2e_run):
     for name in (
         "pressure_scores.csv", "mandi_national.csv", "mandi_states.csv", "cpi_items.csv",
         "early_warning.png", "score_drivers.png", "run_summary.json", "summary.md",
-        "report.html", "food_inflation_report.pdf",
+        "report.html", "food_inflation_report.pdf", "signals_and_backtest.json", "forward_calls.csv",
     ):
         assert (out / name).exists(), name
     df = pd.read_csv(out / "pressure_scores.csv")
@@ -45,11 +45,15 @@ def test_e2e_outputs_and_checks(e2e_run):
     html = (out / "report.html").read_text()
     assert "tabular-nums" in html
     assert "Freshness" in html
-    assert "What this actually means" in html
+    assert "What's likely to happen next" in html
+    assert "Past track record" in html or "would it have been right" in html
     assert summary["catchy_headline"]
     assert summary["layman_summary"]
     assert summary["approval_status"] == "pending_review"
     assert summary["catchy_headline"] in html
+    backtest = json.loads((out / "signals_and_backtest.json").read_text())
+    assert backtest.get("today", {}).get("calls")
+    assert (backtest.get("overall") or {}).get("next_release", {}).get("calls", 0) > 0
     md = (out / "summary.md").read_text()
     assert "India Food-Inflation" in md
     pdf = out / "food_inflation_report.pdf"

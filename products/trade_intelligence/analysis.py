@@ -7,6 +7,8 @@ import pandas as pd
 
 from engine.analytics.helpers import pct_change
 from engine.validation.framework import CheckResult
+from products.trade_intelligence.history import history_dir, update_store
+from products.trade_intelligence.signals import run_backtest, write_backtest
 
 
 def _nan(x):
@@ -187,6 +189,19 @@ def run(ctx, fetched: dict) -> dict:
         "steel_month": (fetched.get("steel") or {}).get("month"),
         "grid_file": (fetched.get("grid") or {}).get("latest_file"),
     }
+    hist_dir = history_dir(ctx.workdir)
+    stored, hist_meta = update_store(hist_dir, fetched)
+    ctx.freshness.record(
+        "trade_history",
+        endpoint=hist_meta.get("baseline_dir"),
+        last_updated=hist_meta.get("last_obs_date"),
+        ok=bool(hist_meta.get("rows_after_overlay")),
+        history_baseline=hist_meta.get("history_baseline"),
+        live_overlay=True,
+        rows_after_overlay=hist_meta.get("rows_after_overlay"),
+        fetch_status="baseline_plus_daily_snapshots",
+    )
+    backtest = run_backtest(stored, latest_table=table, context=context)
     summary = {
         "pulse_index": None if pd.isna(pulse) else round(pulse, 1),
         "total_cargo_t": None if pd.isna(total_cargo) else round(total_cargo, 1),
@@ -194,6 +209,9 @@ def run(ctx, fetched: dict) -> dict:
         "ports": table.to_dict(orient="records"),
         "context": context,
         "history": history_rows,
+        "history_store": hist_meta,
+        "backtest": backtest,
+        "forward_calls": (backtest.get("today") or {}).get("calls") or [],
     }
     display = table.copy()
     for col in (
@@ -209,8 +227,15 @@ def run(ctx, fetched: dict) -> dict:
         pd.DataFrame(columns=["port", "obs_date", "cargo_t", "berthed", "anchorage"]).to_csv(
             ctx.output_dir / "port_history.csv", index=False
         )
+    stored.to_csv(ctx.output_dir / "port_daily_history.csv", index=False)
+    write_backtest(backtest, ctx.output_dir / "signals_and_backtest.json")
+    calls = (backtest.get("today") or {}).get("calls") or []
+    if calls:
+        pd.DataFrame(calls).to_csv(ctx.output_dir / "forward_calls.csv", index=False)
     return {
         "table": table,
+        "backtest": backtest,
+        "history_store": stored,
         "counts": counts,
         "pulse": pulse,
         "total_cargo": total_cargo,

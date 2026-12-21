@@ -146,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
             "commentary_detail": commentary_detail,
             "catchy_headline": narrative.get("catchy_headline") or (commentary.catchy_headline if commentary else None),
             "layman_summary": narrative.get("layman_summary") or (commentary.layman_summary if commentary else None),
+            "report_copy": narrative.get("report_copy") or (commentary.report_copy if commentary else None),
             **pending_fields(),
         }
         (out / "run_summary.json").write_text(json.dumps(json_safe(summary), indent=2))

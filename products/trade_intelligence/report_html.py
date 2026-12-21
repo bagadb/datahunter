@@ -17,17 +17,20 @@ def _esc(x) -> str:
 
 
 def _pill(status: str) -> str:
-    klass = {"CONGESTED": "warn", "ELEVATED": "watch", "NORMAL": "normal"}.get(status, "na")
+    klass = {
+        "CONGESTED": "warn",
+        "ELEVATED": "watch",
+        "NORMAL": "normal",
+        "Likely more congested / delays next": "warn",
+        "Likely easing / normal": "normal",
+        "Watch / mixed": "watch",
+    }.get(status, "na")
     return f'<span class="pill {klass}">{_esc(status)}</span>'
 
 
 def _cell(x, kind="num") -> str:
     if kind == "pct":
-        text = na(x, 1, True) + ("" if na(x, 1) == "n/a" else "%")
-        if na(x, 1) == "n/a":
-            text = "n/a"
-        else:
-            text = na(x, 1, True) + "%"
+        text = "n/a" if na(x, 1) == "n/a" else na(x, 1, True) + "%"
     elif kind == "occ":
         text = "n/a" if na(x, 1) == "n/a" else na(x, 1) + "%"
     elif kind == "int":
@@ -37,15 +40,36 @@ def _cell(x, kind="num") -> str:
     return f'<span class="num">{_esc(text)}</span>'
 
 
+def _copy(summary: dict) -> dict:
+    copy = summary.get("report_copy") or {}
+    if copy:
+        return copy
+    return {
+        "headline": summary.get("catchy_headline") or "",
+        "layer1_whats_coming": summary.get("layman_summary") or "",
+        "layer2_why_and_business": {"why": "", "business": ""},
+        "layer3_track_record": {"summary": "", "examples": "", "limits": ""},
+        "layer4_technical": {"chart_titles": {}, "explainers": {}, "analyst_bullets": []},
+    }
+
+
 def build_html(out_dir: Path, analysis: dict, summary: dict) -> Path:
     out_dir = Path(out_dir)
     df = analysis["table"]
     counts = analysis["counts"]
-    commentary = summary.get("commentary") or ""
-    catchy = summary.get("catchy_headline") or ""
-    layman = summary.get("layman_summary") or ""
+    copy = _copy(summary)
+    layer2 = copy.get("layer2_why_and_business") or {}
+    layer3 = copy.get("layer3_track_record") or {}
+    layer4 = copy.get("layer4_technical") or {}
+    titles = layer4.get("chart_titles") or {}
+    explainers = layer4.get("explainers") or {}
     freshness = summary.get("freshness") or {}
     context = analysis.get("context") or {}
+    backtest = analysis.get("backtest") or summary.get("backtest") or {}
+    calls = ((backtest.get("today") or {}).get("calls") or [])
+    overall = backtest.get("overall") or {}
+    span = backtest.get("backtest_span") or {}
+    hits = backtest.get("hits_and_misses") or []
 
     rows = []
     for r in df.itertuples():
@@ -68,19 +92,55 @@ def build_html(out_dir: Path, analysis: dict, summary: dict) -> Path:
             )
         )
 
+    call_rows = []
+    for r in calls:
+        hit = r.get("hit_rate_pct")
+        n = r.get("calls_tested")
+        hit_txt = "n/a" if hit is None else f"{hit}% ({n} past calls)"
+        call_rows.append(
+            "<tr data-name='{name}'><td>{name}</td><td>{pill}</td><td>{lead}</td><td class='r'>{hit}</td></tr>".format(
+                name=_esc(r.get("port")),
+                pill=_pill(r.get("call") or ""),
+                lead=_esc(r.get("leading_signal") or "n/a"),
+                hit=_esc(hit_txt),
+            )
+        )
+
+    hit_rows = []
+    for r in hits:
+        klass = "normal" if r.get("correct") else "warn"
+        hit_rows.append(
+            "<tr><td>{p}</td><td>{d}</td><td>{call}</td><td>{nxt}</td>"
+            "<td><span class='pill {k}'>{v}</span></td></tr>".format(
+                p=_esc(str(r.get("port") or "").title()),
+                d=_esc(r.get("decision_date")),
+                call=_esc(r.get("call")),
+                nxt=_esc(r.get("next_date")),
+                k=klass,
+                v=_esc(r.get("verdict") or ("Right" if r.get("correct") else "Wrong")),
+            )
+        )
+
     fresh_rows = []
+    fallback_notes = []
     for src, row in freshness.items():
+        status = "ok" if row.get("ok") else "degraded"
+        if row.get("fallback") or row.get("fetch_status") == "fallback_fixture":
+            status = "cached / stale"
+            fallback_notes.append(f"{src} fell back to cached data.")
         fresh_rows.append(
             "<tr><td>{s}</td><td>{d}</td><td>{ok}</td><td class='endpoint'>{e}</td></tr>".format(
                 s=_esc(src),
                 d=_esc(row.get("last_updated") or "n/a"),
-                ok="ok" if row.get("ok") else "degraded",
+                ok=_esc(status),
                 e=_esc(row.get("endpoint") or ""),
             )
         )
 
     downloads = []
     for name, label in (
+        ("forward_calls.csv", "Forward calls CSV"),
+        ("signals_and_backtest.json", "Backtest JSON"),
         ("port_pulse.csv", "Port pulse CSV"),
         ("port_history.csv", "Port history CSV"),
         ("trade_intelligence_report.pdf", "Client PDF"),
@@ -95,9 +155,20 @@ def build_html(out_dir: Path, analysis: dict, summary: dict) -> Path:
         "cargo": [None if pd.isna(v) else float(v) for v in df["cargo_t"]],
         "anchorage": [None if pd.isna(v) else float(v) for v in df["anchorage"]],
         "status": list(df["status"]),
+        "per": [
+            {"name": p.get("port"), "hit": p.get("hit_rate_pct")}
+            for p in (backtest.get("per_port") or [])
+        ],
     }
     pulse = summary.get("pulse_index")
     pulse_txt = "n/a" if pulse is None else f"{float(pulse):.1f}"
+    explainer_html = "".join(
+        f"<p><b>{_esc(k.replace('_', ' '))}:</b> {_esc(v)}</p>" for k, v in explainers.items()
+    )
+    bullets = "".join(f"<li>{_esc(b)}</li>" for b in (layer4.get("analyst_bullets") or []))
+    stale_caveat = ""
+    if fallback_notes:
+        stale_caveat = "<div class='note'><b>Freshness caveat.</b> " + _esc(" ".join(fallback_notes)) + "</div>"
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -141,6 +212,8 @@ nav.jump a {{ text-decoration:none; font-size:13px; color:var(--muted); }}
 .kpi.warn b {{ color:var(--warn); }} .kpi.watch b {{ color:var(--watch); }} .kpi.normal b {{ color:var(--normal); }}
 section {{ margin:36px 0; scroll-margin-top:84px; }}
 h2 {{ font-family:"IBM Plex Serif", Georgia, serif; font-size:22px; margin:0 0 12px; }}
+.note {{ background:#fff; border-left:3px solid var(--watch); padding:12px 14px; color:#3f3a32; font-size:14px; margin:12px 0; }}
+.takeaway {{ color:#3f3a32; font-size:14px; margin:8px 0 0; }}
 .toolbar {{ display:flex; gap:10px; flex-wrap:wrap; margin:0 0 12px; }}
 input[type=search], select {{ border:1px solid var(--line); background:#fff; padding:8px 10px; font:inherit; min-width:180px; }}
 #q {{ flex:1 1 280px; min-width:min(100%, 280px); }}
@@ -181,41 +254,80 @@ footer {{ margin-top:48px; color:var(--muted); font-size:12px; border-top:1px so
   <div class="sub">{_esc(summary.get('run_date'))} · {counts['scored']} of {counts['ports']} ports scored · missing values stay n/a</div>
 </div></header>
 <nav class="jump"><div class="wrap">
-  <a href="#meaning">What this means</a>
-  <a href="#overview">Overview</a>
-  <a href="#ports">Ports</a>
-  <a href="#context">Context</a>
+  <a href="#coming">What's next</a>
+  <a href="#trends">Why these calls</a>
+  <a href="#track">Past track record</a>
+  <a href="#under">Under the hood</a>
   <a href="#freshness">Freshness</a>
 </div></nav>
 <div class="wrap">
-  <section id="meaning" class="meaning">
-    <div class="eyebrow">What this actually means</div>
-    <h2>{_esc(catchy)}</h2>
-    <p class="layman">{_esc(layman)}</p>
+  <section id="coming" class="meaning">
+    <div class="eyebrow">What's likely to happen next</div>
+    <h2>{_esc(copy.get('headline') or summary.get('catchy_headline'))}</h2>
+    <p class="layman">{_esc(copy.get('layer1_whats_coming') or summary.get('layman_summary'))}</p>
   </section>
   <section id="overview">
     <div class="kpis">
-      <div class="kpi"><b class="num">{_esc(pulse_txt)}</b><span>India Port Pulse index · 0–100</span></div>
-      <div class="kpi warn"><b class="num">{counts['CONGESTED']}</b><span>CONGESTED</span></div>
-      <div class="kpi watch"><b class="num">{counts['ELEVATED']}</b><span>ELEVATED</span></div>
-      <div class="kpi normal"><b class="num">{counts['NORMAL']}</b><span>NORMAL · {counts['n/a']} n/a</span></div>
+      <div class="kpi warn"><b class="num">{len([c for c in calls if 'congested' in str(c.get('call'))])}</b><span>Likely more congested next</span></div>
+      <div class="kpi normal"><b class="num">{len([c for c in calls if 'easing' in str(c.get('call'))])}</b><span>Likely easing / normal</span></div>
+      <div class="kpi watch"><b class="num">{len([c for c in calls if 'mixed' in str(c.get('call')).lower() or 'Watch' in str(c.get('call'))])}</b><span>Watch / mixed</span></div>
+      <div class="kpi"><b class="num">{_esc(overall.get('hit_rate_pct') if overall.get('hit_rate_pct') is not None else 'n/a')}%</b><span>Past queue calls that were right · {overall.get('correct', 'n/a')} of {overall.get('calls', 'n/a')}</span></div>
     </div>
-    <p>{_esc(commentary)}</p>
-    <p class="muted">Cargo versus baseline uses prior archived daily prints only. A missing port is never filled.</p>
+    {stale_caveat}
+    <p class="swipe-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Port</th><th>What's likely next</th><th>Leading signal</th><th class="r">This port's past hit rate</th></tr></thead>
+        <tbody>{''.join(call_rows) or "<tr><td colspan='4'>n/a</td></tr>"}</tbody>
+      </table>
+    </div>
     <div class="downloads">{''.join(downloads)}</div>
   </section>
-  <section id="ports">
-    <h2>Port board</h2>
+  <section id="trends">
+    <h2>The leading trends behind these calls</h2>
+    <p>{_esc(layer2.get('why'))}</p>
+    <p>{_esc(layer2.get('business'))}</p>
     <div class="charts">
-      <div class="chart" id="chart-cargo"></div>
-      <div class="chart" id="chart-anch"></div>
+      <div>
+        <div class="chart" id="chart-anch"></div>
+        <p class="takeaway">A longer waiting line usually means ships, and the cargo on them, will take longer to get in.</p>
+      </div>
+      <div>
+        <div class="chart" id="chart-cargo"></div>
+        <p class="takeaway">This is how much cargo each port actually handled on the latest daily print.</p>
+      </div>
       <div class="fallback">
         <p class="muted">Chart images</p>
-        {"<img src='cargo_throughput.png' alt='Daily cargo throughput'/>" if (out_dir / "cargo_throughput.png").exists() else ""}
-        {"<img src='anchorage_queue.png' alt='Anchorage queue'/>" if (out_dir / "anchorage_queue.png").exists() else ""}
+        {"<img src='anchorage_queue.png' alt='Ships waiting outside each port'/>" if (out_dir / "anchorage_queue.png").exists() else ""}
+        {"<img src='cargo_throughput.png' alt='Cargo handled at each port'/>" if (out_dir / "cargo_throughput.png").exists() else ""}
       </div>
     </div>
-    <p class="swipe-hint">Swipe the table sideways to see every column.</p>
+  </section>
+  <section id="track">
+    <h2>If this process ran in the past, would it have been right?</h2>
+    <p>{_esc(layer3.get('summary'))}</p>
+    <p>{_esc(layer3.get('examples'))}</p>
+    <p>{_esc(layer3.get('limits'))}</p>
+    <p class="muted">Real window: {_esc(span.get('first_date'))} to {_esc(span.get('last_date'))}.
+    Prints stored: {_esc(span.get('n_prints'))}. Scored next-day calls: {_esc(overall.get('correct'))} right of {_esc(overall.get('calls'))}
+    ({_esc(overall.get('hit_rate_pct'))}%). Coal month: {_esc(context.get('coal_month') or 'n/a')}.
+    Steel month: {_esc(context.get('steel_month') or 'n/a')}. These monthly files are context only.</p>
+    <div class="chart" id="chart-hit"></div>
+    <p class="takeaway">Ports with more past next-day pairs have a more useful hit rate; a blank means there is not yet enough history.</p>
+    <h2 style="margin-top:24px">Past hits and misses</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Port</th><th>Decision date</th><th>What the rule called</th><th>Next print</th><th>Right or wrong</th></tr></thead>
+        <tbody>{''.join(hit_rows) or "<tr><td colspan='5'>n/a</td></tr>"}</tbody>
+      </table>
+    </div>
+  </section>
+  <section id="under">
+    <h2>Under the hood</h2>
+    <p>These notes explain the technical measures in plain English before the full tables.</p>
+    {explainer_html}
+    <ul>{bullets}</ul>
+    <p class="muted">Port Pulse index { _esc(pulse_txt) }. {counts['CONGESTED']} congested, {counts['ELEVATED']} elevated, {counts['NORMAL']} normal, {counts['n/a']} n/a.</p>
     <div class="toolbar">
       <input id="q" type="search" placeholder="Search port"/>
       <select id="sigf">
@@ -227,29 +339,16 @@ footer {{ margin-top:48px; color:var(--muted); font-size:12px; border-top:1px so
       <table id="port-table">
         <thead><tr>
           <th>Port</th><th>Obs. date</th><th>Status</th>
-          <th class="r">Cargo t</th><th class="r">Vs baseline</th><th class="r">Anchorage</th>
-          <th class="r">Berthed</th><th class="r">Occupancy</th><th class="r">TEU</th>
+          <th class="r">Cargo t</th><th class="r">Vs baseline</th><th class="r">Ships waiting</th>
+          <th class="r">Berthed</th><th class="r">Berth use</th><th class="r">TEU</th>
         </tr></thead>
         <tbody>{''.join(rows)}</tbody>
       </table>
     </div>
     <details class="drawer">
-      <summary>Methodology</summary>
-      <p>CONGESTED if anchorage is at least 8 or occupancy is at least 90%. ELEVATED if anchorage is at least 4, occupancy is at least 75%, or cargo is at least 15% below the prior baseline. NORMAL requires at least one operational metric. Otherwise the port is n/a. The pulse index averages port scores only when at least three ports are scored. JNPA does not publish an anchorage count on the daily status sheet, so that field stays n/a. New Mangalore cargo is the sum of printed DAY quantities and stays n/a when a working row does not print a readable DAY total. Python computes every figure.</p>
+      <summary>How the port board is scored</summary>
+      <p>A port is marked congested if at least 8 ships are waiting or berth use is at least 90%. It is elevated if at least 4 ships are waiting, berth use is at least 75%, or cargo is at least 15% below the prior baseline. Missing numbers stay n/a. JNPA does not publish a waiting-ship count, so that field stays n/a. Python computes every figure.</p>
     </details>
-  </section>
-  <section id="context">
-    <h2>Trade context</h2>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Series</th><th>Latest print</th></tr></thead>
-        <tbody>
-          <tr><td>Coal monthly statistics</td><td>{_esc(context.get('coal_month') or 'n/a')}</td></tr>
-          <tr><td>Steel monthly summary</td><td>{_esc(context.get('steel_month') or 'n/a')}</td></tr>
-          <tr><td>Grid-India daily PSP file</td><td>{_esc(context.get('grid_file') or 'n/a')}</td></tr>
-        </tbody>
-      </table>
-    </div>
   </section>
   <section id="freshness">
     <h2>Freshness &amp; provenance</h2>
@@ -283,8 +382,8 @@ function drawCharts() {{
     textposition:'outside', cliponaxis:false,
     hovertemplate:'%{{y}}<br>%{{text}} t<extra></extra>'
   }}], {{
-    margin:{{l:left,r:72,t:40,b:44}}, title:'Daily cargo throughput', paper_bgcolor:'#fff', plot_bgcolor:'#fff',
-    xaxis:{{automargin:true, gridcolor:'#eee', range:[0, Math.max(...cargoY) * 1.18 || 1]}},
+    margin:{{l:left,r:72,t:48,b:44}}, title:{json.dumps(titles.get('trends') or 'How much cargo each port handled')}, paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{{title:'Cargo handled, tonnes', automargin:true, gridcolor:'#eee', range:[0, Math.max(...cargoY) * 1.18 || 1]}},
     yaxis:{{automargin:true}},
     font:{{family:'IBM Plex Sans', size: narrow ? 11 : 12}}, height: narrow ? 340 : 380
   }}, {{displayModeBar:false, responsive:true}});
@@ -295,10 +394,22 @@ function drawCharts() {{
     textposition:'outside', cliponaxis:false,
     hovertemplate:'%{{y}}<br>%{{text}} waiting<extra></extra>'
   }}], {{
-    margin:{{l:left,r:48,t:40,b:44}}, title:'Anchorage queue', paper_bgcolor:'#fff', plot_bgcolor:'#fff',
-    xaxis:{{automargin:true, gridcolor:'#eee', range:[0, Math.max(...anchY, 1) * 1.25]}},
+    margin:{{l:left,r:48,t:48,b:44}}, title:'How many ships are waiting outside each port', paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{{title:'Ships waiting', automargin:true, gridcolor:'#eee', range:[0, Math.max(...anchY, 1) * 1.25]}},
     yaxis:{{automargin:true}},
     font:{{family:'IBM Plex Sans', size: narrow ? 11 : 12}}, height: narrow ? 340 : 380
+  }}, {{displayModeBar:false, responsive:true}});
+  const hits = DATA.per.filter(d => d.hit !== null && d.hit !== undefined);
+  Plotly.newPlot('chart-hit', [{{
+    type:'bar', orientation:'h', y: hits.map(d => d.name), x: hits.map(d => d.hit),
+    marker:{{color:'#1f4e79'}},
+    hovertemplate:'%{{y}} %{{x:.1f}}% right<extra></extra>'
+  }}], {{
+    margin:{{l:left,r:24,t:48,b:44}}, title:{json.dumps(titles.get('track_record') or "How often each port's queue calls were right")},
+    paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{{title:'Share of past queue calls that were right (%)', range:[0,100], gridcolor:'#eee'}},
+    yaxis:{{automargin:true}},
+    font:{{family:'IBM Plex Sans', size: narrow ? 11 : 12}}, height: 280
   }}, {{displayModeBar:false, responsive:true}});
 }}
 if (document.readyState === 'loading') {{

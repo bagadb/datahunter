@@ -61,6 +61,7 @@ def _write_summary_stub(ctx, analysis, commentary):
         existing = json.loads(path.read_text())
     merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
               "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
+              "report_copy": commentary.report_copy, "backtest": analysis.get("backtest"),
               "freshness": ctx.freshness.as_dict()}
     path.write_text(json.dumps(merged, indent=2, default=str))
     return merged
@@ -80,6 +81,10 @@ def build(ctx, analysis, mode: str) -> None:
         "mandi_latest_is_month_to_date": analysis["summary"].get("mandi_latest_is_month_to_date"),
         "cpi_headline": analysis["summary"].get("cpi_headline"),
         "run_date": ctx.run_id,
+        "backtest": analysis.get("backtest") or analysis["summary"].get("backtest"),
+        "forward_calls": analysis["summary"].get("forward_calls") or [],
+        "rainfall_note": "Rainfall records end in December 2025, so this year's weather cannot be judged.",
+        "freshness": ctx.freshness.as_dict(),
     }
     commentary = generate_commentary(evidence)
     ctx.extras["commentary"] = commentary
@@ -93,7 +98,8 @@ def build(ctx, analysis, mode: str) -> None:
         pack = out / "csv_pack"
         pack.mkdir(exist_ok=True)
         for name in ("pressure_scores.csv", "mandi_national.csv", "mandi_states.csv", "cpi_items.csv",
-                     "lead_lag.csv", "rainfall_anomaly.csv", "signal_context.csv", "run_summary.json"):
+                     "lead_lag.csv", "rainfall_anomaly.csv", "signal_context.csv", "run_summary.json",
+                     "signals_and_backtest.json", "forward_calls.csv"):
             src = out / name
             if src.exists():
                 shutil.copyfile(src, pack / name)

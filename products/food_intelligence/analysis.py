@@ -9,6 +9,7 @@ from engine.validation.framework import CheckResult, require_columns, require_mi
 from products.food_intelligence import analysis_core as core
 from products.food_intelligence import history
 from products.food_intelligence.chart import make_chart
+from products.food_intelligence.signals import run_backtest, write_backtest
 
 
 def _counts(table: pd.DataFrame) -> dict:
@@ -88,9 +89,15 @@ def run(ctx, fetched):
             ctx.extras["sig_hist"] = sig_hist
             ctx.extras["nat_h"] = nat_h
             ctx.extras["cpi_h"] = cpi_h
+            backtest = run_backtest(
+                nat_h, cpi_h, cur_ym, nat_live=nat, cpi_live=cpi, decision_date=ctx.run_id,
+            )
         except Exception as e:  # noqa: BLE001
             hist_meta = {"ok": False, "error": repr(e), **seed_meta}
             print("! history metrics failed:", e)
+            backtest = {"ok": False, "today": {"calls": []}, "error": repr(e)}
+    else:
+        backtest = {"ok": False, "today": {"calls": []}}
     if "typical_states_12m" not in table:
         table = core.add_coverage(table, None)
     for col, default in (("speed_label", "Unknown"), ("speed_tag", "unknown"), ("trail_link", "insufficient history"),
@@ -110,6 +117,10 @@ def run(ctx, fetched):
     rain_anom.round(2).to_csv(out / "rainfall_anomaly.csv", index=False)
     ctx_df.round(2).to_csv(out / "signal_context.csv", index=False)
     weights.to_csv(out / "cpi_weights.csv", index=False)
+    write_backtest(backtest, out / "signals_and_backtest.json")
+    calls = ((backtest.get("today") or {}).get("calls") or [])
+    if calls:
+        pd.DataFrame(calls).to_csv(out / "forward_calls.csv", index=False)
     counts = _counts(table)
     if table.pressure_score.notna().any():
         make_chart(table, out, counts, mandi_ym, cpi_ym, partial)
@@ -146,9 +157,13 @@ def run(ctx, fetched):
         "easing_but_rising": table.loc[table.easing_but_rising, "commodity"].tolist(),
         "history": hist_meta,
         "signals": table[["commodity", "signal", "pressure_score"]].round(2).to_dict("records"),
+        "backtest": backtest,
+        "forward_calls": (backtest.get("today") or {}).get("calls") or [],
+        "call_groups": (backtest.get("today") or {}).get("groups") or {},
     }
     return {
         "table": table,
+        "backtest": backtest,
         "nat": nat,
         "states": states,
         "cpi": cpi,
