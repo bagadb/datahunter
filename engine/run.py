@@ -25,6 +25,7 @@ from engine.ingestion.cache import SnapshotCache
 from engine.ingestion.fallback import annotate_freshness, fallback_fixture_dir
 from engine.ingestion.freshness import FreshnessTracker
 from engine.ingestion.http import FixtureStore, HttpClient
+from engine.llm.adapter import commentary_source_label
 from engine.paths import DEFAULT_DB, ROOT, run_output_dir, snapshot_dir
 from engine.product import list_products, load_product
 from engine.storage.r2 import R2Sync
@@ -117,6 +118,12 @@ def main(argv: list[str] | None = None) -> int:
         analysis_summary = analysis.get("summary") or {}
         narrative = ctx.extras.get("narrative") or {}
         commentary = ctx.extras.get("commentary")
+        commentary_detail = narrative.get("detail") or (commentary.detail if commentary else None)
+        commentary_label = commentary_source_label(
+            narrative.get("source") or (commentary.source if commentary else None),
+            commentary_detail,
+        )
+        print(f"Commentary source: {commentary_label}", flush=True)
         summary = {
             **analysis_summary,
             "run_date": run_date.isoformat(),
@@ -135,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
             "validation": validator.as_dict(),
             "storage": {"sqlite": str(db_path), "r2": r2.enabled},
             "commentary": narrative.get("text") or (commentary.text if commentary else None),
-            "commentary_source": narrative.get("source") or (commentary.source if commentary else None),
+            "commentary_source": commentary_label,
+            "commentary_detail": commentary_detail,
             "catchy_headline": narrative.get("catchy_headline") or (commentary.catchy_headline if commentary else None),
             "layman_summary": narrative.get("layman_summary") or (commentary.layman_summary if commentary else None),
             **pending_fields(),
@@ -152,8 +160,8 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copytree(out, latest)
         r2.sync_run_artifacts(args.product, run_date.isoformat(), out, cache, db_path)
         notify_run(store, args.product, run_date.isoformat(), summary, failed=status != "ok")
-        print(f"Outputs: {out}")
-        print(f"Status: {status}  checks={validator.as_dict()['n_checks']} failed={validator.as_dict()['n_failed']}")
+        print(f"Outputs: {out}", flush=True)
+        print(f"Status: {status}  checks={validator.as_dict()['n_checks']} failed={validator.as_dict()['n_failed']}", flush=True)
         return 0 if status == "ok" else 2
     except Exception as exc:  # noqa: BLE001
         status = "error"

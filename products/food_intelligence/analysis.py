@@ -40,14 +40,38 @@ def run(ctx, fetched):
     ll = core.lead_lag(nat, cpi)
 
     hist_dir = history.history_dir(ctx.workdir)
-    history.seed_store_from_fixtures(hist_dir, ctx.offline_fixtures)
-    hist_meta = {"ok": False}
+    seed_meta = history.ensure_history_store(
+        hist_dir,
+        fixtures=ctx.offline_fixtures,
+        min_months=history.MIN_PAIRS,
+    )
+    hist_meta = {"ok": False, **seed_meta}
     ctx_df = pd.DataFrame()
     if cpi_ym and not nat.empty:
         try:
             as_of = cpi_ym[0] * 100 + cpi_ym[1]
             nat_h, cpi_h = history.load_store(hist_dir)
+            live_closed = 0
+            if nat is not None and len(nat) and "ym" in nat.columns:
+                live_closed = int(nat.loc[nat.ym < cur_ym, "ym"].nunique())
             nat_h, cpi_h = history.update_store(hist_dir, nat_h, cpi_h, nat, cpi, cur_ym)
+            seed_meta["live_overlay"] = True
+            seed_meta["live_overlay_months"] = live_closed
+            seed_meta["months_after_overlay"] = history.history_month_count(nat_h, cpi_h)
+            ctx.freshness.record(
+                "food_history",
+                endpoint=seed_meta.get("baseline_dir"),
+                last_updated=history.ym_label(int(nat_h.ym.max())) if "ym" in nat_h.columns and len(nat_h) else None,
+                ok=seed_meta["months_after_overlay"] >= history.MIN_PAIRS,
+                history_baseline=seed_meta.get("history_baseline"),
+                live_overlay=True,
+                live_overlay_months=live_closed,
+                months_before_seed=seed_meta.get("months_before_seed"),
+                months_after_seed=seed_meta.get("months_after_seed"),
+                months_after_overlay=seed_meta.get("months_after_overlay"),
+                seeded=seed_meta.get("seeded"),
+                fetch_status="baseline_plus_live_overlay" if seed_meta.get("seeded") else "local_store_plus_live_overlay",
+            )
             closed_max = int(nat_h.ym.max()) if "ym" in nat_h.columns and len(nat_h) else int((nat_h.year * 100 + nat_h.month).max())
             table = core.add_coverage(table, history.typical_states(nat_h, closed_max))
             sig_hist = history.replay_signals(nat_h, weights, closed_max, commodities)
@@ -58,14 +82,14 @@ def run(ctx, fetched):
             trail_window = tm.trail_window.iloc[0] if len(tm) and "trail_window" in tm else None
             hist_meta = {"ok": True, "as_of_cpi_month": history.ym_label(as_of), "window_months": history.WINDOW,
                          "min_pairs": history.MIN_PAIRS, "trailing_window": trail_window,
-                         "mandi_history_closed_through": history.ym_label(closed_max), **ctx_meta}
+                         "mandi_history_closed_through": history.ym_label(closed_max), **seed_meta, **ctx_meta}
             # Persist replay for verification against the same code path.
             sig_hist.to_csv(hist_dir / "replayed_signals.csv", index=False)
             ctx.extras["sig_hist"] = sig_hist
             ctx.extras["nat_h"] = nat_h
             ctx.extras["cpi_h"] = cpi_h
         except Exception as e:  # noqa: BLE001
-            hist_meta = {"ok": False, "error": repr(e)}
+            hist_meta = {"ok": False, "error": repr(e), **seed_meta}
             print("! history metrics failed:", e)
     if "typical_states_12m" not in table:
         table = core.add_coverage(table, None)
@@ -78,7 +102,7 @@ def run(ctx, fetched):
     table = table.sort_values("pressure_score", ascending=False, na_position="last").reset_index(drop=True)
 
     out = ctx.output_dir
-    table.round(3).to_csv(out / "pressure_scores.csv", index=False)
+    table.round(6).to_csv(out / "pressure_scores.csv", index=False)
     nat.round(3).to_csv(out / "mandi_national.csv", index=False)
     states.to_csv(out / "mandi_states.csv", index=False)
     cpi.to_csv(out / "cpi_items.csv", index=False)
