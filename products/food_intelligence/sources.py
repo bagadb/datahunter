@@ -44,7 +44,7 @@ def agmarknet_commodity_names(http, cfg):
 
 def agmarknet_month(http, cfg, cmdt_id, year, month):
     params = {"report_mode": "Statewise", "commodity": cmdt_id, "year": year, "month": month}
-    d = http.get_json(cfg["sources"]["agmarknet_monthly"], params=params, retries=6, backoff=2.0)
+    d = http.get_json(cfg["sources"]["agmarknet_monthly"], params=params)
     if not d.get("success"):
         raise FetchError(f"agmarknet {cmdt_id} {year}-{month}: {d.get('message')}")
     m = MONTHS[month - 1]
@@ -112,7 +112,7 @@ def fetch_datagovin_snapshot(http, cfg, commodities, status, polite=True):
     for label, _, ag_name, _ in commodities:
         params = {"api-key": key, "format": "json", "limit": 10, "filters[commodity]": ag_name}
         try:
-            d = http.get_json(cfg["sources"]["datagovin_resource"], params=params, retries=6, backoff=3.0)
+            d = http.get_json(cfg["sources"]["datagovin_resource"], params=params)
             recs = d.get("records", [])
             latest_updated = d.get("updated_date") or latest_updated
             out.append({
@@ -227,7 +227,7 @@ def fetch_rainfall(http, cfg, status, today):
         url = f"{cfg['sources']['cckp_base']}{coll}/IND"
         tried.append(coll)
         try:
-            d = http.get_json(url, params={"_format": "json"}, retries=4)
+            d = http.get_json(url, params={"_format": "json"})
             series = (d.get("data") or {}).get("IND") if isinstance(d.get("data"), dict) else None
             if series:
                 s = pd.Series(series, dtype=float).sort_index()

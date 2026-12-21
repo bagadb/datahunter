@@ -4,17 +4,15 @@ name: Static report portal
 # Custom domain: datahunter.shreyasl.work
 # Namecheap CNAME: Host datahunter → bagadb.github.io
 # DNS nameservers for shreyasl.work stay at Namecheap.
-# Live ingestion runs on OCI and lands on master only after a human merges
-# the dated reports/YYYY-MM-DD pull request. This workflow then publishes
+# Daily live ingestion runs on GitHub Actions (.github/workflows/daily_reports.yml)
+# and lands on master only after a human merges the dated reports/YYYY-MM-DD
+# pull request. This workflow then stamps approval_status=approved and publishes
 # those pre-built outputs, or rebuilds from offline fixtures.
 
 on:
   workflow_dispatch:
   push:
     branches: [main, master]
-  workflow_run:
-    workflows: ["Daily reports"]
-    types: [completed]
 
 permissions:
   contents: read

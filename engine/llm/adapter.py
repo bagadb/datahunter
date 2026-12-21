@@ -387,7 +387,7 @@ def _call_llm(cfg: dict[str, str], prompt: str, timeout: int) -> str:
                 url,
                 headers=headers,
                 json=_chat_payload(cfg, prompt, json_mode=json_mode),
-                timeout=timeout,
+                timeout=(10, min(int(timeout), 20)),
             )
             response.raise_for_status()
             return str(response.json()["choices"][0]["message"]["content"])
@@ -421,7 +421,7 @@ def generate_commentary(evidence: dict, timeout: int | None = None) -> Commentar
         fallback.detail = "LLM endpoint unset"
         return fallback
 
-    wait = timeout if timeout is not None else (90 if cfg.get("kaggle") else 30)
+    wait = timeout if timeout is not None else 20
     try:
         raw = _call_llm(cfg, _prompt(evidence), wait)
     except Exception as exc:  # noqa: BLE001

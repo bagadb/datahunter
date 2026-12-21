@@ -138,7 +138,12 @@ def _csv_rows(path: Path) -> int:
 def _missing_notes(product: str, out_dir: Path, freshness: dict) -> list[str]:
     notes = []
     for source, row in freshness.items():
-        if not row.get("ok"):
+        if row.get("fallback") or row.get("fetch_status") == "fallback_fixture":
+            notes.append(
+                f"{source}: live fetch failed or timed out; used bundled fixture/cached snapshot. "
+                f"Freshness is stale. {row.get('live_error') or row.get('error') or ''}".strip()
+            )
+        elif not row.get("ok"):
             notes.append(f"{source}: source missing or failed; published values stay n/a. {row.get('error') or ''}".strip())
         for err in row.get("errors") or []:
             notes.append(f"{source}: {err}")
@@ -302,17 +307,29 @@ def build_evidence(workdir: Path, site: Path) -> Path:
                 registry = row.get("registry") or registry or "n/a"
                 matched = [f for f in raw_files if _matches(source, Path(f["name"]), f.get("url") or "")]
                 primary = matched[0] if matched else None
+                used_fallback = bool(row.get("fallback") or row.get("fetch_status") == "fallback_fixture")
                 ok = bool(row.get("ok")) and primary is not None
+                if summary.get("offline_fixtures"):
+                    http_label = "fixture"
+                elif used_fallback:
+                    http_label = "fallback"
+                elif row.get("ok"):
+                    http_label = "fetched"
+                else:
+                    http_label = "failed"
+                badge = _freshness_badge(ok, row.get("last_updated"), run_date, daily and source in {"paradip", "jnpa", "mangalore", "chennai", "deendayal", "grid_india"})
+                if used_fallback and badge != "Missing (n/a)":
+                    badge = "Stale"
                 sources.append({
                     "source": source,
                     "registry": registry,
                     "publisher": publisher,
                     "endpoint": row.get("endpoint") or "n/a",
-                    "http": "fixture" if summary.get("offline_fixtures") else ("fetched" if row.get("ok") else "failed"),
+                    "http": http_label,
                     "fetched_at_utc": row.get("fetched_at"),
                     "fetched_at_ist": _to_ist(row.get("fetched_at")),
                     "observed": row.get("last_updated") or "n/a",
-                    "badge": _freshness_badge(ok, row.get("last_updated"), run_date, daily and source in {"paradip", "jnpa", "mangalore", "chennai", "deendayal", "grid_india"}),
+                    "badge": badge,
                     "sha256": primary["sha256"] if primary else "n/a",
                     "bytes": primary["bytes"] if primary else None,
                     "files": len(matched),

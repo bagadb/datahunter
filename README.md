@@ -51,9 +51,9 @@ Outputs land in `output/<product>/<YYYY-MM-DD>/` and are copied to `output/<prod
 | Variable | Purpose |
 |---|---|
 | `DATAGOVIN_API_KEY` | Optional personal data.gov.in key. Sample key is used if unset. |
-| `DATAHUNTER_LLM_BASE_URL` | Hosted Kaggle OpenAI-compatible vLLM endpoint, e.g. `https://rasping-retry-caboose.ngrok-free.dev/v1`. |
-| `DATAHUNTER_LLM_API_KEY` | Key for the hosted Kaggle endpoint. |
-| `DATAHUNTER_LLM_MODEL` | Default `kaggle-llm` (serving `Qwen/Qwen3-8B-AWQ`). |
+| `DATAHUNTER_LLM_BASE_URL` | Optional hosted Kaggle OpenAI-compatible vLLM endpoint. Set this in GitHub repo Settings → Secrets and variables → Actions. |
+| `DATAHUNTER_LLM_API_KEY` | Optional key for the hosted Kaggle endpoint. Same GitHub Actions secrets page. |
+| `DATAHUNTER_LLM_MODEL` | Default `kaggle-llm` (serving `Qwen/Qwen3-8B-AWQ`). Optional GitHub Actions secret. |
 | `LLM_API_KEY` | Legacy alias. If unset and no Kaggle URL is set, commentary falls back to a deterministic summary. |
 | `LLM_BASE_URL` | Legacy alias. Default `https://api.openai.com/v1` |
 | `LLM_MODEL` | Legacy alias. Default `gpt-4o-mini` |
@@ -123,19 +123,25 @@ Type: CNAME    Host: datahunter    Value: <project>.pages.dev    TTL: Automatic
 
 Use the `*.pages.dev` hostname Cloudflare shows for the project. The apex domain `shreyasl.work` stays on Namecheap DNS.
 
-`.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. On `master` it publishes pre-built outputs when they are present, otherwise it rebuilds from the offline fixtures.
-
-Live daily runs belong on the OCI Always Free VM:
-
-```bash
-scripts/oci_daily_run.sh
-```
-
-That script runs both products, asks the hosted Kaggle LLM for a grounded catchy headline and layman summary, builds the portal and `/bts/` bundle, then opens a dated `reports/YYYY-MM-DD` pull request. It does not push to `master`. Merge the pull request after review to publish `datahunter.shreyasl.work`.
+`.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. On merge to `master` it stamps `approval_status: approved` and publishes pre-built outputs when they are present, otherwise it rebuilds from the offline fixtures.
 
 ## Schedule
 
-`.github/workflows/daily_reports.yml` runs at `45 1 * * *` (07:15 IST) and on `workflow_dispatch`. The matrix uses `fail-fast: false`. When R2 secrets are present, the workflow restores the SQLite database before the run and uploads artifacts after.
+GitHub Actions is the primary free ($0) daily compute runner.
+
+`.github/workflows/daily_reports.yml` runs at `30 1 * * *` (07:00 IST) and on `workflow_dispatch`. Optional inputs are `run_date` (`YYYY-MM-DD`, default today in Asia/Kolkata) and `offline` (boolean, default false). The job times out after 15 minutes, uses `concurrency` to prevent overlapping runs, and authenticates with the built-in `GITHUB_TOKEN` (`contents: write`, `pull-requests: write`). No extra PAT or credit card is required.
+
+The workflow runs `food_intelligence` and `trade_intelligence` (`--mode both`), stamps `approval_status: pending_review` with `engine/publish.py`, sanity-checks the portal, commits `output/<product>/<YYYY-MM-DD>/` and `output/<product>/latest/` onto `reports/<YYYY-MM-DD>`, and opens or updates a human-in-the-loop review pull request against `master`. Merge that pull request after review to publish `datahunter.shreyasl.work`.
+
+Live HTTP fetches use a 10s connect timeout, a 20s read timeout, and at most one retry. If a live source fails or times out, the run falls back to the bundled fixture or cached snapshot for that source and records the failure, fallback, and stale freshness in `run_summary.json` and `/bts/`. A failed live fetch is never marked as a successful live pull.
+
+Optional Kaggle LLM secrets belong in GitHub repo **Settings → Secrets and variables → Actions**:
+
+- `DATAHUNTER_LLM_BASE_URL`
+- `DATAHUNTER_LLM_API_KEY`
+- `DATAHUNTER_LLM_MODEL` (default `kaggle-llm`)
+
+If those secrets are unset or the endpoint is unreachable, commentary falls back to deterministic grounded layman summaries and catchy headlines. Also enable **Settings → Actions → General → Workflow permissions → Read and write permissions**, and allow GitHub Actions to create pull requests, so the built-in token can open the review PR.
 
 ## Invariants
 
