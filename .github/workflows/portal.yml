@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -36,20 +36,10 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build product reports
         run: |
-          set +e
-          python -m engine.run --product food_intelligence --mode both
-          food_status=$?
-          python -m engine.run --product trade_intelligence --mode both
-          trade_status=$?
-          set -e
-          if [ "$food_status" -ne 0 ]; then
-            python -m engine.run --product food_intelligence --mode both \
-              --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
-          fi
-          if [ "$trade_status" -ne 0 ]; then
-            python -m engine.run --product trade_intelligence --mode both \
-              --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
-          fi
+          python -m engine.run --product food_intelligence --mode both \
+            --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
+          python -m engine.run --product trade_intelligence --mode both \
+            --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
       - name: Build static portal
         run: python -m engine.portal --output site --cname datahunter.shreyasl.work
       - name: Upload Pages artifact
