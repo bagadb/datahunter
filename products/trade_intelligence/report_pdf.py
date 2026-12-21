@@ -37,6 +37,15 @@ def S(name, **k):
     return ParagraphStyle(name, fontName=k.pop("fn", "Helvetica"), **k)
 
 
+def xml(text) -> str:
+    return (
+        str(text or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
 def _status_color(status: str):
     return {"CONGESTED": RED, "ELEVATED": AMBER, "NORMAL": GREEN}.get(status, GREY)
 
@@ -108,6 +117,27 @@ def build_report(out_dir, pdf_path, mode="client"):
     ]))
     story.append(banner)
     story.append(Spacer(1, 8))
+
+    headline = xml(summ.get("catchy_headline") or "")
+    layman = xml(summ.get("layman_summary") or "")
+    if headline or layman:
+        meaning = Table([[Paragraph(
+            '<font color="#5C6570" size="8">WHAT THIS ACTUALLY MEANS</font><br/><br/>'
+            f'<font color="#0F1C2E" size="13"><b>{headline}</b></font><br/><br/>'
+            f'<font color="#2B3138" size="9">{layman}</font>',
+            S("meaning", fontSize=9, leading=12.4),
+        )]], colWidths=[doc.width])
+        meaning.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FBFAF7")),
+            ("BOX", (0, 0), (-1, -1), 0.5, RULE),
+            ("LINEBEFORE", (0, 0), (0, -1), 3, NAVY),
+            ("LEFTPADDING", (0, 0), (-1, -1), 10),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ("TOPPADDING", (0, 0), (-1, -1), 8),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ]))
+        story.append(meaning)
+        story.append(Spacer(1, 8))
 
     label = S("kpi-label", fontSize=7.4, leading=9, textColor=GREY)
     value = S("kpi-value", fn="Helvetica-Bold", fontSize=16, leading=19, textColor=NAVY)

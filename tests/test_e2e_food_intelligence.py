@@ -44,6 +44,11 @@ def test_e2e_outputs_and_checks(e2e_run):
     html = (out / "report.html").read_text()
     assert "tabular-nums" in html
     assert "Freshness" in html
+    assert "What this actually means" in html
+    assert summary["catchy_headline"]
+    assert summary["layman_summary"]
+    assert summary["approval_status"] == "pending_review"
+    assert summary["catchy_headline"] in html
     md = (out / "summary.md").read_text()
     assert "India Food-Inflation" in md
     pdf = out / "food_inflation_report.pdf"

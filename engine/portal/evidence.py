@@ -9,6 +9,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from engine.approval import normalize as approval_fields
 from engine.ingestion.pdf import PdfExtractError, extract_text
 from engine.product import list_products, load_config
 
@@ -335,6 +336,7 @@ def build_evidence(workdir: Path, site: Path) -> Path:
                     "observed": check.get("detail") or ("passed" if check.get("ok") else "failed"),
                 })
 
+            approval = approval_fields(summary)
             runs.append({
                 "date": run_date,
                 "provenance": {
@@ -351,6 +353,12 @@ def build_evidence(workdir: Path, site: Path) -> Path:
                     "sources_missing": missing,
                     "offline_fixtures": bool(summary.get("offline_fixtures")),
                     "generation_status": summary.get("generation_status") or "n/a",
+                    "catchy_headline": summary.get("catchy_headline") or "n/a",
+                    "layman_summary": summary.get("layman_summary") or "n/a",
+                    "approval_status": approval["approval_status"],
+                    "approved_by": approval["approved_by"] or "n/a",
+                    "reviewed_at": approval["reviewed_at"] or "n/a",
+                    "commentary_source": summary.get("commentary_source") or "n/a",
                 },
                 "sources": sources,
                 "pipeline": _pipeline(product, cfg, out_dir, len(raw_files), summary, validation),
@@ -413,8 +421,13 @@ td.endpoint, td.hash { font-family:ui-monospace, SFMono-Regular, Menlo, monospac
 .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; white-space:nowrap; }
 .pill.warn, .pill.FAIL, .pill.Stale { background:#f8e6e4; color:var(--warn); }
 .pill.watch, .pill.WARN { background:#f8ebd3; color:var(--watch); }
-.pill.normal, .pill.PASS, .pill.Fresh { background:#e5f2ea; color:var(--normal); }
+.pill.normal, .pill.PASS, .pill.Fresh, .pill.approved { background:#e5f2ea; color:var(--normal); }
+.pill.pending_review, .pill.watch { background:#f8ebd3; color:var(--watch); }
 .pill.na, .pill.Missing { background:#eee; color:var(--na); }
+.review { background:#fff; border:1px solid var(--line); padding:16px 18px; margin:0 0 14px; }
+.review .eyebrow { letter-spacing:.12em; text-transform:uppercase; font-size:11px; color:var(--muted); }
+.review h2 { margin:6px 0 8px; }
+.review p { margin:0 0 8px; line-height:1.5; }
 .steps { display:grid; gap:10px; }
 .step { background:#fff; border:1px solid var(--line); padding:14px 16px; }
 .step b { display:block; margin-bottom:4px; }
@@ -449,6 +462,7 @@ footer { border-top:1px solid var(--line); padding:18px 0 36px; color:var(--mute
     <label>Run date <select id="run"></select></label>
   </div>
   <div class="kpis" id="provenance"></div>
+  <div class="review" id="review"></div>
   <section>
     <h2>Source freshness and integrity</h2>
     <p class="swipe">Swipe the table sideways to see hashes and downloads.</p>
@@ -529,8 +543,15 @@ function render(){
     [p.git_sha, "Git SHA"],
     [p.code_version + " / engine " + p.engine_version, "Code / engine"],
     [p.sources_fetched + " fetched", "Sources fetched"],
-    [p.sources_missing + " missing (n/a)", "Sources missing"]
+    [p.sources_missing + " missing (n/a)", "Sources missing"],
+    [p.approval_status, "Approval status"],
+    [p.approved_by, "Approved by"],
+    [p.reviewed_at, "Reviewed at"]
   ].map(([v,l]) => `<div class="kpi"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("review").innerHTML = `<div class="eyebrow">Human review</div>
+    <h2>${esc(p.catchy_headline)}</h2>
+    <p>${esc(p.layman_summary)}</p>
+    <p>${pill(p.approval_status)} <span class="muted">Approved by ${esc(p.approved_by)} · Reviewed at ${esc(p.reviewed_at)} · Commentary ${esc(p.commentary_source)}</span></p>`;
   $("sources").querySelector("tbody").innerHTML = run.sources.map(s => `<tr>
     <td>${esc(s.registry)}</td><td>${esc(s.publisher)}<div class="muted">${esc(s.source)}</div></td>
     <td class="endpoint" title="${esc(s.endpoint)}">${esc(s.endpoint)}</td><td>${esc(s.http)}</td><td class="num">${esc(s.fetched_at_ist || "n/a")}</td>

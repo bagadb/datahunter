@@ -27,6 +27,10 @@ def _markdown(analysis, summary) -> str:
         f"Signals: {counts['WARNING']} WARNING, {counts['WATCH']} WATCH, {counts['EASING']} EASING, "
         f"{counts['INSUFFICIENT DATA']} insufficient. {counts['EASING_base_effect']} EASING on base effect.",
         "",
+        f"**{summary.get('catchy_headline') or ''}**".strip(),
+        "",
+        summary.get("layman_summary") or "",
+        "",
         "| Commodity | Signal | Score | Mandi MoM | Mandi YoY | CPI YoY | States |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
@@ -47,6 +51,8 @@ def _write_summary_stub(ctx, analysis, commentary):
     summary = dict(analysis["summary"])
     summary["commentary"] = commentary.text
     summary["commentary_source"] = commentary.source
+    summary["catchy_headline"] = commentary.catchy_headline
+    summary["layman_summary"] = commentary.layman_summary
     summary["code_version"] = summary.get("code_version") or "0.1.0"
     # engine.run writes the final run_summary after validation; PDF/HTML need a working copy now.
     existing = {}
@@ -54,6 +60,7 @@ def _write_summary_stub(ctx, analysis, commentary):
     if path.exists():
         existing = json.loads(path.read_text())
     merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
+              "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
               "freshness": ctx.freshness.as_dict()}
     path.write_text(json.dumps(merged, indent=2, default=str))
     return merged
@@ -61,6 +68,7 @@ def _write_summary_stub(ctx, analysis, commentary):
 
 def build(ctx, analysis, mode: str) -> None:
     evidence = {
+        "product": "food_intelligence",
         "headline": (
             f"Mandi {analysis['summary'].get('mandi_latest_month')} vs CPI {analysis['summary'].get('cpi_latest_month')}: "
             f"{analysis['counts']['WARNING']} WARNING, {analysis['counts']['WATCH']} WATCH, {analysis['counts']['EASING']} EASING."
@@ -69,11 +77,13 @@ def build(ctx, analysis, mode: str) -> None:
         "top_signals": analysis["summary"].get("signals", [])[:5],
         "cpi_latest_month": analysis["summary"].get("cpi_latest_month"),
         "mandi_latest_month": analysis["summary"].get("mandi_latest_month"),
+        "mandi_latest_is_month_to_date": analysis["summary"].get("mandi_latest_is_month_to_date"),
         "cpi_headline": analysis["summary"].get("cpi_headline"),
         "run_date": ctx.run_id,
     }
     commentary = generate_commentary(evidence)
     ctx.extras["commentary"] = commentary
+    ctx.extras["narrative"] = commentary.as_dict()
     summary = _write_summary_stub(ctx, analysis, commentary)
     out = ctx.output_dir
 

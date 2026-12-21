@@ -33,10 +33,26 @@ def test_portal_builds_index_and_wrapped_briefs(tmp_path):
     assert "India Food-Inflation Early-Warning" in index or "Food-Inflation" in index
     assert "India Port &amp; Trade Pulse" in index
     assert "Open Interactive Brief" in index
+    assert "catchy" in index
+    food_summary = __import__("json").loads((tmp_path / "output" / "food_intelligence" / "2026-12-21" / "run_summary.json").read_text())
+    trade_summary = __import__("json").loads((tmp_path / "output" / "trade_intelligence" / "2026-12-21" / "run_summary.json").read_text())
+    assert food_summary["catchy_headline"]
+    assert food_summary["layman_summary"]
+    assert food_summary["approval_status"] == "pending_review"
+    assert food_summary["catchy_headline"] in index
+    assert trade_summary["catchy_headline"] in index
+    food_brief = (site / "r" / "food_intelligence" / "2026-12-21" / "report.html").read_text()
+    assert "What this actually means" in food_brief
+    assert food_summary["catchy_headline"] in food_brief
+    assert "What this actually means" in food_brief
+    assert "Kitchen prices are likely" in food_brief
     assert "tabular-nums" in index
     brief = site / "r" / "trade_intelligence" / "2026-12-21" / "report.html"
     page = brief.read_text()
     assert "Portal home" in page
+    assert "What this actually means" in page
+    assert trade_summary["catchy_headline"] in page
+    assert "Port delays are likely" in page
     assert "csv_pack.zip" in page
     assert (site / "r" / "trade_intelligence" / "2026-12-21" / "csv_pack.zip").exists()
     assert (site / "CNAME").read_text().strip() == "datahunter.shreyasl.work"

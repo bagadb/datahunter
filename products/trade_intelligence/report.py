@@ -24,6 +24,10 @@ def _markdown(analysis, summary) -> str:
         f"Pulse index: {na(pulse, 1)}. Ports scored: {counts['scored']} of {counts['ports']}. "
         f"{counts['CONGESTED']} CONGESTED, {counts['ELEVATED']} ELEVATED, {counts['NORMAL']} NORMAL, {counts['n/a']} n/a.",
         "",
+        f"**{summary.get('catchy_headline') or ''}**".strip(),
+        "",
+        summary.get("layman_summary") or "",
+        "",
         "| Port | Date | Status | Cargo t | vs baseline | Anchorage | Berthed | Occupancy |",
         "|---|---|---|---:|---:|---:|---:|---:|",
     ]
@@ -56,11 +60,14 @@ def _write_summary_stub(ctx, analysis, commentary):
     summary = dict(analysis["summary"])
     summary["commentary"] = commentary.text
     summary["commentary_source"] = commentary.source
+    summary["catchy_headline"] = commentary.catchy_headline
+    summary["layman_summary"] = commentary.layman_summary
     summary["run_date"] = ctx.run_id
     summary["freshness"] = ctx.freshness.as_dict()
     path = ctx.output_dir / "run_summary.json"
     existing = json.loads(path.read_text()) if path.exists() else {}
     merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
+              "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
               "freshness": ctx.freshness.as_dict(), "run_date": ctx.run_id}
     path.write_text(json.dumps(json_safe(merged), indent=2))
     return merged
@@ -70,6 +77,7 @@ def build(ctx, analysis, mode: str) -> None:
     make_charts(ctx.output_dir, analysis["table"])
     counts = analysis["counts"]
     evidence = {
+        "product": "trade_intelligence",
         "headline": (
             f"Port Pulse {analysis['summary'].get('pulse_index') if analysis['summary'].get('pulse_index') is not None else 'n/a'}: "
             f"{counts['CONGESTED']} CONGESTED, {counts['ELEVATED']} ELEVATED, {counts['NORMAL']} NORMAL, {counts['n/a']} n/a."
@@ -83,6 +91,8 @@ def build(ctx, analysis, mode: str) -> None:
         "run_date": ctx.run_id,
     }
     commentary = generate_commentary(evidence)
+    ctx.extras["commentary"] = commentary
+    ctx.extras["narrative"] = commentary.as_dict()
     summary = _write_summary_stub(ctx, analysis, commentary)
     out = ctx.output_dir
 

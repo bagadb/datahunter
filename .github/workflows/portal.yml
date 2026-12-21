@@ -4,6 +4,9 @@ name: Static report portal
 # Custom domain: datahunter.shreyasl.work
 # Namecheap CNAME: Host datahunter → bagadb.github.io
 # DNS nameservers for shreyasl.work stay at Namecheap.
+# Live ingestion runs on OCI and lands on master only after a human merges
+# the dated reports/YYYY-MM-DD pull request. This workflow then publishes
+# those pre-built outputs, or rebuilds from offline fixtures.
 
 on:
   workflow_dispatch:
@@ -36,10 +39,15 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build product reports
         run: |
-          python -m engine.run --product food_intelligence --mode both \
-            --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
-          python -m engine.run --product trade_intelligence --mode both \
-            --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
+          if [ -f output/food_intelligence/latest/run_summary.json ] && [ -f output/trade_intelligence/latest/run_summary.json ]; then
+            echo "Using pre-built outputs from the approved master merge"
+            python -m engine.publish --stamp-approved --approved-by master-merge
+          else
+            python -m engine.run --product food_intelligence --mode both \
+              --date 2026-12-21 --offline-fixtures tests/fixtures/food_intelligence
+            python -m engine.run --product trade_intelligence --mode both \
+              --date 2026-12-21 --offline-fixtures tests/fixtures/trade_intelligence
+          fi
       - name: Build static portal
         run: python -m engine.portal --output site --cname datahunter.shreyasl.work
       - name: Upload Pages artifact

@@ -19,6 +19,7 @@ from pathlib import Path
 from engine import CODE_VERSION
 from engine.alerts.notify import notify_failure, notify_run
 from engine.analytics.helpers import json_safe
+from engine.approval import pending_fields
 from engine.context import RunContext
 from engine.ingestion.cache import SnapshotCache
 from engine.ingestion.freshness import FreshnessTracker
@@ -107,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(product.report, "verify"):
             validator.extend(product.report.verify(ctx, analysis))
         analysis_summary = analysis.get("summary") or {}
+        narrative = ctx.extras.get("narrative") or {}
+        commentary = ctx.extras.get("commentary")
         summary = {
             **analysis_summary,
             "run_date": run_date.isoformat(),
@@ -123,6 +126,11 @@ def main(argv: list[str] | None = None) -> int:
             "freshness": ctx.freshness.as_dict(),
             "validation": validator.as_dict(),
             "storage": {"sqlite": str(db_path), "r2": r2.enabled},
+            "commentary": narrative.get("text") or (commentary.text if commentary else None),
+            "commentary_source": narrative.get("source") or (commentary.source if commentary else None),
+            "catchy_headline": narrative.get("catchy_headline") or (commentary.catchy_headline if commentary else None),
+            "layman_summary": narrative.get("layman_summary") or (commentary.layman_summary if commentary else None),
+            **pending_fields(),
         }
         (out / "run_summary.json").write_text(json.dumps(json_safe(summary), indent=2))
         (out / "validation.json").write_text(json.dumps(validator.as_dict(), indent=2))

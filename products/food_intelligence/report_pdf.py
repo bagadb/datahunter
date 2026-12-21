@@ -36,6 +36,15 @@ def hexs(c):
     return "#" + c.hexval()[2:]
 
 
+def xml(text) -> str:
+    return (
+        str(text or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
 def S(name, **k):
     return ParagraphStyle(name, fontName=k.pop("fn", "Helvetica"), **k)
 
@@ -199,6 +208,26 @@ def build_report(out_dir, pdf_path, mode="client"):
             ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ]))
         st += [bn, Spacer(1, 8)]
+
+    headline = xml(summ.get("catchy_headline") or "")
+    layman = xml(summ.get("layman_summary") or "")
+    if headline or layman:
+        meaning = Table([[Paragraph(
+            '<font color="#5C6570" size="8">WHAT THIS ACTUALLY MEANS</font><br/><br/>'
+            f'<font color="#0F1C2E" size="13"><b>{headline}</b></font><br/><br/>'
+            f'<font color="#2B3138" size="9">{layman}</font>',
+            S("meaning", fontSize=9, leading=12.4),
+        )]], colWidths=[W])
+        meaning.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FBFAF7")),
+            ("BOX", (0, 0), (-1, -1), 0.5, RULE),
+            ("LINEBEFORE", (0, 0), (0, -1), 3, NAVY),
+            ("LEFTPADDING", (0, 0), (-1, -1), 10),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ("TOPPADDING", (0, 0), (-1, -1), 8),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ]))
+        st += [meaning, Spacer(1, 8)]
 
     def tile(num, col, lab, sub=""):
         return Paragraph(

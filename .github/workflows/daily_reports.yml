@@ -41,6 +41,9 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          DATAHUNTER_LLM_API_KEY: ${{ secrets.DATAHUNTER_LLM_API_KEY }}
+          DATAHUNTER_LLM_BASE_URL: ${{ secrets.DATAHUNTER_LLM_BASE_URL }}
+          DATAHUNTER_LLM_MODEL: ${{ secrets.DATAHUNTER_LLM_MODEL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

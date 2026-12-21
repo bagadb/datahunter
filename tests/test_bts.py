@@ -42,6 +42,11 @@ def test_bts_evidence_ledger_and_cname(tmp_path):
     trade = products["trade_intelligence"]["runs"][0]
     assert food["provenance"]["started_at_ist"].endswith("IST")
     assert food["provenance"]["verdict"] == "PASS"
+    assert food["provenance"]["approval_status"] == "pending_review"
+    assert food["provenance"]["catchy_headline"]
+    assert food["provenance"]["layman_summary"]
+    assert "pending_review" in page or "Approval status" in page
+    assert "Human review" in page
     assert len(food["checks"]) >= 57
     assert trade["sources"]
     paradip = next(s for s in trade["sources"] if s["source"] == "paradip")

@@ -41,5 +41,10 @@ def test_trade_intelligence_offline_run(tmp_path):
     html = (out / "report.html").read_text()
     assert "tabular-nums" in html
     assert "n/a" in html
+    assert "What this actually means" in html
+    assert summary["catchy_headline"]
+    assert summary["layman_summary"]
+    assert summary["approval_status"] == "pending_review"
+    assert summary["catchy_headline"] in html
     archived = list((tmp_path / "data_cache" / "trade_intelligence" / "2026-12-21" / "pdfs").glob("*.pdf"))
     assert len(archived) >= 8

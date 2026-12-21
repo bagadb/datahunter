@@ -1,3 +1,8 @@
-from engine.llm.adapter import CommentaryResult, generate_commentary
+from engine.llm.adapter import (
+    CommentaryResult,
+    fallback_narrative,
+    generate_commentary,
+    llm_config,
+)
 
-__all__ = ["CommentaryResult", "generate_commentary"]
+__all__ = ["CommentaryResult", "fallback_narrative", "generate_commentary", "llm_config"]
