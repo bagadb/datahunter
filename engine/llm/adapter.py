@@ -16,8 +16,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import asdict, dataclass
 from typing import Any
+from urllib.parse import urlparse
 
 import requests
 
@@ -32,6 +34,9 @@ SENTENCE_RE = re.compile(r"[^.!?]+[.!?]+")
 DEFAULT_KAGGLE_MODEL = "kaggle-llm"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
+VLLM_HOST_MARKERS = ("ngrok", "kaggle", "localhost", "127.0.0.1")
+GPT_OSS_LAYER4_MAX_TOKENS = 1200
+MAX_LLM_RETRY_AFTER_S = 30.0
 
 
 @dataclass
@@ -46,6 +51,18 @@ class CommentaryResult:
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _remember_number(value: Any, out: set[str]) -> None:
+    out.add(_norm_num(value))
+    try:
+        x = float(value)
+    except (TypeError, ValueError):
+        return
+    # Plain-English copy often drops the minus: "-6.31" in evidence still
+    # grounds "fell by 6.31%" / "6.31% drop".
+    if x < 0:
+        out.add(_norm_num(abs(x)))
 
 
 def _collect_numbers(obj: Any, out: set[str]) -> None:
@@ -64,15 +81,15 @@ def _collect_numbers(obj: Any, out: set[str]) -> None:
     if isinstance(obj, (int, float)):
         if isinstance(obj, float) and (obj != obj):  # NaN
             return
-        out.add(_norm_num(obj))
+        _remember_number(obj, out)
         # also accept common rounded forms
         if isinstance(obj, float):
             for d in (0, 1, 2, 3):
-                out.add(_norm_num(round(obj, d)))
+                _remember_number(round(obj, d), out)
         return
     if isinstance(obj, str):
         for m in NUMBER_RE.findall(obj):
-            out.add(_norm_num(m))
+            _remember_number(m, out)
 
 
 def _norm_num(value: Any) -> str:
@@ -400,6 +417,63 @@ def _request_headers(cfg: dict[str, str]) -> dict[str, str]:
     return headers
 
 
+def _base_url_host(cfg: dict[str, str]) -> str:
+    return (urlparse(cfg.get("base_url") or "").hostname or "").lower()
+
+
+def _uses_vllm_chat_template(cfg: dict[str, str]) -> bool:
+    """vLLM/Qwen thinking flags are rejected by Groq and other hosted APIs."""
+    if (cfg.get("model") or "").strip() == DEFAULT_KAGGLE_MODEL:
+        return True
+    host = _base_url_host(cfg)
+    return any(marker in host for marker in VLLM_HOST_MARKERS)
+
+
+def _is_gpt_oss(cfg: dict[str, str]) -> bool:
+    return "gpt-oss" in (cfg.get("model") or "").lower()
+
+
+def _apply_provider_fields(
+    body: dict[str, Any],
+    cfg: dict[str, str],
+    section: str | None = None,
+) -> None:
+    if _uses_vllm_chat_template(cfg):
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    if _is_gpt_oss(cfg):
+        body["reasoning_effort"] = "low"
+        if section == "layer4":
+            body["max_tokens"] = max(int(body.get("max_tokens") or 0), GPT_OSS_LAYER4_MAX_TOKENS)
+
+
+def _numeric_retry_after(response: requests.Response) -> float | None:
+    if getattr(response, "status_code", None) != 429:
+        return None
+    raw = (response.headers or {}).get("Retry-After")
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        value = float(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+    return min(max(value, 0.0), MAX_LLM_RETRY_AFTER_S)
+
+
+def _post_chat_completions(
+    url: str,
+    headers: dict[str, str],
+    payload: dict[str, Any],
+    timeout: tuple[int, int],
+) -> str:
+    response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+    delay = _numeric_retry_after(response)
+    if delay is not None:
+        time.sleep(delay)
+        response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+    response.raise_for_status()
+    return str(response.json()["choices"][0]["message"]["content"])
+
+
 def _chat_payload(cfg: dict[str, str], prompt: str, json_mode: bool) -> dict[str, Any]:
     body: dict[str, Any] = {
         "model": cfg["model"],
@@ -418,8 +492,7 @@ def _chat_payload(cfg: dict[str, str], prompt: str, json_mode: bool) -> dict[str
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    if cfg.get("kaggle") or cfg.get("model") == DEFAULT_KAGGLE_MODEL:
-        body["chat_template_kwargs"] = {"enable_thinking": False}
+    _apply_provider_fields(body, cfg)
     return body
 
 
@@ -429,14 +502,12 @@ def _call_llm(cfg: dict[str, str], prompt: str, timeout: int) -> str:
     last_error: Exception | None = None
     for json_mode in (True, False):
         try:
-            response = requests.post(
+            return _post_chat_completions(
                 url,
-                headers=headers,
-                json=_chat_payload(cfg, prompt, json_mode=json_mode),
+                headers,
+                _chat_payload(cfg, prompt, json_mode=json_mode),
                 timeout=(10, min(int(timeout), 20)),
             )
-            response.raise_for_status()
-            return str(response.json()["choices"][0]["message"]["content"])
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             continue
@@ -484,8 +555,7 @@ def _progressive_payload(
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    if cfg.get("kaggle") or cfg.get("model") == DEFAULT_KAGGLE_MODEL:
-        body["chat_template_kwargs"] = {"enable_thinking": False}
+    _apply_provider_fields(body, cfg, section=section)
     return body
 
 
@@ -495,14 +565,12 @@ def _call_section(cfg: dict[str, str], evidence: dict, section: str, timeout: in
     last_error: Exception | None = None
     for json_mode in (True, False):
         try:
-            response = requests.post(
+            return _post_chat_completions(
                 url,
-                headers=headers,
-                json=_progressive_payload(cfg, evidence, json_mode=json_mode, section=section),
+                headers,
+                _progressive_payload(cfg, evidence, json_mode=json_mode, section=section),
                 timeout=(10, min(int(timeout), 60)),
             )
-            response.raise_for_status()
-            return str(response.json()["choices"][0]["message"]["content"])
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             continue
