@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>India Food-Inflation Early-Warning · 2026-12-22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+<style>
+:root {
+  --ink:#141414; --muted:#5c6570; --line:#e6e1d8; --paper:#f7f5f1; --card:#fff;
+  --navy:#0f1c2e; --warn:#b42318; --watch:#b45309; --normal:#1f7a4d; --na:#6b7280;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:84px; }
+html,body { margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; }
+.num, td.r, .kpi b, table { font-variant-numeric: tabular-nums; }
+a { color:var(--navy); }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 22px 80px; }
+header.hero { background:var(--navy); color:#f4efe6; padding:36px 0 28px; }
+header.hero .wrap { padding-top:0; padding-bottom:0; }
+.kicker { letter-spacing:.14em; font-size:11px; text-transform:uppercase; color:#c9b89a; }
+h1 { font-family:"IBM Plex Serif", Georgia, serif; font-weight:600; font-size:34px; line-height:1.15; margin:10px 0 8px; }
+.sub { color:#d9d1c3; font-size:14px; }
+nav.jump { position:sticky; top:0; z-index:20; background:rgba(247,245,241,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); }
+nav.jump .wrap { display:flex; gap:18px; flex-wrap:wrap; padding:12px 22px; }
+nav.jump a { text-decoration:none; font-size:13px; color:var(--muted); }
+.meaning { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--navy);
+  padding:22px 24px 18px; margin:22px 0 8px; }
+.meaning .eyebrow { letter-spacing:.14em; text-transform:uppercase; font-size:11px; color:var(--muted); }
+.meaning h2 { font-family:"IBM Plex Serif", Georgia, serif; font-size:28px; line-height:1.2; margin:8px 0 10px; }
+.meaning .layman { font-size:16px; line-height:1.55; color:#2b3138; margin:0; max-width:68ch; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0; }
+.kpi { background:var(--card); border:1px solid var(--line); padding:16px 16px 14px; }
+.kpi b { display:block; font-size:28px; letter-spacing:-.03em; }
+.kpi span { color:var(--muted); font-size:12px; }
+.kpi.warn b { color:var(--warn); } .kpi.watch b { color:var(--watch); } .kpi.normal b { color:var(--normal); }
+section { margin:36px 0; scroll-margin-top:84px; }
+h2 { font-family:"IBM Plex Serif", Georgia, serif; font-size:22px; margin:0 0 12px; }
+.note { background:#fff; border-left:3px solid var(--watch); padding:12px 14px; color:#3f3a32; font-size:14px; margin:12px 0; }
+.takeaway { color:#3f3a32; font-size:14px; margin:8px 0 0; }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+input[type=search], select { border:1px solid var(--line); background:#fff; padding:8px 10px; font:inherit; min-width:180px; }
+#q { flex:1 1 280px; min-width:min(100%, 280px); width:min(100%, 360px); }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; background:#fff; border:1px solid var(--line); }
+.table-scroll.tall { max-height:min(70vh, 640px); overflow:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+th, td { padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); cursor:pointer; white-space:nowrap;
+  position:sticky; top:0; background:#fff; z-index:2; }
+td.r, th.r { text-align:right; }
+td.endpoint { overflow-wrap:anywhere; word-break:normal; }
+.swipe-hint { display:none; }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:.02em; white-space:nowrap; }
+.pill.warn { background:#f8e6e4; color:var(--warn); }
+.pill.watch { background:#f8ebd3; color:var(--watch); }
+.pill.normal { background:#e5f2ea; color:var(--normal); }
+.pill.na { background:#eee; color:var(--na); }
+.charts { display:grid; grid-template-columns:1fr; gap:18px; }
+.chart { background:#fff; border:1px solid var(--line); padding:8px; min-height:420px; }
+.fallback img { width:100%; height:auto; display:block; }
+details.drawer { background:#fff; border:1px solid var(--line); padding:12px 14px; margin:10px 0; }
+details.drawer summary { cursor:pointer; font-weight:600; }
+.downloads { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.dl { border:1px solid var(--line); background:#fff; padding:6px 10px; text-decoration:none; font-size:12px; }
+.muted { color:var(--muted); }
+footer { margin-top:48px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:800px) {
+  html { scroll-padding-top:108px; }
+  h1 { font-size:26px; }
+  .meaning { padding:18px 16px; }
+  .meaning h2 { font-size:22px; }
+  .kpis { grid-template-columns:1fr 1fr; }
+  section { scroll-margin-top:108px; }
+  #q, select { width:100%; min-width:0; flex-basis:100%; }
+  .chart { min-height:360px; }
+  .swipe-hint { display:block; color:var(--muted); font-size:12px; margin:-4px 0 10px; }
+  #freshness table, #freshness thead, #freshness tbody, #freshness tr, #freshness th, #freshness td {
+    display:block; width:100%;
+  }
+  #freshness thead { display:none; }
+  #freshness tr { border-bottom:1px solid var(--line); padding:8px 0; }
+  #freshness td { border:0; padding:2px 10px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Data Hunter · Food intelligence</div>
+  <h1>India Food-Inflation Early-Warning</h1>
+  <div class="sub">2026-12-22 · Mandi 2026-12
+   · month-to-date · CPI 2026-11
+  · v0.1.0</div>
+</div></header>
+<nav class="jump"><div class="wrap">
+  <a href="#coming">What's next</a>
+  <a href="#trends">Why these calls</a>
+  <a href="#track">Past track record</a>
+  <a href="#under">Under the hood</a>
+  <a href="#freshness">Freshness</a>
+</div></nav>
+<div class="wrap">
+  <section id="coming" class="meaning">
+    <div class="eyebrow">What's likely to happen next</div>
+    <h2>Potato, Chana and Garlic pricier next; tomato cheaper; onions mixed</h2>
+    <p class="layman">Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago.</p>
+  </section>
+
+  <section id="overview">
+    <div class="kpis">
+      <div class="kpi warn"><b class="num">11</b><span>Likely pricier next</span></div>
+      <div class="kpi normal"><b class="num">1</b><span>Likely to cool off next</span></div>
+      <div class="kpi watch"><b class="num">8</b><span>Mixed / watch</span></div>
+      <div class="kpi"><b class="num">88.4%</b><span>Past calls that were right · 897 of 1015</span></div>
+    </div>
+    <div class='note'><b>Month-to-date notice.</b> The latest mandi month is a partial snapshot, not a closed month.</div>
+    <div class='note'><b>Freshness caveat.</b> agmarknet fell back to cached data.</div>
+    <div class='note'><b>Rainfall caveat.</b> The rainfall series ends in 2025-12. There is no 2026 rainfall print, so this year's weather cannot be judged.</div>
+    <p class="swipe-hint">Swipe the tables sideways to see every column.</p>
+    <div class="table-scroll">
+    <table id="call-table">
+      <thead><tr><th>Food</th><th>What's likely next</th><th>Leading signal</th><th class="r">This food's past hit rate</th></tr></thead>
+      <tbody><tr data-name='Potato' data-signal='Likely pricier next'><td class='name'>Potato</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 6.17%; last shop-price monthly change 1.15%</td><td class='r'>85.4% (41 past calls)</td></tr><tr data-name='Chana (whole)' data-signal='Likely pricier next'><td class='name'>Chana (whole)</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 4.21%; last shop-price monthly change 3.93%</td><td class='r'>93.1% (29 past calls)</td></tr><tr data-name='Garlic' data-signal='Likely pricier next'><td class='name'>Garlic</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 3.79%; last shop-price monthly change 1.31%</td><td class='r'>97.2% (36 past calls)</td></tr><tr data-name='Chana dal' data-signal='Likely pricier next'><td class='name'>Chana dal</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 3.29%; last shop-price monthly change 4.38%</td><td class='r'>100.0% (23 past calls)</td></tr><tr data-name='Mustard oil' data-signal='Likely pricier next'><td class='name'>Mustard oil</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 3.09%; last shop-price monthly change 4.33%</td><td class='r'>83.3% (36 past calls)</td></tr><tr data-name='Rice' data-signal='Likely pricier next'><td class='name'>Rice</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 2.79%; last shop-price monthly change 4.12%</td><td class='r'>100.0% (41 past calls)</td></tr><tr data-name='Masur (whole)' data-signal='Likely pricier next'><td class='name'>Masur (whole)</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 2.29%; last shop-price monthly change 1.37%</td><td class='r'>90.3% (31 past calls)</td></tr><tr data-name='Wheat' data-signal='Likely pricier next'><td class='name'>Wheat</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 2.19%; last shop-price monthly change 2.29%</td><td class='r'>97.2% (36 past calls)</td></tr><tr data-name='Sugar' data-signal='Likely pricier next'><td class='name'>Sugar</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 1.09%; last shop-price monthly change 4.54%</td><td class='r'>90.6% (32 past calls)</td></tr><tr data-name='Urad (whole)' data-signal='Likely pricier next'><td class='name'>Urad (whole)</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 0.89%; last shop-price monthly change 2.06%</td><td class='r'>91.2% (34 past calls)</td></tr><tr data-name='Groundnut' data-signal='Likely pricier next'><td class='name'>Groundnut</td><td><span class="pill warn">Likely pricier next</span></td><td>Wholesale two-month move 0.69%; last shop-price monthly change 1.24%</td><td class='r'>87.1% (31 past calls)</td></tr><tr data-name='Tomato' data-signal='Likely to cool off next'><td class='name'>Tomato</td><td><span class="pill normal">Likely to cool off next</span></td><td>Wholesale two-month move -13.62%; last shop-price monthly change -6.48%</td><td class='r'>86.2% (29 past calls)</td></tr><tr data-name='Onion' data-signal='Mixed'><td class='name'>Onion</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move -16.01%; last shop-price monthly change 1.18%</td><td class='r'>87.9% (66 past calls)</td></tr><tr data-name='Apple' data-signal='Mixed'><td class='name'>Apple</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 1.65%; last shop-price monthly change -3.69%</td><td class='r'>96.7% (61 past calls)</td></tr><tr data-name='Banana' data-signal='Mixed'><td class='name'>Banana</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 0.79%; last shop-price monthly change -0.24%</td><td class='r'>81.6% (49 past calls)</td></tr><tr data-name='Green chilli' data-signal='Mixed'><td class='name'>Green chilli</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 0.59%; last shop-price monthly change -4.15%</td><td class='r'>80.0% (50 past calls)</td></tr><tr data-name='Dry chillies' data-signal='Mixed'><td class='name'>Dry chillies</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move -0.51%; last shop-price monthly change 1.78%</td><td class='r'>87.8% (49 past calls)</td></tr><tr data-name='Moong (whole)' data-signal='Mixed'><td class='name'>Moong (whole)</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 0.49%; last shop-price monthly change 2.02%</td><td class='r'>88.4% (43 past calls)</td></tr><tr data-name='Tur/Arhar (whole)' data-signal='Mixed'><td class='name'>Tur/Arhar (whole)</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 0.33%; last shop-price monthly change 5.08%</td><td class='r'>88.6% (44 past calls)</td></tr><tr data-name='Ginger (green)' data-signal='Mixed'><td class='name'>Ginger (green)</td><td><span class="pill watch">Mixed</span></td><td>Wholesale two-month move 0.19%; last shop-price monthly change -9.34%</td><td class='r'>95.2% (63 past calls)</td></tr></tbody>
+    </table>
+    </div>
+    <div class="downloads"><a class="dl" href="forward_calls.csv">Forward calls CSV</a><a class="dl" href="signals_and_backtest.json">Backtest JSON</a><a class="dl" href="pressure_scores.csv">Pressure scores CSV</a><a class="dl" href="mandi_national.csv">National mandi CSV</a><a class="dl" href="cpi_items.csv">CPI items CSV</a><a class="dl" href="food_inflation_report.pdf">Client PDF</a><a class="dl" href="summary.md">Markdown summary</a><a class="dl" href="run_summary.json">Run summary JSON</a></div>
+  </section>
+
+  <section id="trends">
+    <h2>The leading trends behind these calls</h2>
+    <p>Onions show mixed signals as wholesale fell while shop price rose; most other items point to higher prices next except tomato which points to cooling.</p>
+    <p>Restaurants, traders and packaged‑food makers should note that rainfall records end in Dec 2025.</p>
+    <div class="charts">
+      <div>
+        <div class="chart" id="chart-trends"></div>
+        <p class="takeaway">Each food is placed by its two-month wholesale move and last month's shop-price change. Calls are made only when both point the same way.</p>
+      </div>
+      <div>
+        <div class="chart" id="chart-yoy"></div>
+        <p class="takeaway">This chart shows which foods still cost more or less at the shop than a year ago, even if this month's call is about the next move.</p>
+      </div>
+      <div class="fallback">
+        <p class="muted">Static fallback if interactive charts cannot load.</p>
+        <img src='early_warning.png' alt='Shop and wholesale price comparison'/>
+        <img src='score_drivers.png' alt='What is pushing each food price'/>
+      </div>
+    </div>
+  </section>
+
+  <section id="track">
+    <h2>If this process ran in the past, would it have been right?</h2>
+    <p>The rule was right 897 times out of 1015 calls, a success rate of 88.4%, while it said prices would be pricier in 65.3% of months.</p>
+    <p>In July 2023 we called tomato likely pricier and prices jumped 214.29%, which was correct; in August 2024 we called tomato likely pricier but prices fell 28.83%, which was a miss.</p>
+    <p>The model cannot foresee sudden policy changes, extreme weather events, or supply chain disruptions, so its accuracy may drop in such unusual months.</p>
+    <p class="muted">Walk-forward window: Jan 2019 to Nov 2026.
+    Directional calls: 897 right of 1015
+    (88.4%). Always saying pricier would have been right 65.3% of the time.
+    Pricier calls: 609 of 673 (90.5%).
+    Cool-off calls: 288 of 342 (84.2%).</p>
+    <div class="chart" id="chart-hit"></div>
+    <p class="takeaway">Foods higher on this chart had a better past hit rate when the rule made a directional call.</p>
+    <h2 style="margin-top:24px">Past hits and misses</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Food</th><th>Decision month</th><th>What the rule called</th><th class="r">What shops did next (%)</th><th>Right or wrong</th></tr></thead>
+      <tbody><tr><td>Tomato</td><td>Jul 2023</td><td>Likely pricier next</td><td class='r'>214.29</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Tomato</td><td>Sep 2023</td><td>Likely to cool off next</td><td class='r'>-64.88</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Tomato</td><td>Aug 2024</td><td>Likely pricier next</td><td class='r'>-28.83</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Onion</td><td>Jan 2020</td><td>Likely pricier next</td><td class='r'>-25.18</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Tomato</td><td>Nov 2024</td><td>Likely pricier next</td><td class='r'>-23.45</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Tomato</td><td>Aug 2023</td><td>Likely pricier next</td><td class='r'>-22.03</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Green chilli</td><td>Aug 2023</td><td>Likely pricier next</td><td class='r'>-16.51</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Wheat</td><td>Nov 2026</td><td>Likely pricier next</td><td class='r'>2.29</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Urad (whole)</td><td>Nov 2026</td><td>Likely pricier next</td><td class='r'>2.06</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Mustard oil</td><td>Nov 2026</td><td>Likely pricier next</td><td class='r'>4.33</td><td><span class='pill normal'>Right</span></td></tr></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="under">
+    <h2>Under the hood</h2>
+    <p>These notes explain the technical measures in plain English before the full tables.</p>
+    <p><b>cpi yoy:</b> CPI YoY is how much a shop price changed compared with the same month a year ago.</p><p><b>retail monthly change:</b> Retail price changes for Nov 2026 ranged from a drop of -6.48% for tomatoes to a rise of 5.08% for Tur/Arhar (whole).</p><p><b>wholesale momentum:</b> Wholesale momentum this month was mixed, with most items posting small gains between 0.2% and 2.1% while tomatoes and onions fell sharply at -10.4% and -17.9% respectively.</p><p><b>pressure score:</b> The pressure score weights a food&#x27;s basket share by this month&#x27;s wholesale move and by whether yearly wholesale inflation sped up or slowed.</p><p><b>hit rate:</b> The majority of the &quot;Likely pricier next&quot; calls aligned with positive wholesale moves, indicating a good hit rate for price‑rise predictions.</p><p><b>z score:</b> A z-score would compare today&#x27;s move with a usual seasonal swing; this report does not use a z-score.</p>
+    <ul><li>Potato wholesale up 0.3% this month and 5.9% last month; two‑month wholesale 6.17%; shop prices changed 1.15% last month; call Likely pricier next.</li><li>Tomato wholesale down -10.4% this month and -3.2% last month; two‑month wholesale -13.62%; shop prices changed -6.48% last month; call Likely to cool off next.</li><li>Onion wholesale down -17.9% this month and up 1.9% last month; two‑month wholesale -16.01%; shop prices changed 1.18% last month; call Mixed.</li></ul>
+    <p class="muted">Official food inflation last printed at 9.04%; all-items 6.17%.
+    21 foods tracked. Missing values are n/a.</p>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search commodity"/>
+      <select id="sigf">
+        <option value="">All signals</option>
+        <option>WARNING</option><option>WATCH</option><option>EASING</option><option>INSUFFICIENT DATA</option>
+      </select>
+    </div>
+    <div class="table-scroll">
+    <table id="score-table">
+      <thead><tr>
+        <th data-k="0">Commodity</th><th data-k="1">Signal</th><th class="r" data-k="2">Pressure score</th>
+        <th class="r" data-k="3">Wholesale vs last month</th><th class="r" data-k="4">Wholesale vs a year ago</th>
+        <th class="r" data-k="5">Shop price vs a year ago</th><th class="r" data-k="6">Basket share</th>
+        <th class="r" data-k="7">States</th><th data-k="8">Coverage</th><th data-k="9">Speed</th>
+        <th class="r" data-k="10">Same-month link</th><th data-k="11">Tracking</th>
+      </tr></thead>
+      <tbody><tr data-signal='WATCH' data-name='Potato'><td class='name'>Potato</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+5.79</span></td><td class='r'><span class="num">+0.3%</span></td><td class='r'><span class="num">-3.6%</span></td><td class='r'><span class="num">-16.73%</span></td><td class='r'><span class="num">0.75</span></td><td class='r'>27</td><td>ok</td><td>Fast (same month)</td><td class='r'><span class="num">0.81</span></td><td>strong</td></tr><tr data-signal='WATCH' data-name='Tur/Arhar (whole)'><td class='name'>Tur/Arhar (whole)</td><td><span class="pill na">WATCH (YoY-driven)</span></td><td class='r'><span class="num">+3.94</span></td><td class='r'><span class="num">-0.5%</span></td><td class='r'><span class="num">+29.7%</span></td><td class='r'><span class="num">+20.77%</span></td><td class='r'><span class="num">0.53</span></td><td class='r'>11</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.14</span></td><td>weak</td></tr><tr data-signal='WATCH' data-name='Rice'><td class='name'>Rice</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+1.91</span></td><td class='r'><span class="num">+1.1%</span></td><td class='r'><span class="num">+2.2%</span></td><td class='r'><span class="num">+17.21%</span></td><td class='r'><span class="num">2.01</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.13</span></td><td>weak</td></tr><tr data-signal='WATCH' data-name='Apple'><td class='name'>Apple</td><td><span class="pill na">WATCH (YoY-driven)</span></td><td class='r'><span class="num">+0.86</span></td><td class='r'><span class="num">0.0%</span></td><td class='r'><span class="num">+3.5%</span></td><td class='r'><span class="num">+16.57%</span></td><td class='r'><span class="num">0.56</span></td><td class='r'>8</td><td>ok</td><td>Mixed (same + next)</td><td class='r'><span class="num">0.48</span></td><td>moderate</td></tr><tr data-signal='WATCH' data-name='Wheat'><td class='name'>Wheat</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+0.46</span></td><td class='r'><span class="num">+0.5%</span></td><td class='r'><span class="num">+1.8%</span></td><td class='r'><span class="num">+5.18%</span></td><td class='r'><span class="num">0.77</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">-0.03</span></td><td>weak</td></tr><tr data-signal='WATCH' data-name='Chana dal'><td class='name'>Chana dal</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+0.21</span></td><td class='r'><span class="num">+1.6%</span></td><td class='r'><span class="num">+3.0%</span></td><td class='r'><span class="num">+12.12%</span></td><td class='r'><span class="num">0.12</span></td><td class='r'>3</td><td>thin</td><td>Weak link</td><td class='r'><span class="num">0.33</span></td><td>weak</td></tr><tr data-signal='WATCH' data-name='Masur (whole)'><td class='name'>Masur (whole)</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+0.12</span></td><td class='r'><span class="num">+0.6%</span></td><td class='r'><span class="num">+1.0%</span></td><td class='r'><span class="num">+5.35%</span></td><td class='r'><span class="num">0.20</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">-0.07</span></td><td>weak</td></tr><tr data-signal='WATCH' data-name='Chana (whole)'><td class='name'>Chana (whole)</td><td><span class="pill watch">WATCH</span></td><td class='r'><span class="num">+0.06</span></td><td class='r'><span class="num">+0.2%</span></td><td class='r'><span class="num">+27.0%</span></td><td class='r'><span class="num">+9.49%</span></td><td class='r'><span class="num">0.09</span></td><td class='r'>11</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.19</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Urad (whole)'><td class='name'>Urad (whole)</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.18</span></td><td class='r'><span class="num">-0.8%</span></td><td class='r'><span class="num">-1.5%</span></td><td class='r'><span class="num">+13.81%</span></td><td class='r'><span class="num">0.18</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.11</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Green chilli'><td class='name'>Green chilli</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.32</span></td><td class='r'><span class="num">-1.1%</span></td><td class='r'><span class="num">-2.4%</span></td><td class='r'><span class="num">+5.86%</span></td><td class='r'><span class="num">0.24</span></td><td class='r'>6</td><td>ok</td><td>Fast (same month)</td><td class='r'><span class="num">0.54</span></td><td>moderate</td></tr><tr data-signal='EASING' data-name='Moong (whole)'><td class='name'>Moong (whole)</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.32</span></td><td class='r'><span class="num">-1.2%</span></td><td class='r'><span class="num">-2.0%</span></td><td class='r'><span class="num">+7.05%</span></td><td class='r'><span class="num">0.24</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">-0.01</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Groundnut'><td class='name'>Groundnut</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.35</span></td><td class='r'><span class="num">-1.0%</span></td><td class='r'><span class="num">-1.8%</span></td><td class='r'><span class="num">+20.39%</span></td><td class='r'><span class="num">0.32</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.17</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Sugar'><td class='name'>Sugar</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.37</span></td><td class='r'><span class="num">-0.6%</span></td><td class='r'><span class="num">-1.1%</span></td><td class='r'><span class="num">+32.64%</span></td><td class='r'><span class="num">0.50</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">-0.21</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Banana'><td class='name'>Banana</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.47</span></td><td class='r'><span class="num">-0.9%</span></td><td class='r'><span class="num">-1.4%</span></td><td class='r'><span class="num">+13.44%</span></td><td class='r'><span class="num">0.47</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.05</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Ginger (green)'><td class='name'>Ginger (green)</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-0.47</span></td><td class='r'><span class="num">-1.5%</span></td><td class='r'><span class="num">-3.2%</span></td><td class='r'><span class="num">+36.01%</span></td><td class='r'><span class="num">0.26</span></td><td class='r'>8</td><td>ok</td><td>Mixed (same + next)</td><td class='r'><span class="num">0.35</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Garlic'><td class='name'>Garlic</td><td><span class="pill na">EASING (base effect)</span></td><td class='r'><span class="num">-0.64</span></td><td class='r'><span class="num">+2.1%</span></td><td class='r'><span class="num">-4.0%</span></td><td class='r'><span class="num">+65.84%</span></td><td class='r'><span class="num">0.37</span></td><td class='r'>8</td><td>ok</td><td>Mixed (same + next)</td><td class='r'><span class="num">0.64</span></td><td>moderate</td></tr><tr data-signal='EASING' data-name='Dry chillies'><td class='name'>Dry chillies</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-1.15</span></td><td class='r'><span class="num">-2.2%</span></td><td class='r'><span class="num">-5.0%</span></td><td class='r'><span class="num">+24.73%</span></td><td class='r'><span class="num">0.40</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.03</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Mustard oil'><td class='name'>Mustard oil</td><td><span class="pill na">EASING (base effect)</span></td><td class='r'><span class="num">-1.39</span></td><td class='r'><span class="num">+1.4%</span></td><td class='r'><span class="num">-2.5%</span></td><td class='r'><span class="num">+14.57%</span></td><td class='r'><span class="num">0.96</span></td><td class='r'>8</td><td>ok</td><td>Weak link</td><td class='r'><span class="num">0.17</span></td><td>weak</td></tr><tr data-signal='EASING' data-name='Tomato'><td class='name'>Tomato</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-6.24</span></td><td class='r'><span class="num">-10.4%</span></td><td class='r'><span class="num">-41.2%</span></td><td class='r'><span class="num">-19.23%</span></td><td class='r'><span class="num">0.50</span></td><td class='r'>26</td><td>ok</td><td>Fast (same month)</td><td class='r'><span class="num">0.95</span></td><td>strong</td></tr><tr data-signal='EASING' data-name='Onion'><td class='name'>Onion</td><td><span class="pill normal">EASING</span></td><td class='r'><span class="num">-32.54</span></td><td class='r'><span class="num">-17.9%</span></td><td class='r'><span class="num">+79.8%</span></td><td class='r'><span class="num">+117.87%</span></td><td class='r'><span class="num">0.70</span></td><td class='r'>27</td><td>ok</td><td>Fast (same month)</td><td class='r'><span class="num">0.84</span></td><td>strong</td></tr><tr data-signal='INSUFFICIENT DATA' data-name='Wheat atta'><td class='name'>Wheat atta</td><td><span class="pill na">INSUFFICIENT DATA</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">+2.2%</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">+3.84%</span></td><td class='r'><span class="num">0.77</span></td><td class='r'>1</td><td>thin</td><td>Unknown</td><td class='r'><span class="num">n/a</span></td><td>insufficient history</td></tr></tbody>
+    </table>
+    </div>
+    <details class="drawer">
+      <summary>Rainfall context</summary>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Month</th><th class="r">Rain mm</th><th class="r">Normal mm</th><th class="r">Vs normal</th></tr></thead>
+        <tbody><tr><td>2025-01</td><td class='r'><span class="num">8.3</span></td><td class='r'><span class="num">18.3</span></td><td class='r'><span class="num">-54.4%</span></td></tr><tr><td>2025-02</td><td class='r'><span class="num">15.4</span></td><td class='r'><span class="num">22.0</span></td><td class='r'><span class="num">-30.2%</span></td></tr><tr><td>2025-03</td><td class='r'><span class="num">18.1</span></td><td class='r'><span class="num">26.9</span></td><td class='r'><span class="num">-32.8%</span></td></tr><tr><td>2025-04</td><td class='r'><span class="num">34.9</span></td><td class='r'><span class="num">37.4</span></td><td class='r'><span class="num">-6.7%</span></td></tr><tr><td>2025-05</td><td class='r'><span class="num">141.4</span></td><td class='r'><span class="num">61.0</span></td><td class='r'><span class="num">+131.6%</span></td></tr><tr><td>2025-06</td><td class='r'><span class="num">212.3</span></td><td class='r'><span class="num">180.9</span></td><td class='r'><span class="num">+17.4%</span></td></tr><tr><td>2025-07</td><td class='r'><span class="num">330.7</span></td><td class='r'><span class="num">292.9</span></td><td class='r'><span class="num">+12.9%</span></td></tr><tr><td>2025-08</td><td class='r'><span class="num">292.7</span></td><td class='r'><span class="num">258.6</span></td><td class='r'><span class="num">+13.2%</span></td></tr><tr><td>2025-09</td><td class='r'><span class="num">208.8</span></td><td class='r'><span class="num">167.0</span></td><td class='r'><span class="num">+25.1%</span></td></tr><tr><td>2025-10</td><td class='r'><span class="num">122.1</span></td><td class='r'><span class="num">77.7</span></td><td class='r'><span class="num">+57.1%</span></td></tr><tr><td>2025-11</td><td class='r'><span class="num">18.8</span></td><td class='r'><span class="num">30.1</span></td><td class='r'><span class="num">-37.7%</span></td></tr><tr><td>2025-12</td><td class='r'><span class="num">6.0</span></td><td class='r'><span class="num">16.8</span></td><td class='r'><span class="num">-64.4%</span></td></tr></tbody>
+      </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="freshness">
+    <h2>Freshness &amp; Provenance</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Last updated</th><th>Status</th><th>Endpoint</th></tr></thead>
+      <tbody><tr><td>agmarknet</td><td>2026-12</td><td>cached / stale</td><td class='muted endpoint'>https://api.agmarknet.gov.in/<wbr>v1/<wbr>price-trend/<wbr>wholesale-prices-monthly</td></tr><tr><td>mospi_cpi</td><td>2026-11</td><td>ok</td><td class='muted endpoint'>https://api.mospi.gov.in/<wbr>api/<wbr>cpi/<wbr>getCPIData</td></tr><tr><td>cpi_weights</td><td>CPI-2024-weights</td><td>ok</td><td class='muted endpoint'>https://www.mospi.gov.in/<wbr>uploads/<wbr>documents/<wbr>documents/<wbr>1769670019171-Annex_5.3.xlsx</td></tr><tr><td>cckp</td><td>2025-12</td><td>ok</td><td class='muted endpoint'>https://cckpapi.worldbank.org/<wbr>cckp/<wbr>v1/<wbr>era5-x0.25_timeseries_pr_timeseries_monthly_1950-2025_mean_historical_era5_x0.25_mean/<wbr>IND</td></tr><tr><td>data_gov_in</td><td>2026-12-22T14:00:48Z</td><td>ok</td><td class='muted endpoint'>https://api.data.gov.in/<wbr>resource/<wbr>9ef84268-d588-465a-a308-a864a43d0070</td></tr><tr><td>food_history</td><td>2026-11</td><td>ok</td><td class='muted endpoint'>/<wbr>home/<wbr>runner/<wbr>work/<wbr>datahunter/<wbr>datahunter/<wbr>baselines/<wbr>food_intelligence</td></tr></tbody>
+    </table>
+    </div>
+    <details class="drawer">
+      <summary>Audit trail</summary>
+      <p>Run date 2026-12-22. Git SHA . Code version 0.1.0. Generation status . Raw snapshots are stored per date under data_cache/.</p>
+      <p>Figures adapted/derived; not official statistics; no endorsement.</p>
+    </details>
+  </section>
+  <footer>Data Hunter · Python computes every indicator. Commentary is grounded or deterministic. Missing = n/a.</footer>
+</div>
+<script>
+const DATA = {"calls": [{"name": "Potato", "call": "Likely pricier next", "mom2": 6.17, "retail": 1.15, "hit": 84.8}, {"name": "Chana (whole)", "call": "Likely pricier next", "mom2": 4.21, "retail": 3.93, "hit": 90.0}, {"name": "Garlic", "call": "Likely pricier next", "mom2": 3.79, "retail": 1.31, "hit": 96.7}, {"name": "Chana dal", "call": "Likely pricier next", "mom2": 3.29, "retail": 4.38, "hit": 91.1}, {"name": "Mustard oil", "call": "Likely pricier next", "mom2": 3.09, "retail": 4.33, "hit": 82.0}, {"name": "Rice", "call": "Likely pricier next", "mom2": 2.79, "retail": 4.12, "hit": 93.9}, {"name": "Masur (whole)", "call": "Likely pricier next", "mom2": 2.29, "retail": 1.37, "hit": 89.7}, {"name": "Wheat", "call": "Likely pricier next", "mom2": 2.19, "retail": 2.29, "hit": 92.0}, {"name": "Sugar", "call": "Likely pricier next", "mom2": 1.09, "retail": 4.54, "hit": 92.5}, {"name": "Urad (whole)", "call": "Likely pricier next", "mom2": 0.89, "retail": 2.06, "hit": 88.6}, {"name": "Groundnut", "call": "Likely pricier next", "mom2": 0.69, "retail": 1.24, "hit": 83.3}, {"name": "Tomato", "call": "Likely to cool off next", "mom2": -13.62, "retail": -6.48, "hit": 76.6}, {"name": "Onion", "call": "Mixed", "mom2": -16.01, "retail": 1.18, "hit": 87.9}, {"name": "Apple", "call": "Mixed", "mom2": 1.65, "retail": -3.69, "hit": 96.7}, {"name": "Banana", "call": "Mixed", "mom2": 0.79, "retail": -0.24, "hit": 81.6}, {"name": "Green chilli", "call": "Mixed", "mom2": 0.59, "retail": -4.15, "hit": 80.0}, {"name": "Dry chillies", "call": "Mixed", "mom2": -0.51, "retail": 1.78, "hit": 87.8}, {"name": "Moong (whole)", "call": "Mixed", "mom2": 0.49, "retail": 2.02, "hit": 88.4}, {"name": "Tur/Arhar (whole)", "call": "Mixed", "mom2": 0.33, "retail": 5.08, "hit": 88.6}, {"name": "Ginger (green)", "call": "Mixed", "mom2": 0.19, "retail": -9.34, "hit": 95.2}], "per": [{"name": "Apple", "hit": 96.7}, {"name": "Garlic", "hit": 96.7}, {"name": "Ginger (green)", "hit": 95.2}, {"name": "Rice", "hit": 93.9}, {"name": "Sugar", "hit": 92.5}, {"name": "Wheat", "hit": 92.0}, {"name": "Chana dal", "hit": 91.1}, {"name": "Chana (whole)", "hit": 90.0}, {"name": "Masur (whole)", "hit": 89.7}, {"name": "Tur/Arhar (whole)", "hit": 88.6}, {"name": "Urad (whole)", "hit": 88.6}, {"name": "Moong (whole)", "hit": 88.4}, {"name": "Onion", "hit": 87.9}, {"name": "Dry chillies", "hit": 87.8}, {"name": "Potato", "hit": 84.8}, {"name": "Groundnut", "hit": 83.3}, {"name": "Mustard oil", "hit": 82.0}, {"name": "Banana", "hit": 81.6}, {"name": "Green chilli", "hit": 80.0}, {"name": "Tomato", "hit": 76.6}], "commodities": ["Potato", "Tur/Arhar (whole)", "Rice", "Apple", "Wheat", "Chana dal", "Masur (whole)", "Chana (whole)", "Urad (whole)", "Green chilli", "Moong (whole)", "Groundnut", "Sugar", "Banana", "Ginger (green)", "Garlic", "Dry chillies", "Mustard oil", "Tomato", "Onion", "Wheat atta"], "scores": [5.789, 3.944, 1.913, 0.859, 0.46, 0.207, 0.122, 0.064, -0.175, -0.321, -0.322, -0.349, -0.372, -0.465, -0.473, -0.636, -1.154, -1.393, -6.236, -32.536, null], "signals": ["WATCH", "WATCH", "WATCH", "WATCH", "WATCH", "WATCH", "WATCH", "WATCH", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "EASING", "INSUFFICIENT DATA"], "cpi": [-16.73, 20.77, 17.21, 16.57, 5.18, 12.12, 5.35, 9.49, 13.81, 5.86, 7.05, 20.39, 32.64, 13.44, 36.01, 65.84, 24.73, 14.57, -19.23, 117.87, 3.84]};
+function drawCharts() {
+  if (!window.Plotly) {
+    document.querySelectorAll('.chart').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.fallback').forEach(el => el.style.display = 'block');
+    return;
+  }
+  document.querySelectorAll('.fallback').forEach(el => el.style.display = 'none');
+  const color = s => s === 'Likely pricier next' ? '#b42318' : s === 'Likely to cool off next' ? '#1f7a4d' : '#b45309';
+  const narrow = window.innerWidth < 700;
+  const fontSize = narrow ? 11 : 12;
+  Plotly.newPlot('chart-trends', [{
+    type:'scatter', mode:'markers+text',
+    x: DATA.calls.map(d => d.mom2), y: DATA.calls.map(d => d.retail),
+    text: DATA.calls.map(d => d.name), textposition:'top center',
+    marker: {size: 11, color: DATA.calls.map(d => color(d.call))},
+    hovertemplate: '%{text}<br>wholesale two-month %{x:.1f}%<br>last shop move %{y:.2f}%<extra></extra>'
+  }], {
+    margin: {l: 48, r: 18, t: 48, b: 52},
+    title: "Recent price movement trends",
+    paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis: {title: 'Wholesale change over the last two months (%)', zeroline: true, gridcolor: '#eee'},
+    yaxis: {title: 'Shop-price change last month (%)', zeroline: true, gridcolor: '#eee'},
+    font: {family: 'IBM Plex Sans', size: fontSize},
+    height: narrow ? 420 : 460
+  }, {displayModeBar: false, responsive: true});
+  const yoy = DATA.commodities.map((c,i) => ({c, v: DATA.cpi[i]})).filter(d => d.v !== null);
+  yoy.sort((a,b) => a.v - b.v);
+  Plotly.newPlot('chart-yoy', [{
+    type:'bar', orientation:'h', y: yoy.map(d => d.c), x: yoy.map(d => d.v),
+    marker: {color: yoy.map(d => d.v >= 0 ? '#b42318' : '#1f7a4d')},
+    hovertemplate: '%{y} %{x:.1f}%<extra></extra>'
+  }], {
+    margin: {l: 8, r: 18, t: 48, b: 52},
+    title: 'How shop prices compare with a year ago',
+    paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis: {title: 'Change vs a year ago (%)', gridcolor: '#eee'}, yaxis: {automargin: true},
+    font: {family: 'IBM Plex Sans', size: fontSize},
+    height: narrow ? 560 : 520
+  }, {displayModeBar: false, responsive: true});
+  const hits = DATA.per.filter(d => d.hit !== null && d.hit !== undefined).sort((a,b) => a.hit - b.hit);
+  Plotly.newPlot('chart-hit', [{
+    type:'bar', orientation:'h', y: hits.map(d => d.name), x: hits.map(d => d.hit),
+    marker: {color: '#1f4e79'},
+    hovertemplate: '%{y} %{x:.1f}% right<extra></extra>'
+  }], {
+    margin: {l: 8, r: 18, t: 48, b: 52},
+    title: "Historical price accuracy",
+    paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis: {title: 'Share of past directional calls that were right (%)', range: [0, 100], gridcolor: '#eee'},
+    yaxis: {automargin: true},
+    font: {family: 'IBM Plex Sans', size: fontSize},
+    height: narrow ? 560 : 520
+  }, {displayModeBar: false, responsive: true});
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(drawCharts, 50));
+} else {
+  setTimeout(drawCharts, 50);
+}
+window.addEventListener('load', () => setTimeout(drawCharts, 50));
+function applyFilter() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const sig = document.getElementById('sigf').value;
+  document.querySelectorAll('#score-table tbody tr').forEach(tr => {
+    const okQ = !q || tr.dataset.name.toLowerCase().includes(q);
+    const okS = !sig || tr.dataset.signal === sig;
+    tr.style.display = okQ && okS ? '' : 'none';
+  });
+}
+document.getElementById('q').addEventListener('input', applyFilter);
+document.getElementById('sigf').addEventListener('change', applyFilter);
+</script>
+</body>
+</html>
