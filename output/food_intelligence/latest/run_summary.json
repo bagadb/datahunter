@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-22",
+  "run_date": "2026-12-23",
   "mandi_latest_month": "2026-12",
   "mandi_latest_is_month_to_date": true,
   "cpi_latest_month": "2026-11",
@@ -65,7 +65,7 @@
       "failed": 0,
       "errors": [],
       "ok": true,
-      "last_updated": "2026-12-22T14:00:48Z"
+      "last_updated": "2026-12-21"
     }
   },
   "signal_counts": {
@@ -107,12 +107,12 @@
     {
       "commodity": "Potato",
       "signal": "WATCH",
-      "pressure_score": 5.79
+      "pressure_score": 5.81
     },
     {
       "commodity": "Tur/Arhar (whole)",
       "signal": "WATCH",
-      "pressure_score": 3.94
+      "pressure_score": 3.91
     },
     {
       "commodity": "Rice",
@@ -197,12 +197,12 @@
     {
       "commodity": "Tomato",
       "signal": "EASING",
-      "pressure_score": -6.24
+      "pressure_score": -6.3
     },
     {
       "commodity": "Onion",
       "signal": "EASING",
-      "pressure_score": -32.54
+      "pressure_score": -32.91
     },
     {
       "commodity": "Wheat atta",
@@ -882,7 +882,7 @@
       }
     ],
     "today": {
-      "decision_date": "2026-12-22",
+      "decision_date": "2026-12-23",
       "wholesale_month": "Dec 2026",
       "latest_retail_cpi_month": "Nov 2026",
       "predicts": "Shop-price direction for Dec 2026 (next official retail release) and over the following two months",
@@ -891,10 +891,10 @@
           "commodity": "Potato",
           "call": "Likely pricier next",
           "call_code": "UP",
-          "leading_signal": "Wholesale two-month move 6.17%; last shop-price monthly change 1.15%",
+          "leading_signal": "Wholesale two-month move 6.2%; last shop-price monthly change 1.15%",
           "wholesale_mom_pct": 0.3,
           "wholesale_mom_prev_pct": 5.9,
-          "wholesale_2m_momentum_pct": 6.17,
+          "wholesale_2m_momentum_pct": 6.2,
           "wholesale_yoy_pct": -3.6,
           "retail_mom_prev_pct": 1.15,
           "retail_yoy_prev_pct": -16.73,
@@ -909,14 +909,14 @@
           "commodity": "Chana (whole)",
           "call": "Likely pricier next",
           "call_code": "UP",
-          "leading_signal": "Wholesale two-month move 4.21%; last shop-price monthly change 3.93%",
+          "leading_signal": "Wholesale two-month move 4.2%; last shop-price monthly change 3.93%",
           "wholesale_mom_pct": 0.2,
           "wholesale_mom_prev_pct": 4.0,
-          "wholesale_2m_momentum_pct": 4.21,
-          "wholesale_yoy_pct": 27.0,
+          "wholesale_2m_momentum_pct": 4.2,
+          "wholesale_yoy_pct": 26.9,
           "retail_mom_prev_pct": 3.93,
           "retail_yoy_prev_pct": 9.49,
-          "wholesale_minus_retail_yoy_gap_pp": 17.5,
+          "wholesale_minus_retail_yoy_gap_pp": 17.4,
           "commodity_hit_rate_next_release_pct": 90.0,
           "commodity_calls_tested": 40,
           "same_direction_hit_rate_pct": 93.1,
@@ -1089,14 +1089,14 @@
           "commodity": "Tomato",
           "call": "Likely to cool off next",
           "call_code": "DOWN",
-          "leading_signal": "Wholesale two-month move -13.62%; last shop-price monthly change -6.48%",
-          "wholesale_mom_pct": -10.4,
+          "leading_signal": "Wholesale two-month move -13.79%; last shop-price monthly change -6.48%",
+          "wholesale_mom_pct": -10.5,
           "wholesale_mom_prev_pct": -3.2,
-          "wholesale_2m_momentum_pct": -13.62,
-          "wholesale_yoy_pct": -41.2,
+          "wholesale_2m_momentum_pct": -13.79,
+          "wholesale_yoy_pct": -41.3,
           "retail_mom_prev_pct": -6.48,
           "retail_yoy_prev_pct": -19.23,
-          "wholesale_minus_retail_yoy_gap_pp": -22.0,
+          "wholesale_minus_retail_yoy_gap_pp": -22.1,
           "commodity_hit_rate_next_release_pct": 76.6,
           "commodity_calls_tested": 64,
           "same_direction_hit_rate_pct": 86.2,
@@ -1107,14 +1107,14 @@
           "commodity": "Onion",
           "call": "Mixed",
           "call_code": "MIXED",
-          "leading_signal": "Wholesale two-month move -16.01%; last shop-price monthly change 1.18%",
-          "wholesale_mom_pct": -17.9,
+          "leading_signal": "Wholesale two-month move -16.32%; last shop-price monthly change 1.18%",
+          "wholesale_mom_pct": -18.2,
           "wholesale_mom_prev_pct": 1.9,
-          "wholesale_2m_momentum_pct": -16.01,
-          "wholesale_yoy_pct": 79.8,
+          "wholesale_2m_momentum_pct": -16.32,
+          "wholesale_yoy_pct": 79.1,
           "retail_mom_prev_pct": 1.18,
           "retail_yoy_prev_pct": 117.87,
-          "wholesale_minus_retail_yoy_gap_pp": -38.0,
+          "wholesale_minus_retail_yoy_gap_pp": -38.8,
           "commodity_hit_rate_next_release_pct": 87.9,
           "commodity_calls_tested": 66,
           "same_direction_hit_rate_pct": null,
@@ -1215,11 +1215,11 @@
           "commodity": "Tur/Arhar (whole)",
           "call": "Mixed",
           "call_code": "MIXED",
-          "leading_signal": "Wholesale two-month move 0.33%; last shop-price monthly change 5.08%",
+          "leading_signal": "Wholesale two-month move 0.27%; last shop-price monthly change 5.08%",
           "wholesale_mom_pct": -0.5,
           "wholesale_mom_prev_pct": 0.8,
-          "wholesale_2m_momentum_pct": 0.33,
-          "wholesale_yoy_pct": 29.7,
+          "wholesale_2m_momentum_pct": 0.27,
+          "wholesale_yoy_pct": 29.6,
           "retail_mom_prev_pct": 5.08,
           "retail_yoy_prev_pct": 20.77,
           "wholesale_minus_retail_yoy_gap_pp": 8.9,
@@ -1288,10 +1288,10 @@
       "commodity": "Potato",
       "call": "Likely pricier next",
       "call_code": "UP",
-      "leading_signal": "Wholesale two-month move 6.17%; last shop-price monthly change 1.15%",
+      "leading_signal": "Wholesale two-month move 6.2%; last shop-price monthly change 1.15%",
       "wholesale_mom_pct": 0.3,
       "wholesale_mom_prev_pct": 5.9,
-      "wholesale_2m_momentum_pct": 6.17,
+      "wholesale_2m_momentum_pct": 6.2,
       "wholesale_yoy_pct": -3.6,
       "retail_mom_prev_pct": 1.15,
       "retail_yoy_prev_pct": -16.73,
@@ -1306,14 +1306,14 @@
       "commodity": "Chana (whole)",
       "call": "Likely pricier next",
       "call_code": "UP",
-      "leading_signal": "Wholesale two-month move 4.21%; last shop-price monthly change 3.93%",
+      "leading_signal": "Wholesale two-month move 4.2%; last shop-price monthly change 3.93%",
       "wholesale_mom_pct": 0.2,
       "wholesale_mom_prev_pct": 4.0,
-      "wholesale_2m_momentum_pct": 4.21,
-      "wholesale_yoy_pct": 27.0,
+      "wholesale_2m_momentum_pct": 4.2,
+      "wholesale_yoy_pct": 26.9,
       "retail_mom_prev_pct": 3.93,
       "retail_yoy_prev_pct": 9.49,
-      "wholesale_minus_retail_yoy_gap_pp": 17.5,
+      "wholesale_minus_retail_yoy_gap_pp": 17.4,
       "commodity_hit_rate_next_release_pct": 90.0,
       "commodity_calls_tested": 40,
       "same_direction_hit_rate_pct": 93.1,
@@ -1486,14 +1486,14 @@
       "commodity": "Tomato",
       "call": "Likely to cool off next",
       "call_code": "DOWN",
-      "leading_signal": "Wholesale two-month move -13.62%; last shop-price monthly change -6.48%",
-      "wholesale_mom_pct": -10.4,
+      "leading_signal": "Wholesale two-month move -13.79%; last shop-price monthly change -6.48%",
+      "wholesale_mom_pct": -10.5,
       "wholesale_mom_prev_pct": -3.2,
-      "wholesale_2m_momentum_pct": -13.62,
-      "wholesale_yoy_pct": -41.2,
+      "wholesale_2m_momentum_pct": -13.79,
+      "wholesale_yoy_pct": -41.3,
       "retail_mom_prev_pct": -6.48,
       "retail_yoy_prev_pct": -19.23,
-      "wholesale_minus_retail_yoy_gap_pp": -22.0,
+      "wholesale_minus_retail_yoy_gap_pp": -22.1,
       "commodity_hit_rate_next_release_pct": 76.6,
       "commodity_calls_tested": 64,
       "same_direction_hit_rate_pct": 86.2,
@@ -1504,14 +1504,14 @@
       "commodity": "Onion",
       "call": "Mixed",
       "call_code": "MIXED",
-      "leading_signal": "Wholesale two-month move -16.01%; last shop-price monthly change 1.18%",
-      "wholesale_mom_pct": -17.9,
+      "leading_signal": "Wholesale two-month move -16.32%; last shop-price monthly change 1.18%",
+      "wholesale_mom_pct": -18.2,
       "wholesale_mom_prev_pct": 1.9,
-      "wholesale_2m_momentum_pct": -16.01,
-      "wholesale_yoy_pct": 79.8,
+      "wholesale_2m_momentum_pct": -16.32,
+      "wholesale_yoy_pct": 79.1,
       "retail_mom_prev_pct": 1.18,
       "retail_yoy_prev_pct": 117.87,
-      "wholesale_minus_retail_yoy_gap_pp": -38.0,
+      "wholesale_minus_retail_yoy_gap_pp": -38.8,
       "commodity_hit_rate_next_release_pct": 87.9,
       "commodity_calls_tested": 66,
       "same_direction_hit_rate_pct": null,
@@ -1612,11 +1612,11 @@
       "commodity": "Tur/Arhar (whole)",
       "call": "Mixed",
       "call_code": "MIXED",
-      "leading_signal": "Wholesale two-month move 0.33%; last shop-price monthly change 5.08%",
+      "leading_signal": "Wholesale two-month move 0.27%; last shop-price monthly change 5.08%",
       "wholesale_mom_pct": -0.5,
       "wholesale_mom_prev_pct": 0.8,
-      "wholesale_2m_momentum_pct": 0.33,
-      "wholesale_yoy_pct": 29.7,
+      "wholesale_2m_momentum_pct": 0.27,
+      "wholesale_yoy_pct": 29.6,
       "retail_mom_prev_pct": 5.08,
       "retail_yoy_prev_pct": 20.77,
       "wholesale_minus_retail_yoy_gap_pp": 8.9,
@@ -1675,10 +1675,10 @@
   },
   "product": "food_intelligence",
   "mode": "both",
-  "elapsed_s": 141.8,
-  "started_at": "2026-12-22T14:23:14+00:00",
-  "finished_at": "2026-12-22T14:25:36+00:00",
-  "git_sha": "3f26918ea74855a9285e22313e949c4579f3aa57",
+  "elapsed_s": 160.7,
+  "started_at": "2026-12-23T07:39:25+00:00",
+  "finished_at": "2026-12-23T07:42:05+00:00",
+  "git_sha": "9640a65e5d0d7ffbe34dac4ee78529f5949e23fa",
   "code_version": "0.1.0",
   "engine_version": "0.1.0",
   "generation_status": "ok",
@@ -1688,7 +1688,7 @@
       "source": "agmarknet",
       "endpoint": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
       "last_updated": "2026-12",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "fetched_at": "2026-12-23T07:41:39+00:00",
       "ok": true,
       "calls": 168,
       "failed": 0,
@@ -1704,7 +1704,7 @@
       "source": "mospi_cpi",
       "endpoint": "https://api.mospi.gov.in/api/cpi/getCPIData",
       "last_updated": "2026-11",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "fetched_at": "2026-12-23T07:41:39+00:00",
       "ok": true,
       "latest": "2026-11",
       "errors": [],
@@ -1717,7 +1717,7 @@
       "source": "cpi_weights",
       "endpoint": "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx",
       "last_updated": "CPI-2024-weights",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "fetched_at": "2026-12-23T07:41:39+00:00",
       "ok": true,
       "total_weight_pct": 100.0,
       "live_ok": true,
@@ -1729,7 +1729,7 @@
       "source": "cckp",
       "endpoint": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_pr_timeseries_monthly_1950-2025_mean_historical_era5_x0.25_mean/IND",
       "last_updated": "2025-12",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "fetched_at": "2026-12-23T07:41:39+00:00",
       "ok": true,
       "last_month": "2025-12",
       "live_ok": true,
@@ -1740,23 +1740,25 @@
     "data_gov_in": {
       "source": "data_gov_in",
       "endpoint": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
-      "last_updated": "2026-12-22T14:00:48Z",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "last_updated": "2026-12-21",
+      "fetched_at": "2026-12-23T07:41:39+00:00",
       "ok": true,
       "key": "public sample key (10 rows/call)",
       "calls": 21,
       "failed": 0,
       "errors": [],
-      "live_ok": true,
-      "fallback": null,
-      "stale": false,
-      "fetch_status": "live"
+      "live_ok": false,
+      "fallback": "fixture",
+      "stale": true,
+      "fetch_status": "fallback_fixture",
+      "live_error": "Failed after 2 tries: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070 (HTTP 429: {\n    \"error\": \"Rate limit exceeded\"\n})",
+      "fallback_count": 9
     },
     "food_history": {
       "source": "food_history",
       "endpoint": "/home/runner/work/datahunter/datahunter/baselines/food_intelligence",
       "last_updated": "2026-11",
-      "fetched_at": "2026-12-22T14:25:13+00:00",
+      "fetched_at": "2026-12-23T07:41:40+00:00",
       "ok": true,
       "history_baseline": "real_historical_baseline",
       "live_overlay": true,
@@ -1774,7 +1776,7 @@
       "read_s": 20
     },
     "max_attempts": 2,
-    "live_failures": 128,
+    "live_failures": 137,
     "fallbacks": [
       {
         "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
@@ -1795,62 +1797,6 @@
       {
         "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
         "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Failed after 2 tries: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly (HTTP 429: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>429</title>429 Too Many Requests)",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
-        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "fallback": "fixture",
-        "live_ok": false,
-        "stale": true
-      },
-      {
-        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
-        "host": "api.agmarknet.gov.in",
         "reason": "Failed after 2 tries: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly (HTTP 429: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>429</title>429 Too Many Requests)",
         "fallback": "fixture",
         "live_ok": false,
@@ -2796,13 +2742,142 @@
         "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
         "host": "api.agmarknet.gov.in",
         "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "host": "api.agmarknet.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.agmarknet.gov.in: https://api.agmarknet.gov.in/v1/price-trend/wholesale-prices-monthly",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Failed after 2 tries: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070 (HTTP 429: {\n    \"error\": \"Rate limit exceeded\"\n})",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Failed after 2 tries: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070 (HTTP 429: {\n    \"error\": \"Rate limit exceeded\"\n})",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "host": "api.data.gov.in",
+        "reason": "Live fetch skipped; host circuit open for api.data.gov.in: https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
         "fallback": "fixture",
         "live_ok": false,
         "stale": true
       }
     ],
     "circuit_open_hosts": [
-      "api.agmarknet.gov.in"
+      "api.agmarknet.gov.in",
+      "api.data.gov.in"
     ]
   },
   "validation": {
@@ -3164,41 +3239,41 @@
     "sqlite": "/home/runner/work/datahunter/datahunter/data/report_factory.sqlite",
     "r2": false
   },
-  "commentary": "Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago. Onions show mixed signals as wholesale fell while shop price rose; most other items point to higher prices next except tomato which points to cooling. Restaurants, traders and packaged\u2011food makers should note that rainfall records end in Dec 2025. The rule was right 897 times out of 1015 calls, a success rate of 88.4%, while it said prices would be pricier in 65.3% of months. In July 2023 we called tomato likely pricier and prices jumped 214.29%, which was correct; in August 2024 we called tomato likely pricier but prices fell 28.83%, which was a miss. The model cannot foresee sudden policy changes, extreme weather events, or supply chain disruptions, so its accuracy may drop in such unusual months.",
-  "commentary_source": "llm (openai/gpt-oss-120b); partial fallback: headline_layer1",
-  "commentary_detail": "headline_layer1=fallback: rejected LLM narrative: onion mixed call not mentioned; layer2=llm; layer3=llm; layer4=llm",
-  "catchy_headline": "Potato, Chana and Garlic pricier next; tomato cheaper; onions mixed",
-  "layman_summary": "Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago.",
+  "commentary": "Onion prices are up sharply, about 118% from a year ago. Staples like potato, rice and wheat may become more expensive soon. Tomatoes could become cheaper, easing your kitchen budget. Onion shows mixed signals as wholesale fell while shop price rose. Potato, chana, garlic all point to higher prices, and tomato points to lower prices. Overall the trends suggest a split outlook. Restaurants, traders and packaged\u2011food makers should watch these moves. Rainfall records end in Dec 2025, so weather impact cannot be judged for this year. The rule was right 897 times out of 1015 calls, an 88.4% success rate, while it always said prices would be higher 65.3% of the time. In July 2023 the model said tomatoes would likely be pricier and shop prices rose 214.29%, which was correct. In August 2024 the model said tomatoes would likely be pricier but shop prices fell 28.83%, which was a miss. The model cannot foresee sudden policy changes, extreme weather events, or supply chain disruptions, and its accuracy may be lower in mixed months where trends are less clear.",
+  "commentary_source": "llm (openai/gpt-oss-120b)",
+  "commentary_detail": "headline_layer1=llm; layer2=llm; layer3=llm; layer4=llm",
+  "catchy_headline": "Potato, Garlic, Rice likely pricier; Tomato likely cheaper",
+  "layman_summary": "Onion prices are up sharply, about 118% from a year ago. Staples like potato, rice and wheat may become more expensive soon. Tomatoes could become cheaper, easing your kitchen budget.",
   "report_copy": {
-    "headline": "Potato, Chana and Garlic pricier next; tomato cheaper; onions mixed",
-    "layer1_whats_coming": "Potato, chana and garlic are likely to get pricier at shops next. Tomato is likely to cool off next. Onions are mixed for now, but shop prices were still 117.87% higher than a year ago.",
+    "headline": "Potato, Garlic, Rice likely pricier; Tomato likely cheaper",
+    "layer1_whats_coming": "Onion prices are up sharply, about 118% from a year ago. Staples like potato, rice and wheat may become more expensive soon. Tomatoes could become cheaper, easing your kitchen budget.",
     "layer2_why_and_business": {
-      "why": "Onions show mixed signals as wholesale fell while shop price rose; most other items point to higher prices next except tomato which points to cooling.",
-      "business": "Restaurants, traders and packaged\u2011food makers should note that rainfall records end in Dec 2025."
+      "why": "Onion shows mixed signals as wholesale fell while shop price rose. Potato, chana, garlic all point to higher prices, and tomato points to lower prices. Overall the trends suggest a split outlook.",
+      "business": "Restaurants, traders and packaged\u2011food makers should watch these moves. Rainfall records end in Dec 2025, so weather impact cannot be judged for this year."
     },
     "layer3_track_record": {
-      "summary": "The rule was right 897 times out of 1015 calls, a success rate of 88.4%, while it said prices would be pricier in 65.3% of months.",
-      "examples": "In July 2023 we called tomato likely pricier and prices jumped 214.29%, which was correct; in August 2024 we called tomato likely pricier but prices fell 28.83%, which was a miss.",
-      "limits": "The model cannot foresee sudden policy changes, extreme weather events, or supply chain disruptions, so its accuracy may drop in such unusual months."
+      "summary": "The rule was right 897 times out of 1015 calls, an 88.4% success rate, while it always said prices would be higher 65.3% of the time.",
+      "examples": "In July 2023 the model said tomatoes would likely be pricier and shop prices rose 214.29%, which was correct. In August 2024 the model said tomatoes would likely be pricier but shop prices fell 28.83%, which was a miss.",
+      "limits": "The model cannot foresee sudden policy changes, extreme weather events, or supply chain disruptions, and its accuracy may be lower in mixed months where trends are less clear."
     },
     "layer4_technical": {
       "chart_titles": {
-        "calls": "Price outlook by item",
-        "trends": "Recent price movement trends",
-        "track_record": "Historical price accuracy"
+        "calls": "Price outlook by commodity",
+        "trends": "Wholesale vs shop price trends",
+        "track_record": "Recent price movement history"
       },
       "explainers": {
         "cpi_yoy": "CPI YoY is how much a shop price changed compared with the same month a year ago.",
-        "retail_monthly_change": "Retail price changes for Nov 2026 ranged from a drop of -6.48% for tomatoes to a rise of 5.08% for Tur/Arhar (whole).",
-        "wholesale_momentum": "Wholesale momentum this month was mixed, with most items posting small gains between 0.2% and 2.1% while tomatoes and onions fell sharply at -10.4% and -17.9% respectively.",
+        "retail_monthly_change": "The latest retail month is Nov 2026.",
+        "wholesale_momentum": "Two\u2011month wholesale changes range from -13.79% for Tomato to 6.2% for Potato.",
         "pressure_score": "The pressure score weights a food's basket share by this month's wholesale move and by whether yearly wholesale inflation sped up or slowed.",
-        "hit_rate": "The majority of the \"Likely pricier next\" calls aligned with positive wholesale moves, indicating a good hit rate for price\u2011rise predictions.",
+        "hit_rate": "Calls are mixed for items with volatile wholesale moves and likely pricier for most staples.",
         "z_score": "A z-score would compare today's move with a usual seasonal swing; this report does not use a z-score."
       },
       "analyst_bullets": [
-        "Potato wholesale up 0.3% this month and 5.9% last month; two\u2011month wholesale 6.17%; shop prices changed 1.15% last month; call Likely pricier next.",
-        "Tomato wholesale down -10.4% this month and -3.2% last month; two\u2011month wholesale -13.62%; shop prices changed -6.48% last month; call Likely to cool off next.",
-        "Onion wholesale down -17.9% this month and up 1.9% last month; two\u2011month wholesale -16.01%; shop prices changed 1.18% last month; call Mixed."
+        "Potato wholesale 0.3% this month and 5.9% last month; two\u2011month wholesale 6.2%; shop prices changed 1.15% last month; call Likely pricier next.",
+        "Tomato wholesale -10.5% this month and -3.2% last month; two\u2011month wholesale -13.79%; shop prices changed -6.48% last month; call Likely to cool off next.",
+        "Onion wholesale -18.2% this month and 1.9% last month; two\u2011month wholesale -16.32%; shop prices changed 1.18% last month; call Mixed."
       ]
     }
   },
