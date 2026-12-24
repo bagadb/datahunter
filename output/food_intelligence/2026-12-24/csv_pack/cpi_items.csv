@@ -1,0 +1,1450 @@
+label,cpi_item,cpi_code,year,month,sector,index,inflation
+Onion,Onion,01.1.7.4.1.01,2025,12,Rural,67.75,
+Onion,Onion,01.1.7.4.1.01,2025,12,Urban,71.08,
+Onion,Onion,01.1.7.4.1.01,2025,12,Combined,68.8,
+Onion,Onion,01.1.7.4.1.01,2025,11,Rural,66.01,
+Onion,Onion,01.1.7.4.1.01,2025,11,Urban,68.7,
+Onion,Onion,01.1.7.4.1.01,2025,11,Combined,66.86,
+Onion,Onion,01.1.7.4.1.01,2025,10,Rural,66.37,
+Onion,Onion,01.1.7.4.1.01,2025,10,Urban,67.09,
+Onion,Onion,01.1.7.4.1.01,2025,10,Combined,66.6,
+Onion,Onion,01.1.7.4.1.01,2025,9,Rural,68.29,
+Onion,Onion,01.1.7.4.1.01,2025,9,Urban,69.47,
+Onion,Onion,01.1.7.4.1.01,2025,9,Combined,68.66,
+Onion,Onion,01.1.7.4.1.01,2025,8,Rural,70.37,
+Onion,Onion,01.1.7.4.1.01,2025,8,Urban,71.75,
+Onion,Onion,01.1.7.4.1.01,2025,8,Combined,70.81,
+Onion,Onion,01.1.7.4.1.01,2025,7,Rural,69.39,
+Onion,Onion,01.1.7.4.1.01,2025,7,Urban,71.8,
+Onion,Onion,01.1.7.4.1.01,2025,7,Combined,70.15,
+Onion,Onion,01.1.7.4.1.01,2025,6,Rural,64.04,
+Onion,Onion,01.1.7.4.1.01,2025,6,Urban,67.63,
+Onion,Onion,01.1.7.4.1.01,2025,6,Combined,65.17,
+Onion,Onion,01.1.7.4.1.01,2025,5,Rural,63.48,
+Onion,Onion,01.1.7.4.1.01,2025,5,Urban,65.28,
+Onion,Onion,01.1.7.4.1.01,2025,5,Combined,64.05,
+Onion,Onion,01.1.7.4.1.01,2025,4,Rural,74.35,
+Onion,Onion,01.1.7.4.1.01,2025,4,Urban,74.77,
+Onion,Onion,01.1.7.4.1.01,2025,4,Combined,74.48,
+Onion,Onion,01.1.7.4.1.01,2025,3,Rural,88.53,
+Onion,Onion,01.1.7.4.1.01,2025,3,Urban,90.69,
+Onion,Onion,01.1.7.4.1.01,2025,3,Combined,89.21,
+Onion,Onion,01.1.7.4.1.01,2025,2,Rural,95.15,
+Onion,Onion,01.1.7.4.1.01,2025,2,Urban,98.92,
+Onion,Onion,01.1.7.4.1.01,2025,2,Combined,96.34,
+Onion,Onion,01.1.7.4.1.01,2025,1,Rural,102.33,
+Onion,Onion,01.1.7.4.1.01,2025,1,Urban,104.31,
+Onion,Onion,01.1.7.4.1.01,2025,1,Combined,102.96,
+Onion,Onion,01.1.7.4.1.01,2026,11,Rural,146.09,121.31
+Onion,Onion,01.1.7.4.1.01,2026,11,Urban,144.76,110.73
+Onion,Onion,01.1.7.4.1.01,2026,11,Combined,145.67,117.87
+Onion,Onion,01.1.7.4.1.01,2026,10,Rural,144.43,117.62
+Onion,Onion,01.1.7.4.1.01,2026,10,Urban,142.96,113.08
+Onion,Onion,01.1.7.4.1.01,2026,10,Combined,143.97,116.18
+Onion,Onion,01.1.7.4.1.01,2026,9,Rural,143.15,109.62
+Onion,Onion,01.1.7.4.1.01,2026,9,Urban,142.4,104.98
+Onion,Onion,01.1.7.4.1.01,2026,9,Combined,142.91,108.13
+Onion,Onion,01.1.7.4.1.01,2026,8,Rural,105.81,50.36
+Onion,Onion,01.1.7.4.1.01,2026,8,Urban,104.33,45.42
+Onion,Onion,01.1.7.4.1.01,2026,8,Combined,105.34,48.77
+Onion,Onion,01.1.7.4.1.01,2026,7,Rural,85.89,23.77
+Onion,Onion,01.1.7.4.1.01,2026,7,Urban,86.14,19.97
+Onion,Onion,01.1.7.4.1.01,2026,7,Combined,85.97,22.54
+Onion,Onion,01.1.7.4.1.01,2026,6,Rural,67.79,5.85
+Onion,Onion,01.1.7.4.1.01,2026,6,Urban,69.26,2.42
+Onion,Onion,01.1.7.4.1.01,2026,6,Combined,68.25,4.73
+Onion,Onion,01.1.7.4.1.01,2026,5,Rural,62.37,-1.75
+Onion,Onion,01.1.7.4.1.01,2026,5,Urban,63.13,-3.29
+Onion,Onion,01.1.7.4.1.01,2026,5,Combined,62.61,-2.25
+Onion,Onion,01.1.7.4.1.01,2026,4,Rural,60.7,-18.36
+Onion,Onion,01.1.7.4.1.01,2026,4,Urban,62.67,-16.18
+Onion,Onion,01.1.7.4.1.01,2026,4,Combined,61.32,-17.67
+Onion,Onion,01.1.7.4.1.01,2026,3,Rural,63.91,-27.8
+Onion,Onion,01.1.7.4.1.01,2026,3,Urban,65.53,-27.74
+Onion,Onion,01.1.7.4.1.01,2026,3,Combined,64.42,-27.78
+Onion,Onion,01.1.7.4.1.01,2026,2,Rural,69.29,-27.18
+Onion,Onion,01.1.7.4.1.01,2026,2,Urban,68.93,-30.31
+Onion,Onion,01.1.7.4.1.01,2026,2,Combined,69.18,-28.2
+Onion,Onion,01.1.7.4.1.01,2026,1,Rural,72.18,-29.47
+Onion,Onion,01.1.7.4.1.01,2026,1,Urban,74.12,-28.94
+Onion,Onion,01.1.7.4.1.01,2026,1,Combined,72.79,-29.3
+Tomato,Tomato,01.1.7.2.1.01,2025,12,Rural,125.18,
+Tomato,Tomato,01.1.7.2.1.01,2025,12,Urban,128.87,
+Tomato,Tomato,01.1.7.2.1.01,2025,12,Combined,126.45,
+Tomato,Tomato,01.1.7.2.1.01,2025,11,Rural,120.22,
+Tomato,Tomato,01.1.7.2.1.01,2025,11,Urban,118.93,
+Tomato,Tomato,01.1.7.2.1.01,2025,11,Combined,119.78,
+Tomato,Tomato,01.1.7.2.1.01,2025,10,Rural,98.23,
+Tomato,Tomato,01.1.7.2.1.01,2025,10,Urban,96.87,
+Tomato,Tomato,01.1.7.2.1.01,2025,10,Combined,97.76,
+Tomato,Tomato,01.1.7.2.1.01,2025,9,Rural,108.99,
+Tomato,Tomato,01.1.7.2.1.01,2025,9,Urban,105.22,
+Tomato,Tomato,01.1.7.2.1.01,2025,9,Combined,107.7,
+Tomato,Tomato,01.1.7.2.1.01,2025,8,Rural,141.0,
+Tomato,Tomato,01.1.7.2.1.01,2025,8,Urban,138.15,
+Tomato,Tomato,01.1.7.2.1.01,2025,8,Combined,140.02,
+Tomato,Tomato,01.1.7.2.1.01,2025,7,Rural,111.33,
+Tomato,Tomato,01.1.7.2.1.01,2025,7,Urban,110.27,
+Tomato,Tomato,01.1.7.2.1.01,2025,7,Combined,110.96,
+Tomato,Tomato,01.1.7.2.1.01,2025,6,Rural,82.79,
+Tomato,Tomato,01.1.7.2.1.01,2025,6,Urban,83.95,
+Tomato,Tomato,01.1.7.2.1.01,2025,6,Combined,83.19,
+Tomato,Tomato,01.1.7.2.1.01,2025,5,Rural,57.56,
+Tomato,Tomato,01.1.7.2.1.01,2025,5,Urban,60.77,
+Tomato,Tomato,01.1.7.2.1.01,2025,5,Combined,58.66,
+Tomato,Tomato,01.1.7.2.1.01,2025,4,Rural,49.76,
+Tomato,Tomato,01.1.7.2.1.01,2025,4,Urban,54.08,
+Tomato,Tomato,01.1.7.2.1.01,2025,4,Combined,51.25,
+Tomato,Tomato,01.1.7.2.1.01,2025,3,Rural,47.5,
+Tomato,Tomato,01.1.7.2.1.01,2025,3,Urban,51.33,
+Tomato,Tomato,01.1.7.2.1.01,2025,3,Combined,48.82,
+Tomato,Tomato,01.1.7.2.1.01,2025,2,Rural,53.57,
+Tomato,Tomato,01.1.7.2.1.01,2025,2,Urban,56.77,
+Tomato,Tomato,01.1.7.2.1.01,2025,2,Combined,54.67,
+Tomato,Tomato,01.1.7.2.1.01,2025,1,Rural,67.73,
+Tomato,Tomato,01.1.7.2.1.01,2025,1,Urban,69.73,
+Tomato,Tomato,01.1.7.2.1.01,2025,1,Combined,68.42,
+Tomato,Tomato,01.1.7.2.1.01,2026,11,Rural,96.67,-19.59
+Tomato,Tomato,01.1.7.2.1.01,2026,11,Urban,96.87,-18.54
+Tomato,Tomato,01.1.7.2.1.01,2026,11,Combined,96.74,-19.23
+Tomato,Tomato,01.1.7.2.1.01,2026,10,Rural,103.81,5.68
+Tomato,Tomato,01.1.7.2.1.01,2026,10,Urban,102.73,6.05
+Tomato,Tomato,01.1.7.2.1.01,2026,10,Combined,103.44,5.81
+Tomato,Tomato,01.1.7.2.1.01,2026,9,Rural,99.19,-8.99
+Tomato,Tomato,01.1.7.2.1.01,2026,9,Urban,96.92,-7.89
+Tomato,Tomato,01.1.7.2.1.01,2026,9,Combined,98.41,-8.62
+Tomato,Tomato,01.1.7.2.1.01,2026,8,Rural,97.69,-30.72
+Tomato,Tomato,01.1.7.2.1.01,2026,8,Urban,94.2,-31.82
+Tomato,Tomato,01.1.7.2.1.01,2026,8,Combined,96.49,-31.09
+Tomato,Tomato,01.1.7.2.1.01,2026,7,Rural,106.56,-4.29
+Tomato,Tomato,01.1.7.2.1.01,2026,7,Urban,104.52,-5.21
+Tomato,Tomato,01.1.7.2.1.01,2026,7,Combined,105.86,-4.6
+Tomato,Tomato,01.1.7.2.1.01,2026,6,Rural,108.48,31.03
+Tomato,Tomato,01.1.7.2.1.01,2026,6,Urban,112.16,33.59
+Tomato,Tomato,01.1.7.2.1.01,2026,6,Combined,109.74,31.92
+Tomato,Tomato,01.1.7.2.1.01,2026,5,Rural,85.66,48.82
+Tomato,Tomato,01.1.7.2.1.01,2026,5,Urban,89.77,47.73
+Tomato,Tomato,01.1.7.2.1.01,2026,5,Combined,87.07,48.43
+Tomato,Tomato,01.1.7.2.1.01,2026,4,Rural,67.61,35.87
+Tomato,Tomato,01.1.7.2.1.01,2026,4,Urban,72.57,34.18
+Tomato,Tomato,01.1.7.2.1.01,2026,4,Combined,69.32,35.26
+Tomato,Tomato,01.1.7.2.1.01,2026,3,Rural,65.31,37.49
+Tomato,Tomato,01.1.7.2.1.01,2026,3,Urban,68.46,33.38
+Tomato,Tomato,01.1.7.2.1.01,2026,3,Combined,66.39,36.0
+Tomato,Tomato,01.1.7.2.1.01,2026,2,Rural,79.25,47.94
+Tomato,Tomato,01.1.7.2.1.01,2026,2,Urban,79.59,40.21
+Tomato,Tomato,01.1.7.2.1.01,2026,2,Combined,79.36,45.18
+Tomato,Tomato,01.1.7.2.1.01,2026,1,Rural,111.78,65.04
+Tomato,Tomato,01.1.7.2.1.01,2026,1,Urban,114.16,63.72
+Tomato,Tomato,01.1.7.2.1.01,2026,1,Combined,112.6,64.58
+Potato,Potato,01.1.7.5.1.01,2025,12,Rural,76.64,
+Potato,Potato,01.1.7.5.1.01,2025,12,Urban,80.87,
+Potato,Potato,01.1.7.5.1.01,2025,12,Combined,77.86,
+Potato,Potato,01.1.7.5.1.01,2025,11,Rural,83.77,
+Potato,Potato,01.1.7.5.1.01,2025,11,Urban,85.85,
+Potato,Potato,01.1.7.5.1.01,2025,11,Combined,84.37,
+Potato,Potato,01.1.7.5.1.01,2025,10,Rural,80.5,
+Potato,Potato,01.1.7.5.1.01,2025,10,Urban,82.21,
+Potato,Potato,01.1.7.5.1.01,2025,10,Combined,80.99,
+Potato,Potato,01.1.7.5.1.01,2025,9,Rural,79.03,
+Potato,Potato,01.1.7.5.1.01,2025,9,Urban,81.67,
+Potato,Potato,01.1.7.5.1.01,2025,9,Combined,79.79,
+Potato,Potato,01.1.7.5.1.01,2025,8,Rural,81.3,
+Potato,Potato,01.1.7.5.1.01,2025,8,Urban,82.49,
+Potato,Potato,01.1.7.5.1.01,2025,8,Combined,81.64,
+Potato,Potato,01.1.7.5.1.01,2025,7,Rural,82.45,
+Potato,Potato,01.1.7.5.1.01,2025,7,Urban,84.25,
+Potato,Potato,01.1.7.5.1.01,2025,7,Combined,82.97,
+Potato,Potato,01.1.7.5.1.01,2025,6,Rural,80.08,
+Potato,Potato,01.1.7.5.1.01,2025,6,Urban,81.85,
+Potato,Potato,01.1.7.5.1.01,2025,6,Combined,80.59,
+Potato,Potato,01.1.7.5.1.01,2025,5,Rural,76.88,
+Potato,Potato,01.1.7.5.1.01,2025,5,Urban,79.52,
+Potato,Potato,01.1.7.5.1.01,2025,5,Combined,77.64,
+Potato,Potato,01.1.7.5.1.01,2025,4,Rural,73.69,
+Potato,Potato,01.1.7.5.1.01,2025,4,Urban,75.61,
+Potato,Potato,01.1.7.5.1.01,2025,4,Combined,74.24,
+Potato,Potato,01.1.7.5.1.01,2025,3,Rural,71.76,
+Potato,Potato,01.1.7.5.1.01,2025,3,Urban,75.08,
+Potato,Potato,01.1.7.5.1.01,2025,3,Combined,72.71,
+Potato,Potato,01.1.7.5.1.01,2025,2,Rural,74.87,
+Potato,Potato,01.1.7.5.1.01,2025,2,Urban,79.98,
+Potato,Potato,01.1.7.5.1.01,2025,2,Combined,76.34,
+Potato,Potato,01.1.7.5.1.01,2025,1,Rural,94.91,
+Potato,Potato,01.1.7.5.1.01,2025,1,Urban,97.75,
+Potato,Potato,01.1.7.5.1.01,2025,1,Combined,95.73,
+Potato,Potato,01.1.7.5.1.01,2026,11,Rural,68.17,-18.62
+Potato,Potato,01.1.7.5.1.01,2026,11,Urban,75.4,-12.17
+Potato,Potato,01.1.7.5.1.01,2026,11,Combined,70.25,-16.73
+Potato,Potato,01.1.7.5.1.01,2026,10,Rural,67.63,-15.99
+Potato,Potato,01.1.7.5.1.01,2026,10,Urban,73.95,-10.04
+Potato,Potato,01.1.7.5.1.01,2026,10,Combined,69.45,-14.25
+Potato,Potato,01.1.7.5.1.01,2026,9,Rural,69.32,-12.28
+Potato,Potato,01.1.7.5.1.01,2026,9,Urban,73.73,-9.73
+Potato,Potato,01.1.7.5.1.01,2026,9,Combined,70.59,-11.52
+Potato,Potato,01.1.7.5.1.01,2026,8,Rural,69.74,-14.22
+Potato,Potato,01.1.7.5.1.01,2026,8,Urban,73.79,-10.55
+Potato,Potato,01.1.7.5.1.01,2026,8,Combined,70.91,-13.15
+Potato,Potato,01.1.7.5.1.01,2026,7,Rural,67.77,-17.81
+Potato,Potato,01.1.7.5.1.01,2026,7,Urban,72.85,-13.53
+Potato,Potato,01.1.7.5.1.01,2026,7,Combined,69.23,-16.56
+Potato,Potato,01.1.7.5.1.01,2026,6,Rural,62.64,-21.79
+Potato,Potato,01.1.7.5.1.01,2026,6,Urban,68.06,-16.84
+Potato,Potato,01.1.7.5.1.01,2026,6,Combined,64.2,-20.34
+Potato,Potato,01.1.7.5.1.01,2026,5,Rural,57.68,-24.98
+Potato,Potato,01.1.7.5.1.01,2026,5,Urban,63.08,-20.67
+Potato,Potato,01.1.7.5.1.01,2026,5,Combined,59.23,-23.71
+Potato,Potato,01.1.7.5.1.01,2026,4,Rural,55.07,-25.27
+Potato,Potato,01.1.7.5.1.01,2026,4,Urban,60.65,-19.78
+Potato,Potato,01.1.7.5.1.01,2026,4,Combined,56.68,-23.66
+Potato,Potato,01.1.7.5.1.01,2026,3,Rural,57.49,-19.88
+Potato,Potato,01.1.7.5.1.01,2026,3,Urban,62.31,-17.01
+Potato,Potato,01.1.7.5.1.01,2026,3,Combined,58.88,-19.03
+Potato,Potato,01.1.7.5.1.01,2026,2,Rural,60.68,-18.95
+Potato,Potato,01.1.7.5.1.01,2026,2,Urban,66.1,-17.36
+Potato,Potato,01.1.7.5.1.01,2026,2,Combined,62.24,-18.47
+Potato,Potato,01.1.7.5.1.01,2026,1,Rural,66.29,-30.16
+Potato,Potato,01.1.7.5.1.01,2026,1,Urban,72.18,-26.16
+Potato,Potato,01.1.7.5.1.01,2026,1,Combined,67.99,-28.98
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,12,Rural,73.95,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,12,Urban,74.08,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,12,Combined,74.0,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,11,Rural,74.32,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,11,Urban,74.03,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,11,Combined,74.22,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,10,Rural,74.01,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,10,Urban,73.88,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,10,Combined,73.96,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,9,Rural,75.07,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,9,Urban,75.31,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,9,Combined,75.15,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,8,Rural,76.28,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,8,Urban,76.34,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,8,Combined,76.3,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,7,Rural,77.24,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,7,Urban,77.49,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,7,Combined,77.32,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,6,Rural,79.02,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,6,Urban,79.09,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,6,Combined,79.05,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,5,Rural,80.74,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,5,Urban,81.25,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,5,Combined,80.91,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,4,Rural,83.35,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,4,Urban,83.77,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,4,Combined,83.49,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,3,Rural,87.15,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,3,Urban,86.94,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,3,Combined,87.08,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,2,Rural,92.33,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,2,Urban,90.78,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,2,Combined,91.81,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,1,Rural,99.18,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,1,Urban,97.5,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2025,1,Combined,98.61,
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,11,Rural,89.7,20.69
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,11,Urban,89.52,20.94
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,11,Combined,89.64,20.77
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,10,Rural,85.18,15.1
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,10,Urban,85.55,15.8
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,10,Combined,85.31,15.34
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,9,Rural,81.07,7.98
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,9,Urban,81.78,8.59
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,9,Combined,81.31,8.19
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,8,Rural,80.34,5.31
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,8,Urban,80.96,6.05
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,8,Combined,80.55,5.56
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,7,Rural,79.61,3.07
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,7,Urban,80.47,3.85
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,7,Combined,79.9,3.33
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,6,Rural,79.49,0.6
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,6,Urban,80.16,1.36
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,6,Combined,79.72,0.85
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,5,Rural,79.25,-1.85
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,5,Urban,79.92,-1.64
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,5,Combined,79.48,-1.77
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,4,Rural,79.28,-4.88
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,4,Urban,79.74,-4.81
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,4,Combined,79.44,-4.86
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,3,Rural,78.67,-9.73
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,3,Urban,78.96,-9.18
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,3,Combined,78.77,-9.54
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,2,Rural,77.05,-16.55
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,2,Urban,77.26,-14.9
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,2,Combined,77.12,-16.0
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,1,Rural,73.97,-25.43
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,1,Urban,74.25,-23.84
+Tur/Arhar (whole),"Arhar, tur",01.1.7.6.1.01,2026,1,Combined,74.06,-24.9
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,12,Rural,99.38,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,12,Urban,97.73,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,12,Combined,98.81,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,11,Rural,99.69,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,11,Urban,98.23,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,11,Combined,99.19,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,10,Rural,99.4,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,10,Urban,98.5,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,10,Combined,99.09,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,9,Rural,99.63,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,9,Urban,98.92,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,9,Combined,99.39,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,8,Rural,99.27,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,8,Urban,99.02,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,8,Combined,99.18,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,7,Rural,98.51,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,7,Urban,98.43,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,7,Combined,98.48,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,6,Rural,98.97,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,6,Urban,98.8,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,6,Combined,98.91,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,5,Rural,99.91,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,5,Urban,100.03,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,5,Combined,99.95,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,4,Rural,101.36,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,4,Urban,101.21,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,4,Combined,101.31,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,3,Rural,103.68,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,3,Urban,102.87,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,3,Combined,103.4,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,2,Rural,106.25,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,2,Urban,104.98,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,2,Combined,105.82,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,1,Rural,108.53,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,1,Urban,106.53,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2025,1,Combined,107.84,
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,11,Rural,109.48,9.82
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,11,Urban,106.91,8.84
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,11,Combined,108.6,9.49
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,10,Rural,105.14,5.77
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,10,Urban,103.26,4.83
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,10,Combined,104.49,5.45
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,9,Rural,101.23,1.61
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,9,Urban,100.21,1.31
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,9,Combined,100.88,1.51
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,8,Rural,100.07,0.81
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,8,Urban,99.1,0.08
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,8,Combined,99.74,0.56
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,7,Rural,98.78,0.27
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,7,Urban,98.48,0.05
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,7,Combined,98.67,0.19
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,6,Rural,98.32,-0.66
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,6,Urban,97.93,-0.88
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,6,Combined,98.19,-0.74
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,5,Rural,97.58,-2.33
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,5,Urban,97.09,-2.95
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,5,Combined,97.41,-2.54
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,4,Rural,98.07,-3.25
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,4,Urban,97.62,-3.54
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,4,Combined,97.92,-3.35
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,3,Rural,99.18,-4.33
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,3,Urban,97.84,-4.89
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,3,Combined,98.72,-4.52
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,2,Rural,99.1,-6.73
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,2,Urban,97.69,-6.95
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,2,Combined,98.62,-6.8
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,1,Rural,98.97,-8.81
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,1,Urban,97.63,-8.35
+Chana (whole),Gram: whole,01.1.7.6.1.06,2026,1,Combined,98.51,-8.66
+Chana dal,Gram: split,01.1.7.6.1.05,2025,12,Rural,98.62,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,12,Urban,98.53,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,12,Combined,98.59,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,11,Rural,98.92,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,11,Urban,99.09,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,11,Combined,98.97,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,10,Rural,98.94,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,10,Urban,99.03,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,10,Combined,98.97,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,9,Rural,99.53,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,9,Urban,99.87,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,9,Combined,99.63,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,8,Rural,99.41,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,8,Urban,99.77,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,8,Combined,99.52,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,7,Rural,98.47,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,7,Urban,98.82,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,7,Combined,98.57,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,6,Rural,98.88,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,6,Urban,98.93,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,6,Combined,98.9,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,5,Rural,99.87,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,5,Urban,99.72,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,5,Combined,99.83,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,4,Rural,100.98,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,4,Urban,100.59,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,4,Combined,100.86,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,3,Rural,103.27,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,3,Urban,102.43,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,3,Combined,103.01,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,2,Rural,106.12,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,2,Urban,105.06,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,2,Combined,105.79,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,1,Rural,109.01,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,1,Urban,107.78,
+Chana dal,Gram: split,01.1.7.6.1.05,2025,1,Combined,108.63,
+Chana dal,Gram: split,01.1.7.6.1.05,2026,11,Rural,111.15,12.36
+Chana dal,Gram: split,01.1.7.6.1.05,2026,11,Urban,110.54,11.56
+Chana dal,Gram: split,01.1.7.6.1.05,2026,11,Combined,110.96,12.12
+Chana dal,Gram: split,01.1.7.6.1.05,2026,10,Rural,106.29,7.43
+Chana dal,Gram: split,01.1.7.6.1.05,2026,10,Urban,106.31,7.36
+Chana dal,Gram: split,01.1.7.6.1.05,2026,10,Combined,106.3,7.41
+Chana dal,Gram: split,01.1.7.6.1.05,2026,9,Rural,101.02,1.5
+Chana dal,Gram: split,01.1.7.6.1.05,2026,9,Urban,101.09,1.22
+Chana dal,Gram: split,01.1.7.6.1.05,2026,9,Combined,101.04,1.41
+Chana dal,Gram: split,01.1.7.6.1.05,2026,8,Rural,99.82,0.4
+Chana dal,Gram: split,01.1.7.6.1.05,2026,8,Urban,99.92,0.15
+Chana dal,Gram: split,01.1.7.6.1.05,2026,8,Combined,99.85,0.33
+Chana dal,Gram: split,01.1.7.6.1.05,2026,7,Rural,98.41,-0.06
+Chana dal,Gram: split,01.1.7.6.1.05,2026,7,Urban,98.97,0.16
+Chana dal,Gram: split,01.1.7.6.1.05,2026,7,Combined,98.58,0.01
+Chana dal,Gram: split,01.1.7.6.1.05,2026,6,Rural,98.21,-0.68
+Chana dal,Gram: split,01.1.7.6.1.05,2026,6,Urban,98.22,-0.73
+Chana dal,Gram: split,01.1.7.6.1.05,2026,6,Combined,98.21,-0.69
+Chana dal,Gram: split,01.1.7.6.1.05,2026,5,Rural,97.64,-2.24
+Chana dal,Gram: split,01.1.7.6.1.05,2026,5,Urban,97.94,-1.78
+Chana dal,Gram: split,01.1.7.6.1.05,2026,5,Combined,97.73,-2.1
+Chana dal,Gram: split,01.1.7.6.1.05,2026,4,Rural,97.95,-3.0
+Chana dal,Gram: split,01.1.7.6.1.05,2026,4,Urban,98.03,-2.55
+Chana dal,Gram: split,01.1.7.6.1.05,2026,4,Combined,97.97,-2.86
+Chana dal,Gram: split,01.1.7.6.1.05,2026,3,Rural,98.61,-4.51
+Chana dal,Gram: split,01.1.7.6.1.05,2026,3,Urban,98.42,-3.92
+Chana dal,Gram: split,01.1.7.6.1.05,2026,3,Combined,98.55,-4.33
+Chana dal,Gram: split,01.1.7.6.1.05,2026,2,Rural,98.43,-7.24
+Chana dal,Gram: split,01.1.7.6.1.05,2026,2,Urban,98.42,-6.32
+Chana dal,Gram: split,01.1.7.6.1.05,2026,2,Combined,98.43,-6.96
+Chana dal,Gram: split,01.1.7.6.1.05,2026,1,Rural,98.22,-9.9
+Chana dal,Gram: split,01.1.7.6.1.05,2026,1,Urban,97.96,-9.11
+Chana dal,Gram: split,01.1.7.6.1.05,2026,1,Combined,98.14,-9.66
+Moong (whole),Moong,01.1.7.6.1.02,2025,12,Rural,96.59,
+Moong (whole),Moong,01.1.7.6.1.02,2025,12,Urban,95.28,
+Moong (whole),Moong,01.1.7.6.1.02,2025,12,Combined,96.13,
+Moong (whole),Moong,01.1.7.6.1.02,2025,11,Rural,96.63,
+Moong (whole),Moong,01.1.7.6.1.02,2025,11,Urban,95.77,
+Moong (whole),Moong,01.1.7.6.1.02,2025,11,Combined,96.33,
+Moong (whole),Moong,01.1.7.6.1.02,2025,10,Rural,96.35,
+Moong (whole),Moong,01.1.7.6.1.02,2025,10,Urban,95.47,
+Moong (whole),Moong,01.1.7.6.1.02,2025,10,Combined,96.04,
+Moong (whole),Moong,01.1.7.6.1.02,2025,9,Rural,96.85,
+Moong (whole),Moong,01.1.7.6.1.02,2025,9,Urban,95.88,
+Moong (whole),Moong,01.1.7.6.1.02,2025,9,Combined,96.51,
+Moong (whole),Moong,01.1.7.6.1.02,2025,8,Rural,96.81,
+Moong (whole),Moong,01.1.7.6.1.02,2025,8,Urban,96.02,
+Moong (whole),Moong,01.1.7.6.1.02,2025,8,Combined,96.54,
+Moong (whole),Moong,01.1.7.6.1.02,2025,7,Rural,96.63,
+Moong (whole),Moong,01.1.7.6.1.02,2025,7,Urban,96.25,
+Moong (whole),Moong,01.1.7.6.1.02,2025,7,Combined,96.5,
+Moong (whole),Moong,01.1.7.6.1.02,2025,6,Rural,97.32,
+Moong (whole),Moong,01.1.7.6.1.02,2025,6,Urban,96.35,
+Moong (whole),Moong,01.1.7.6.1.02,2025,6,Combined,96.98,
+Moong (whole),Moong,01.1.7.6.1.02,2025,5,Rural,97.49,
+Moong (whole),Moong,01.1.7.6.1.02,2025,5,Urban,96.8,
+Moong (whole),Moong,01.1.7.6.1.02,2025,5,Combined,97.25,
+Moong (whole),Moong,01.1.7.6.1.02,2025,4,Rural,97.81,
+Moong (whole),Moong,01.1.7.6.1.02,2025,4,Urban,97.1,
+Moong (whole),Moong,01.1.7.6.1.02,2025,4,Combined,97.56,
+Moong (whole),Moong,01.1.7.6.1.02,2025,3,Rural,98.23,
+Moong (whole),Moong,01.1.7.6.1.02,2025,3,Urban,97.31,
+Moong (whole),Moong,01.1.7.6.1.02,2025,3,Combined,97.91,
+Moong (whole),Moong,01.1.7.6.1.02,2025,2,Rural,98.89,
+Moong (whole),Moong,01.1.7.6.1.02,2025,2,Urban,97.51,
+Moong (whole),Moong,01.1.7.6.1.02,2025,2,Combined,98.41,
+Moong (whole),Moong,01.1.7.6.1.02,2025,1,Rural,99.67,
+Moong (whole),Moong,01.1.7.6.1.02,2025,1,Urban,98.26,
+Moong (whole),Moong,01.1.7.6.1.02,2025,1,Combined,99.18,
+Moong (whole),Moong,01.1.7.6.1.02,2026,11,Rural,103.68,7.3
+Moong (whole),Moong,01.1.7.6.1.02,2026,11,Urban,102.06,6.57
+Moong (whole),Moong,01.1.7.6.1.02,2026,11,Combined,103.12,7.05
+Moong (whole),Moong,01.1.7.6.1.02,2026,10,Rural,101.44,5.28
+Moong (whole),Moong,01.1.7.6.1.02,2026,10,Urban,100.4,5.16
+Moong (whole),Moong,01.1.7.6.1.02,2026,10,Combined,101.08,5.24
+Moong (whole),Moong,01.1.7.6.1.02,2026,9,Rural,99.77,3.01
+Moong (whole),Moong,01.1.7.6.1.02,2026,9,Urban,98.73,2.97
+Moong (whole),Moong,01.1.7.6.1.02,2026,9,Combined,99.41,3.0
+Moong (whole),Moong,01.1.7.6.1.02,2026,8,Rural,99.64,2.92
+Moong (whole),Moong,01.1.7.6.1.02,2026,8,Urban,98.5,2.59
+Moong (whole),Moong,01.1.7.6.1.02,2026,8,Combined,99.24,2.8
+Moong (whole),Moong,01.1.7.6.1.02,2026,7,Rural,98.98,2.43
+Moong (whole),Moong,01.1.7.6.1.02,2026,7,Urban,98.41,2.25
+Moong (whole),Moong,01.1.7.6.1.02,2026,7,Combined,98.78,2.37
+Moong (whole),Moong,01.1.7.6.1.02,2026,6,Rural,98.79,1.51
+Moong (whole),Moong,01.1.7.6.1.02,2026,6,Urban,98.35,2.07
+Moong (whole),Moong,01.1.7.6.1.02,2026,6,Combined,98.64,1.71
+Moong (whole),Moong,01.1.7.6.1.02,2026,5,Rural,98.54,1.07
+Moong (whole),Moong,01.1.7.6.1.02,2026,5,Urban,98.05,1.3
+Moong (whole),Moong,01.1.7.6.1.02,2026,5,Combined,98.37,1.15
+Moong (whole),Moong,01.1.7.6.1.02,2026,4,Rural,98.34,0.54
+Moong (whole),Moong,01.1.7.6.1.02,2026,4,Urban,97.44,0.34
+Moong (whole),Moong,01.1.7.6.1.02,2026,4,Combined,98.03,0.47
+Moong (whole),Moong,01.1.7.6.1.02,2026,3,Rural,98.18,-0.05
+Moong (whole),Moong,01.1.7.6.1.02,2026,3,Urban,96.92,-0.4
+Moong (whole),Moong,01.1.7.6.1.02,2026,3,Combined,97.74,-0.17
+Moong (whole),Moong,01.1.7.6.1.02,2026,2,Rural,97.54,-1.37
+Moong (whole),Moong,01.1.7.6.1.02,2026,2,Urban,96.34,-1.2
+Moong (whole),Moong,01.1.7.6.1.02,2026,2,Combined,97.12,-1.31
+Moong (whole),Moong,01.1.7.6.1.02,2026,1,Rural,96.63,-3.05
+Moong (whole),Moong,01.1.7.6.1.02,2026,1,Urban,95.71,-2.6
+Moong (whole),Moong,01.1.7.6.1.02,2026,1,Combined,96.31,-2.89
+Urad (whole),Urd,01.1.7.6.1.03,2025,12,Rural,91.99,
+Urad (whole),Urd,01.1.7.6.1.03,2025,12,Urban,89.61,
+Urad (whole),Urd,01.1.7.6.1.03,2025,12,Combined,91.11,
+Urad (whole),Urd,01.1.7.6.1.03,2025,11,Rural,92.34,
+Urad (whole),Urd,01.1.7.6.1.03,2025,11,Urban,90.08,
+Urad (whole),Urd,01.1.7.6.1.03,2025,11,Combined,91.5,
+Urad (whole),Urd,01.1.7.6.1.03,2025,10,Rural,92.12,
+Urad (whole),Urd,01.1.7.6.1.03,2025,10,Urban,90.12,
+Urad (whole),Urd,01.1.7.6.1.03,2025,10,Combined,91.38,
+Urad (whole),Urd,01.1.7.6.1.03,2025,9,Rural,93.11,
+Urad (whole),Urd,01.1.7.6.1.03,2025,9,Urban,90.95,
+Urad (whole),Urd,01.1.7.6.1.03,2025,9,Combined,92.31,
+Urad (whole),Urd,01.1.7.6.1.03,2025,8,Rural,93.55,
+Urad (whole),Urd,01.1.7.6.1.03,2025,8,Urban,91.46,
+Urad (whole),Urd,01.1.7.6.1.03,2025,8,Combined,92.78,
+Urad (whole),Urd,01.1.7.6.1.03,2025,7,Rural,93.99,
+Urad (whole),Urd,01.1.7.6.1.03,2025,7,Urban,92.21,
+Urad (whole),Urd,01.1.7.6.1.03,2025,7,Combined,93.33,
+Urad (whole),Urd,01.1.7.6.1.03,2025,6,Rural,94.58,
+Urad (whole),Urd,01.1.7.6.1.03,2025,6,Urban,93.08,
+Urad (whole),Urd,01.1.7.6.1.03,2025,6,Combined,94.03,
+Urad (whole),Urd,01.1.7.6.1.03,2025,5,Rural,95.35,
+Urad (whole),Urd,01.1.7.6.1.03,2025,5,Urban,94.17,
+Urad (whole),Urd,01.1.7.6.1.03,2025,5,Combined,94.92,
+Urad (whole),Urd,01.1.7.6.1.03,2025,4,Rural,96.14,
+Urad (whole),Urd,01.1.7.6.1.03,2025,4,Urban,95.09,
+Urad (whole),Urd,01.1.7.6.1.03,2025,4,Combined,95.75,
+Urad (whole),Urd,01.1.7.6.1.03,2025,3,Rural,96.98,
+Urad (whole),Urd,01.1.7.6.1.03,2025,3,Urban,96.4,
+Urad (whole),Urd,01.1.7.6.1.03,2025,3,Combined,96.77,
+Urad (whole),Urd,01.1.7.6.1.03,2025,2,Rural,98.37,
+Urad (whole),Urd,01.1.7.6.1.03,2025,2,Urban,98.04,
+Urad (whole),Urd,01.1.7.6.1.03,2025,2,Combined,98.25,
+Urad (whole),Urd,01.1.7.6.1.03,2025,1,Rural,100.0,
+Urad (whole),Urd,01.1.7.6.1.03,2025,1,Urban,100.02,
+Urad (whole),Urd,01.1.7.6.1.03,2025,1,Combined,100.01,
+Urad (whole),Urd,01.1.7.6.1.03,2026,11,Rural,104.93,13.64
+Urad (whole),Urd,01.1.7.6.1.03,2026,11,Urban,102.8,14.12
+Urad (whole),Urd,01.1.7.6.1.03,2026,11,Combined,104.14,13.81
+Urad (whole),Urd,01.1.7.6.1.03,2026,10,Rural,102.62,11.39
+Urad (whole),Urd,01.1.7.6.1.03,2026,10,Urban,101.04,12.12
+Urad (whole),Urd,01.1.7.6.1.03,2026,10,Combined,102.04,11.66
+Urad (whole),Urd,01.1.7.6.1.03,2026,9,Rural,101.28,8.78
+Urad (whole),Urd,01.1.7.6.1.03,2026,9,Urban,99.56,9.46
+Urad (whole),Urd,01.1.7.6.1.03,2026,9,Combined,100.65,9.03
+Urad (whole),Urd,01.1.7.6.1.03,2026,8,Rural,100.3,7.21
+Urad (whole),Urd,01.1.7.6.1.03,2026,8,Urban,98.47,7.66
+Urad (whole),Urd,01.1.7.6.1.03,2026,8,Combined,99.62,7.37
+Urad (whole),Urd,01.1.7.6.1.03,2026,7,Rural,98.06,4.33
+Urad (whole),Urd,01.1.7.6.1.03,2026,7,Urban,96.43,4.57
+Urad (whole),Urd,01.1.7.6.1.03,2026,7,Combined,97.46,4.42
+Urad (whole),Urd,01.1.7.6.1.03,2026,6,Rural,96.72,2.26
+Urad (whole),Urd,01.1.7.6.1.03,2026,6,Urban,94.91,1.97
+Urad (whole),Urd,01.1.7.6.1.03,2026,6,Combined,96.05,2.15
+Urad (whole),Urd,01.1.7.6.1.03,2026,5,Rural,96.48,1.19
+Urad (whole),Urd,01.1.7.6.1.03,2026,5,Urban,94.53,0.37
+Urad (whole),Urd,01.1.7.6.1.03,2026,5,Combined,95.76,0.89
+Urad (whole),Urd,01.1.7.6.1.03,2026,4,Rural,95.98,-0.16
+Urad (whole),Urd,01.1.7.6.1.03,2026,4,Urban,94.29,-0.84
+Urad (whole),Urd,01.1.7.6.1.03,2026,4,Combined,95.36,-0.41
+Urad (whole),Urd,01.1.7.6.1.03,2026,3,Rural,95.09,-1.95
+Urad (whole),Urd,01.1.7.6.1.03,2026,3,Urban,93.34,-3.17
+Urad (whole),Urd,01.1.7.6.1.03,2026,3,Combined,94.44,-2.4
+Urad (whole),Urd,01.1.7.6.1.03,2026,2,Rural,94.15,-4.3
+Urad (whole),Urd,01.1.7.6.1.03,2026,2,Urban,92.03,-6.13
+Urad (whole),Urd,01.1.7.6.1.03,2026,2,Combined,93.37,-4.97
+Urad (whole),Urd,01.1.7.6.1.03,2026,1,Rural,92.54,-7.46
+Urad (whole),Urd,01.1.7.6.1.03,2026,1,Urban,90.24,-9.78
+Urad (whole),Urd,01.1.7.6.1.03,2026,1,Combined,91.69,-8.32
+Masur (whole),Masur,01.1.7.6.1.04,2025,12,Rural,101.66,
+Masur (whole),Masur,01.1.7.6.1.04,2025,12,Urban,102.31,
+Masur (whole),Masur,01.1.7.6.1.04,2025,12,Combined,101.83,
+Masur (whole),Masur,01.1.7.6.1.04,2025,11,Rural,101.45,
+Masur (whole),Masur,01.1.7.6.1.04,2025,11,Urban,102.22,
+Masur (whole),Masur,01.1.7.6.1.04,2025,11,Combined,101.66,
+Masur (whole),Masur,01.1.7.6.1.04,2025,10,Rural,100.87,
+Masur (whole),Masur,01.1.7.6.1.04,2025,10,Urban,101.43,
+Masur (whole),Masur,01.1.7.6.1.04,2025,10,Combined,101.03,
+Masur (whole),Masur,01.1.7.6.1.04,2025,9,Rural,101.15,
+Masur (whole),Masur,01.1.7.6.1.04,2025,9,Urban,101.89,
+Masur (whole),Masur,01.1.7.6.1.04,2025,9,Combined,101.35,
+Masur (whole),Masur,01.1.7.6.1.04,2025,8,Rural,100.45,
+Masur (whole),Masur,01.1.7.6.1.04,2025,8,Urban,100.58,
+Masur (whole),Masur,01.1.7.6.1.04,2025,8,Combined,100.49,
+Masur (whole),Masur,01.1.7.6.1.04,2025,7,Rural,98.64,
+Masur (whole),Masur,01.1.7.6.1.04,2025,7,Urban,99.18,
+Masur (whole),Masur,01.1.7.6.1.04,2025,7,Combined,98.79,
+Masur (whole),Masur,01.1.7.6.1.04,2025,6,Rural,98.2,
+Masur (whole),Masur,01.1.7.6.1.04,2025,6,Urban,99.21,
+Masur (whole),Masur,01.1.7.6.1.04,2025,6,Combined,98.47,
+Masur (whole),Masur,01.1.7.6.1.04,2025,5,Rural,98.39,
+Masur (whole),Masur,01.1.7.6.1.04,2025,5,Urban,99.15,
+Masur (whole),Masur,01.1.7.6.1.04,2025,5,Combined,98.59,
+Masur (whole),Masur,01.1.7.6.1.04,2025,4,Rural,98.75,
+Masur (whole),Masur,01.1.7.6.1.04,2025,4,Urban,99.08,
+Masur (whole),Masur,01.1.7.6.1.04,2025,4,Combined,98.84,
+Masur (whole),Masur,01.1.7.6.1.04,2025,3,Rural,99.57,
+Masur (whole),Masur,01.1.7.6.1.04,2025,3,Urban,99.62,
+Masur (whole),Masur,01.1.7.6.1.04,2025,3,Combined,99.59,
+Masur (whole),Masur,01.1.7.6.1.04,2025,2,Rural,100.44,
+Masur (whole),Masur,01.1.7.6.1.04,2025,2,Urban,99.79,
+Masur (whole),Masur,01.1.7.6.1.04,2025,2,Combined,100.26,
+Masur (whole),Masur,01.1.7.6.1.04,2025,1,Rural,101.38,
+Masur (whole),Masur,01.1.7.6.1.04,2025,1,Urban,100.16,
+Masur (whole),Masur,01.1.7.6.1.04,2025,1,Combined,101.05,
+Masur (whole),Masur,01.1.7.6.1.04,2026,11,Rural,106.94,5.42
+Masur (whole),Masur,01.1.7.6.1.04,2026,11,Urban,107.52,5.18
+Masur (whole),Masur,01.1.7.6.1.04,2026,11,Combined,107.1,5.35
+Masur (whole),Masur,01.1.7.6.1.04,2026,10,Rural,105.48,4.57
+Masur (whole),Masur,01.1.7.6.1.04,2026,10,Urban,106.09,4.59
+Masur (whole),Masur,01.1.7.6.1.04,2026,10,Combined,105.65,4.57
+Masur (whole),Masur,01.1.7.6.1.04,2026,9,Rural,104.36,3.18
+Masur (whole),Masur,01.1.7.6.1.04,2026,9,Urban,104.91,2.97
+Masur (whole),Masur,01.1.7.6.1.04,2026,9,Combined,104.51,3.12
+Masur (whole),Masur,01.1.7.6.1.04,2026,8,Rural,104.46,4.0
+Masur (whole),Masur,01.1.7.6.1.04,2026,8,Urban,104.73,4.12
+Masur (whole),Masur,01.1.7.6.1.04,2026,8,Combined,104.54,4.03
+Masur (whole),Masur,01.1.7.6.1.04,2026,7,Rural,104.0,5.43
+Masur (whole),Masur,01.1.7.6.1.04,2026,7,Urban,104.63,5.5
+Masur (whole),Masur,01.1.7.6.1.04,2026,7,Combined,104.17,5.45
+Masur (whole),Masur,01.1.7.6.1.04,2026,6,Rural,103.62,5.52
+Masur (whole),Masur,01.1.7.6.1.04,2026,6,Urban,104.37,5.21
+Masur (whole),Masur,01.1.7.6.1.04,2026,6,Combined,103.83,5.44
+Masur (whole),Masur,01.1.7.6.1.04,2026,5,Rural,102.96,4.65
+Masur (whole),Masur,01.1.7.6.1.04,2026,5,Urban,103.83,4.72
+Masur (whole),Masur,01.1.7.6.1.04,2026,5,Combined,103.2,4.67
+Masur (whole),Masur,01.1.7.6.1.04,2026,4,Rural,102.59,3.89
+Masur (whole),Masur,01.1.7.6.1.04,2026,4,Urban,103.11,4.07
+Masur (whole),Masur,01.1.7.6.1.04,2026,4,Combined,102.73,3.94
+Masur (whole),Masur,01.1.7.6.1.04,2026,3,Rural,102.58,3.02
+Masur (whole),Masur,01.1.7.6.1.04,2026,3,Urban,103.17,3.56
+Masur (whole),Masur,01.1.7.6.1.04,2026,3,Combined,102.74,3.16
+Masur (whole),Masur,01.1.7.6.1.04,2026,2,Rural,102.21,1.77
+Masur (whole),Masur,01.1.7.6.1.04,2026,2,Urban,102.99,3.2
+Masur (whole),Masur,01.1.7.6.1.04,2026,2,Combined,102.42,2.15
+Masur (whole),Masur,01.1.7.6.1.04,2026,1,Rural,101.75,0.37
+Masur (whole),Masur,01.1.7.6.1.04,2026,1,Urban,102.67,2.51
+Masur (whole),Masur,01.1.7.6.1.04,2026,1,Combined,102.0,0.94
+Rice,Rice,01.1.1.1.1.01,2025,12,Rural,102.4,
+Rice,Rice,01.1.1.1.1.01,2025,12,Urban,101.81,
+Rice,Rice,01.1.1.1.1.01,2025,12,Combined,102.19,
+Rice,Rice,01.1.1.1.1.01,2025,11,Rural,102.47,
+Rice,Rice,01.1.1.1.1.01,2025,11,Urban,101.93,
+Rice,Rice,01.1.1.1.1.01,2025,11,Combined,102.28,
+Rice,Rice,01.1.1.1.1.01,2025,10,Rural,102.43,
+Rice,Rice,01.1.1.1.1.01,2025,10,Urban,102.08,
+Rice,Rice,01.1.1.1.1.01,2025,10,Combined,102.31,
+Rice,Rice,01.1.1.1.1.01,2025,9,Rural,102.97,
+Rice,Rice,01.1.1.1.1.01,2025,9,Urban,102.33,
+Rice,Rice,01.1.1.1.1.01,2025,9,Combined,102.74,
+Rice,Rice,01.1.1.1.1.01,2025,8,Rural,102.93,
+Rice,Rice,01.1.1.1.1.01,2025,8,Urban,102.47,
+Rice,Rice,01.1.1.1.1.01,2025,8,Combined,102.76,
+Rice,Rice,01.1.1.1.1.01,2025,7,Rural,102.97,
+Rice,Rice,01.1.1.1.1.01,2025,7,Urban,102.26,
+Rice,Rice,01.1.1.1.1.01,2025,7,Combined,102.71,
+Rice,Rice,01.1.1.1.1.01,2025,6,Rural,103.38,
+Rice,Rice,01.1.1.1.1.01,2025,6,Urban,102.51,
+Rice,Rice,01.1.1.1.1.01,2025,6,Combined,103.06,
+Rice,Rice,01.1.1.1.1.01,2025,5,Rural,103.78,
+Rice,Rice,01.1.1.1.1.01,2025,5,Urban,102.88,
+Rice,Rice,01.1.1.1.1.01,2025,5,Combined,103.45,
+Rice,Rice,01.1.1.1.1.01,2025,4,Rural,103.97,
+Rice,Rice,01.1.1.1.1.01,2025,4,Urban,103.26,
+Rice,Rice,01.1.1.1.1.01,2025,4,Combined,103.71,
+Rice,Rice,01.1.1.1.1.01,2025,3,Rural,103.89,
+Rice,Rice,01.1.1.1.1.01,2025,3,Urban,103.12,
+Rice,Rice,01.1.1.1.1.01,2025,3,Combined,103.61,
+Rice,Rice,01.1.1.1.1.01,2025,2,Rural,103.92,
+Rice,Rice,01.1.1.1.1.01,2025,2,Urban,102.9,
+Rice,Rice,01.1.1.1.1.01,2025,2,Combined,103.55,
+Rice,Rice,01.1.1.1.1.01,2025,1,Rural,103.67,
+Rice,Rice,01.1.1.1.1.01,2025,1,Urban,102.56,
+Rice,Rice,01.1.1.1.1.01,2025,1,Combined,103.27,
+Rice,Rice,01.1.1.1.1.01,2026,11,Rural,119.78,16.88
+Rice,Rice,01.1.1.1.1.01,2026,11,Urban,120.06,17.78
+Rice,Rice,01.1.1.1.1.01,2026,11,Combined,119.88,17.21
+Rice,Rice,01.1.1.1.1.01,2026,10,Rural,115.3,12.56
+Rice,Rice,01.1.1.1.1.01,2026,10,Urban,114.85,12.51
+Rice,Rice,01.1.1.1.1.01,2026,10,Combined,115.14,12.54
+Rice,Rice,01.1.1.1.1.01,2026,9,Rural,111.53,8.31
+Rice,Rice,01.1.1.1.1.01,2026,9,Urban,110.7,8.18
+Rice,Rice,01.1.1.1.1.01,2026,9,Combined,111.23,8.27
+Rice,Rice,01.1.1.1.1.01,2026,8,Rural,109.04,5.94
+Rice,Rice,01.1.1.1.1.01,2026,8,Urban,108.41,5.8
+Rice,Rice,01.1.1.1.1.01,2026,8,Combined,108.81,5.89
+Rice,Rice,01.1.1.1.1.01,2026,7,Rural,106.26,3.19
+Rice,Rice,01.1.1.1.1.01,2026,7,Urban,105.81,3.48
+Rice,Rice,01.1.1.1.1.01,2026,7,Combined,106.1,3.3
+Rice,Rice,01.1.1.1.1.01,2026,6,Rural,105.16,1.72
+Rice,Rice,01.1.1.1.1.01,2026,6,Urban,104.28,1.73
+Rice,Rice,01.1.1.1.1.01,2026,6,Combined,104.84,1.72
+Rice,Rice,01.1.1.1.1.01,2026,5,Rural,103.98,0.18
+Rice,Rice,01.1.1.1.1.01,2026,5,Urban,103.21,0.32
+Rice,Rice,01.1.1.1.1.01,2026,5,Combined,103.7,0.23
+Rice,Rice,01.1.1.1.1.01,2026,4,Rural,103.37,-0.58
+Rice,Rice,01.1.1.1.1.01,2026,4,Urban,102.76,-0.48
+Rice,Rice,01.1.1.1.1.01,2026,4,Combined,103.15,-0.54
+Rice,Rice,01.1.1.1.1.01,2026,3,Rural,103.03,-0.83
+Rice,Rice,01.1.1.1.1.01,2026,3,Urban,102.32,-0.78
+Rice,Rice,01.1.1.1.1.01,2026,3,Combined,102.77,-0.81
+Rice,Rice,01.1.1.1.1.01,2026,2,Rural,102.66,-1.21
+Rice,Rice,01.1.1.1.1.01,2026,2,Urban,102.04,-0.84
+Rice,Rice,01.1.1.1.1.01,2026,2,Combined,102.43,-1.07
+Rice,Rice,01.1.1.1.1.01,2026,1,Rural,102.45,-1.18
+Rice,Rice,01.1.1.1.1.01,2026,1,Urban,101.81,-0.74
+Rice,Rice,01.1.1.1.1.01,2026,1,Combined,102.22,-1.02
+Wheat,Wheat,01.1.1.1.1.02,2025,12,Rural,106.21,
+Wheat,Wheat,01.1.1.1.1.02,2025,12,Urban,105.09,
+Wheat,Wheat,01.1.1.1.1.02,2025,12,Combined,105.81,
+Wheat,Wheat,01.1.1.1.1.02,2025,11,Rural,105.83,
+Wheat,Wheat,01.1.1.1.1.02,2025,11,Urban,105.04,
+Wheat,Wheat,01.1.1.1.1.02,2025,11,Combined,105.55,
+Wheat,Wheat,01.1.1.1.1.02,2025,10,Rural,105.47,
+Wheat,Wheat,01.1.1.1.1.02,2025,10,Urban,105.0,
+Wheat,Wheat,01.1.1.1.1.02,2025,10,Combined,105.3,
+Wheat,Wheat,01.1.1.1.1.02,2025,9,Rural,105.47,
+Wheat,Wheat,01.1.1.1.1.02,2025,9,Urban,105.16,
+Wheat,Wheat,01.1.1.1.1.02,2025,9,Combined,105.36,
+Wheat,Wheat,01.1.1.1.1.02,2025,8,Rural,105.02,
+Wheat,Wheat,01.1.1.1.1.02,2025,8,Urban,104.36,
+Wheat,Wheat,01.1.1.1.1.02,2025,8,Combined,104.79,
+Wheat,Wheat,01.1.1.1.1.02,2025,7,Rural,104.15,
+Wheat,Wheat,01.1.1.1.1.02,2025,7,Urban,103.98,
+Wheat,Wheat,01.1.1.1.1.02,2025,7,Combined,104.09,
+Wheat,Wheat,01.1.1.1.1.02,2025,6,Rural,104.23,
+Wheat,Wheat,01.1.1.1.1.02,2025,6,Urban,103.79,
+Wheat,Wheat,01.1.1.1.1.02,2025,6,Combined,104.08,
+Wheat,Wheat,01.1.1.1.1.02,2025,5,Rural,104.4,
+Wheat,Wheat,01.1.1.1.1.02,2025,5,Urban,104.23,
+Wheat,Wheat,01.1.1.1.1.02,2025,5,Combined,104.34,
+Wheat,Wheat,01.1.1.1.1.02,2025,4,Rural,105.82,
+Wheat,Wheat,01.1.1.1.1.02,2025,4,Urban,105.27,
+Wheat,Wheat,01.1.1.1.1.02,2025,4,Combined,105.62,
+Wheat,Wheat,01.1.1.1.1.02,2025,3,Rural,109.31,
+Wheat,Wheat,01.1.1.1.1.02,2025,3,Urban,107.21,
+Wheat,Wheat,01.1.1.1.1.02,2025,3,Combined,108.57,
+Wheat,Wheat,01.1.1.1.1.02,2025,2,Rural,109.76,
+Wheat,Wheat,01.1.1.1.1.02,2025,2,Urban,107.15,
+Wheat,Wheat,01.1.1.1.1.02,2025,2,Combined,108.83,
+Wheat,Wheat,01.1.1.1.1.02,2025,1,Rural,108.61,
+Wheat,Wheat,01.1.1.1.1.02,2025,1,Urban,106.09,
+Wheat,Wheat,01.1.1.1.1.02,2025,1,Combined,107.72,
+Wheat,Wheat,01.1.1.1.1.02,2026,11,Rural,111.11,5.0
+Wheat,Wheat,01.1.1.1.1.02,2026,11,Urban,110.82,5.5
+Wheat,Wheat,01.1.1.1.1.02,2026,11,Combined,111.01,5.18
+Wheat,Wheat,01.1.1.1.1.02,2026,10,Rural,108.66,3.02
+Wheat,Wheat,01.1.1.1.1.02,2026,10,Urban,108.27,3.12
+Wheat,Wheat,01.1.1.1.1.02,2026,10,Combined,108.52,3.05
+Wheat,Wheat,01.1.1.1.1.02,2026,9,Rural,107.26,1.7
+Wheat,Wheat,01.1.1.1.1.02,2026,9,Urban,106.78,1.54
+Wheat,Wheat,01.1.1.1.1.02,2026,9,Combined,107.09,1.64
+Wheat,Wheat,01.1.1.1.1.02,2026,8,Rural,105.73,0.68
+Wheat,Wheat,01.1.1.1.1.02,2026,8,Urban,105.62,1.2
+Wheat,Wheat,01.1.1.1.1.02,2026,8,Combined,105.69,0.86
+Wheat,Wheat,01.1.1.1.1.02,2026,7,Rural,104.19,0.04
+Wheat,Wheat,01.1.1.1.1.02,2026,7,Urban,104.68,0.67
+Wheat,Wheat,01.1.1.1.1.02,2026,7,Combined,104.36,0.26
+Wheat,Wheat,01.1.1.1.1.02,2026,6,Rural,103.35,-0.85
+Wheat,Wheat,01.1.1.1.1.02,2026,6,Urban,104.01,0.21
+Wheat,Wheat,01.1.1.1.1.02,2026,6,Combined,103.59,-0.47
+Wheat,Wheat,01.1.1.1.1.02,2026,5,Rural,103.22,-1.13
+Wheat,Wheat,01.1.1.1.1.02,2026,5,Urban,103.84,-0.37
+Wheat,Wheat,01.1.1.1.1.02,2026,5,Combined,103.44,-0.86
+Wheat,Wheat,01.1.1.1.1.02,2026,4,Rural,103.51,-2.19
+Wheat,Wheat,01.1.1.1.1.02,2026,4,Urban,104.17,-1.04
+Wheat,Wheat,01.1.1.1.1.02,2026,4,Combined,103.74,-1.78
+Wheat,Wheat,01.1.1.1.1.02,2026,3,Rural,105.07,-3.88
+Wheat,Wheat,01.1.1.1.1.02,2026,3,Urban,105.15,-1.93
+Wheat,Wheat,01.1.1.1.1.02,2026,3,Combined,105.1,-3.2
+Wheat,Wheat,01.1.1.1.1.02,2026,2,Rural,106.19,-3.25
+Wheat,Wheat,01.1.1.1.1.02,2026,2,Urban,105.23,-1.79
+Wheat,Wheat,01.1.1.1.1.02,2026,2,Combined,105.85,-2.74
+Wheat,Wheat,01.1.1.1.1.02,2026,1,Rural,106.76,-1.71
+Wheat,Wheat,01.1.1.1.1.02,2026,1,Urban,105.57,-0.49
+Wheat,Wheat,01.1.1.1.1.02,2026,1,Combined,106.34,-1.28
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,12,Rural,106.18,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,12,Urban,106.57,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,12,Combined,106.32,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,11,Rural,106.09,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,11,Urban,106.46,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,11,Combined,106.22,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,10,Rural,105.65,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,10,Urban,106.16,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,10,Combined,105.83,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,9,Rural,105.93,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,9,Urban,106.41,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,9,Combined,106.1,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,8,Rural,105.72,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,8,Urban,106.3,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,8,Combined,105.92,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,7,Rural,105.14,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,7,Urban,106.06,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,7,Combined,105.47,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,6,Rural,105.36,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,6,Urban,106.25,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,6,Combined,105.68,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,5,Rural,106.03,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,5,Urban,106.37,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,5,Combined,106.15,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,4,Rural,107.18,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,4,Urban,106.73,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,4,Combined,107.02,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,3,Rural,108.98,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,3,Urban,107.04,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,3,Combined,108.29,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,2,Rural,108.5,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,2,Urban,106.49,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,2,Combined,107.79,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,1,Rural,107.37,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,1,Urban,105.75,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2025,1,Combined,106.79,
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,11,Rural,110.34,4.01
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,11,Urban,110.21,3.53
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,11,Combined,110.29,3.84
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,10,Rural,108.81,3.0
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,10,Urban,108.96,2.64
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,10,Combined,108.86,2.87
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,9,Rural,107.99,1.94
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,9,Urban,108.44,1.91
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,9,Combined,108.15,1.93
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,8,Rural,107.17,1.37
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,8,Urban,107.66,1.28
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,8,Combined,107.34,1.34
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,7,Rural,105.9,0.72
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,7,Urban,107.06,0.95
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,7,Combined,106.31,0.8
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,6,Rural,105.33,-0.03
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,6,Urban,106.79,0.51
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,6,Combined,105.85,0.16
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,5,Rural,105.12,-0.85
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,5,Urban,106.63,0.24
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,5,Combined,105.66,-0.46
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,4,Rural,105.43,-1.64
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,4,Urban,106.83,0.09
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,4,Combined,105.93,-1.03
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,3,Rural,106.19,-2.56
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,3,Urban,107.04,0.0
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,3,Combined,106.49,-1.66
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,2,Rural,106.39,-1.94
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,2,Urban,107.02,0.49
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,2,Combined,106.61,-1.09
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,1,Rural,106.57,-0.74
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,1,Urban,106.84,1.04
+Wheat atta,Wheat atta,01.1.1.2.1.01,2026,1,Combined,106.67,-0.12
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,12,Rural,124.1,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,12,Urban,124.53,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,12,Combined,124.2,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,11,Rural,124.62,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,11,Urban,125.04,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,11,Combined,124.72,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,10,Rural,124.48,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,10,Urban,125.38,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,10,Combined,124.7,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,9,Rural,125.41,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,9,Urban,125.87,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,9,Combined,125.52,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,8,Rural,123.71,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,8,Urban,124.39,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,8,Combined,123.87,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,7,Rural,118.17,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,7,Urban,118.82,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,7,Combined,118.33,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,6,Rural,114.28,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,6,Urban,114.45,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,6,Combined,114.32,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,5,Rural,113.16,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,5,Urban,113.62,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,5,Combined,113.27,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,4,Rural,112.73,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,4,Urban,112.94,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,4,Combined,112.78,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,3,Rural,112.97,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,3,Urban,113.08,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,3,Combined,112.99,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,2,Rural,112.91,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,2,Urban,112.82,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,2,Combined,112.89,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,1,Rural,113.29,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,1,Urban,113.74,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2025,1,Combined,113.4,
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,11,Rural,143.13,14.85
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,11,Urban,142.15,13.68
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,11,Combined,142.89,14.57
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,10,Rural,137.18,10.2
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,10,Urban,136.27,8.69
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,10,Combined,136.96,9.83
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,9,Rural,134.87,7.55
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,9,Urban,134.12,6.55
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,9,Combined,134.69,7.31
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,8,Rural,132.72,7.28
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,8,Urban,131.61,5.8
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,8,Combined,132.45,6.92
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,7,Rural,129.52,9.61
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,7,Urban,128.57,8.21
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,7,Combined,129.3,9.27
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,6,Rural,128.12,12.11
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,6,Urban,127.11,11.06
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,6,Combined,127.87,11.86
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,5,Rural,126.51,11.8
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,5,Urban,125.43,10.4
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,5,Combined,126.26,11.47
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,4,Rural,125.63,11.44
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,4,Urban,125.17,10.84
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,4,Combined,125.52,11.29
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,3,Rural,124.44,10.15
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,3,Urban,124.22,9.85
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,3,Combined,124.38,10.08
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,2,Rural,124.28,10.07
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,2,Urban,123.84,9.76
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,2,Combined,124.17,9.99
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,1,Rural,124.0,9.45
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,1,Urban,123.69,8.74
+Mustard oil,Mustard oil,01.1.5.1.1.02,2026,1,Combined,123.93,9.28
+Groundnut,Groundnut,01.1.6.8.1.01,2025,12,Rural,101.21,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,12,Urban,100.0,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,12,Combined,100.79,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,11,Rural,100.68,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,11,Urban,99.75,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,11,Combined,100.36,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,10,Rural,100.66,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,10,Urban,99.98,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,10,Combined,100.42,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,9,Rural,100.04,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,9,Urban,99.75,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,9,Combined,99.94,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,8,Rural,100.03,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,8,Urban,99.26,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,8,Combined,99.76,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,7,Rural,99.37,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,7,Urban,99.31,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,7,Combined,99.34,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,6,Rural,99.32,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,6,Urban,98.69,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,6,Combined,99.1,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,5,Rural,98.85,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,5,Urban,98.36,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,5,Combined,98.68,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,4,Rural,98.92,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,4,Urban,98.64,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,4,Combined,98.82,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,3,Rural,99.06,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,3,Urban,99.08,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,3,Combined,99.07,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,2,Rural,99.88,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,2,Urban,98.83,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,2,Combined,99.51,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,1,Rural,101.27,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,1,Urban,99.47,
+Groundnut,Groundnut,01.1.6.8.1.01,2025,1,Combined,100.65,
+Groundnut,Groundnut,01.1.6.8.1.01,2026,11,Rural,122.29,21.45
+Groundnut,Groundnut,01.1.6.8.1.01,2026,11,Urban,118.07,18.37
+Groundnut,Groundnut,01.1.6.8.1.01,2026,11,Combined,120.82,20.39
+Groundnut,Groundnut,01.1.6.8.1.01,2026,10,Rural,120.51,19.72
+Groundnut,Groundnut,01.1.6.8.1.01,2026,10,Urban,117.14,17.16
+Groundnut,Groundnut,01.1.6.8.1.01,2026,10,Combined,119.34,18.83
+Groundnut,Groundnut,01.1.6.8.1.01,2026,9,Rural,118.61,18.57
+Groundnut,Groundnut,01.1.6.8.1.01,2026,9,Urban,116.02,16.32
+Groundnut,Groundnut,01.1.6.8.1.01,2026,9,Combined,117.71,17.79
+Groundnut,Groundnut,01.1.6.8.1.01,2026,8,Rural,116.33,16.29
+Groundnut,Groundnut,01.1.6.8.1.01,2026,8,Urban,114.55,15.4
+Groundnut,Groundnut,01.1.6.8.1.01,2026,8,Combined,115.71,15.99
+Groundnut,Groundnut,01.1.6.8.1.01,2026,7,Rural,114.61,15.34
+Groundnut,Groundnut,01.1.6.8.1.01,2026,7,Urban,112.7,13.49
+Groundnut,Groundnut,01.1.6.8.1.01,2026,7,Combined,113.94,14.69
+Groundnut,Groundnut,01.1.6.8.1.01,2026,6,Rural,113.72,14.5
+Groundnut,Groundnut,01.1.6.8.1.01,2026,6,Urban,111.8,13.29
+Groundnut,Groundnut,01.1.6.8.1.01,2026,6,Combined,113.06,14.08
+Groundnut,Groundnut,01.1.6.8.1.01,2026,5,Rural,113.17,14.49
+Groundnut,Groundnut,01.1.6.8.1.01,2026,5,Urban,111.26,13.11
+Groundnut,Groundnut,01.1.6.8.1.01,2026,5,Combined,112.51,14.02
+Groundnut,Groundnut,01.1.6.8.1.01,2026,4,Rural,113.12,14.35
+Groundnut,Groundnut,01.1.6.8.1.01,2026,4,Urban,111.87,13.42
+Groundnut,Groundnut,01.1.6.8.1.01,2026,4,Combined,112.68,14.03
+Groundnut,Groundnut,01.1.6.8.1.01,2026,3,Rural,111.55,12.61
+Groundnut,Groundnut,01.1.6.8.1.01,2026,3,Urban,110.68,11.71
+Groundnut,Groundnut,01.1.6.8.1.01,2026,3,Combined,111.25,12.3
+Groundnut,Groundnut,01.1.6.8.1.01,2026,2,Rural,109.0,9.14
+Groundnut,Groundnut,01.1.6.8.1.01,2026,2,Urban,107.59,8.86
+Groundnut,Groundnut,01.1.6.8.1.01,2026,2,Combined,108.51,9.04
+Groundnut,Groundnut,01.1.6.8.1.01,2026,1,Rural,103.17,1.87
+Groundnut,Groundnut,01.1.6.8.1.01,2026,1,Urban,101.61,2.15
+Groundnut,Groundnut,01.1.6.8.1.01,2026,1,Combined,102.63,1.97
+Garlic,Garlic,01.1.7.4.1.02,2025,12,Rural,48.93,
+Garlic,Garlic,01.1.7.4.1.02,2025,12,Urban,50.34,
+Garlic,Garlic,01.1.7.4.1.02,2025,12,Combined,49.37,
+Garlic,Garlic,01.1.7.4.1.02,2025,11,Rural,48.98,
+Garlic,Garlic,01.1.7.4.1.02,2025,11,Urban,50.11,
+Garlic,Garlic,01.1.7.4.1.02,2025,11,Combined,49.33,
+Garlic,Garlic,01.1.7.4.1.02,2025,10,Rural,50.15,
+Garlic,Garlic,01.1.7.4.1.02,2025,10,Urban,50.42,
+Garlic,Garlic,01.1.7.4.1.02,2025,10,Combined,50.23,
+Garlic,Garlic,01.1.7.4.1.02,2025,9,Rural,52.08,
+Garlic,Garlic,01.1.7.4.1.02,2025,9,Urban,53.11,
+Garlic,Garlic,01.1.7.4.1.02,2025,9,Combined,52.4,
+Garlic,Garlic,01.1.7.4.1.02,2025,8,Rural,54.03,
+Garlic,Garlic,01.1.7.4.1.02,2025,8,Urban,54.72,
+Garlic,Garlic,01.1.7.4.1.02,2025,8,Combined,54.24,
+Garlic,Garlic,01.1.7.4.1.02,2025,7,Rural,54.03,
+Garlic,Garlic,01.1.7.4.1.02,2025,7,Urban,55.68,
+Garlic,Garlic,01.1.7.4.1.02,2025,7,Combined,54.54,
+Garlic,Garlic,01.1.7.4.1.02,2025,6,Rural,54.71,
+Garlic,Garlic,01.1.7.4.1.02,2025,6,Urban,55.32,
+Garlic,Garlic,01.1.7.4.1.02,2025,6,Combined,54.89,
+Garlic,Garlic,01.1.7.4.1.02,2025,5,Rural,54.44,
+Garlic,Garlic,01.1.7.4.1.02,2025,5,Urban,54.63,
+Garlic,Garlic,01.1.7.4.1.02,2025,5,Combined,54.5,
+Garlic,Garlic,01.1.7.4.1.02,2025,4,Rural,57.49,
+Garlic,Garlic,01.1.7.4.1.02,2025,4,Urban,56.35,
+Garlic,Garlic,01.1.7.4.1.02,2025,4,Combined,57.14,
+Garlic,Garlic,01.1.7.4.1.02,2025,3,Rural,66.16,
+Garlic,Garlic,01.1.7.4.1.02,2025,3,Urban,63.25,
+Garlic,Garlic,01.1.7.4.1.02,2025,3,Combined,65.26,
+Garlic,Garlic,01.1.7.4.1.02,2025,2,Rural,88.92,
+Garlic,Garlic,01.1.7.4.1.02,2025,2,Urban,86.07,
+Garlic,Garlic,01.1.7.4.1.02,2025,2,Combined,88.04,
+Garlic,Garlic,01.1.7.4.1.02,2025,1,Rural,121.46,
+Garlic,Garlic,01.1.7.4.1.02,2025,1,Urban,119.67,
+Garlic,Garlic,01.1.7.4.1.02,2025,1,Combined,120.9,
+Garlic,Garlic,01.1.7.4.1.02,2026,11,Rural,81.02,65.4
+Garlic,Garlic,01.1.7.4.1.02,2026,11,Urban,83.59,66.8
+Garlic,Garlic,01.1.7.4.1.02,2026,11,Combined,81.81,65.84
+Garlic,Garlic,01.1.7.4.1.02,2026,10,Rural,80.18,59.87
+Garlic,Garlic,01.1.7.4.1.02,2026,10,Urban,82.03,62.7
+Garlic,Garlic,01.1.7.4.1.02,2026,10,Combined,80.75,60.75
+Garlic,Garlic,01.1.7.4.1.02,2026,9,Rural,80.82,55.18
+Garlic,Garlic,01.1.7.4.1.02,2026,9,Urban,81.45,53.37
+Garlic,Garlic,01.1.7.4.1.02,2026,9,Combined,81.01,54.62
+Garlic,Garlic,01.1.7.4.1.02,2026,8,Rural,77.65,43.73
+Garlic,Garlic,01.1.7.4.1.02,2026,8,Urban,78.41,43.29
+Garlic,Garlic,01.1.7.4.1.02,2026,8,Combined,77.89,43.6
+Garlic,Garlic,01.1.7.4.1.02,2026,7,Rural,73.54,36.11
+Garlic,Garlic,01.1.7.4.1.02,2026,7,Urban,74.47,33.75
+Garlic,Garlic,01.1.7.4.1.02,2026,7,Combined,73.83,35.36
+Garlic,Garlic,01.1.7.4.1.02,2026,6,Rural,63.73,16.49
+Garlic,Garlic,01.1.7.4.1.02,2026,6,Urban,67.0,21.12
+Garlic,Garlic,01.1.7.4.1.02,2026,6,Combined,64.74,17.93
+Garlic,Garlic,01.1.7.4.1.02,2026,5,Rural,58.69,7.79
+Garlic,Garlic,01.1.7.4.1.02,2026,5,Urban,62.13,13.74
+Garlic,Garlic,01.1.7.4.1.02,2026,5,Combined,59.75,9.63
+Garlic,Garlic,01.1.7.4.1.02,2026,4,Rural,56.11,-2.4
+Garlic,Garlic,01.1.7.4.1.02,2026,4,Urban,59.2,5.07
+Garlic,Garlic,01.1.7.4.1.02,2026,4,Combined,57.06,-0.13
+Garlic,Garlic,01.1.7.4.1.02,2026,3,Rural,58.46,-11.63
+Garlic,Garlic,01.1.7.4.1.02,2026,3,Urban,58.98,-6.74
+Garlic,Garlic,01.1.7.4.1.02,2026,3,Combined,58.62,-10.17
+Garlic,Garlic,01.1.7.4.1.02,2026,2,Rural,60.43,-32.04
+Garlic,Garlic,01.1.7.4.1.02,2026,2,Urban,61.17,-28.92
+Garlic,Garlic,01.1.7.4.1.02,2026,2,Combined,60.66,-31.1
+Garlic,Garlic,01.1.7.4.1.02,2026,1,Rural,56.29,-53.66
+Garlic,Garlic,01.1.7.4.1.02,2026,1,Urban,57.9,-51.61
+Garlic,Garlic,01.1.7.4.1.02,2026,1,Combined,56.79,-53.03
+Green chilli,Green chillies,01.1.7.2.1.04,2025,12,Rural,98.54,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,12,Urban,94.59,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,12,Combined,97.31,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,11,Rural,99.72,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,11,Urban,95.55,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,11,Combined,98.42,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,10,Rural,102.13,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,10,Urban,98.58,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,10,Combined,101.02,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,9,Rural,103.14,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,9,Urban,98.13,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,9,Combined,101.57,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,8,Rural,111.67,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,8,Urban,108.01,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,8,Combined,110.53,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,7,Rural,107.9,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,7,Urban,108.1,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,7,Combined,107.97,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,6,Rural,85.74,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,6,Urban,86.58,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,6,Combined,86.0,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,5,Rural,83.91,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,5,Urban,83.46,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,5,Combined,83.77,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,4,Rural,85.85,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,4,Urban,85.9,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,4,Combined,85.86,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,3,Rural,86.91,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,3,Urban,86.08,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,3,Combined,86.65,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,2,Rural,84.5,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,2,Urban,83.63,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,2,Combined,84.23,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,1,Rural,87.2,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,1,Urban,87.34,
+Green chilli,Green chillies,01.1.7.2.1.04,2025,1,Combined,87.24,
+Green chilli,Green chillies,01.1.7.2.1.04,2026,11,Rural,104.82,5.12
+Green chilli,Green chillies,01.1.7.2.1.04,2026,11,Urban,102.76,7.55
+Green chilli,Green chillies,01.1.7.2.1.04,2026,11,Combined,104.18,5.86
+Green chilli,Green chillies,01.1.7.2.1.04,2026,10,Rural,109.65,7.36
+Green chilli,Green chillies,01.1.7.2.1.04,2026,10,Urban,106.59,8.12
+Green chilli,Green chillies,01.1.7.2.1.04,2026,10,Combined,108.69,7.59
+Green chilli,Green chillies,01.1.7.2.1.04,2026,9,Rural,103.48,0.34
+Green chilli,Green chillies,01.1.7.2.1.04,2026,9,Urban,99.95,1.85
+Green chilli,Green chillies,01.1.7.2.1.04,2026,9,Combined,102.38,0.79
+Green chilli,Green chillies,01.1.7.2.1.04,2026,8,Rural,109.53,-1.91
+Green chilli,Green chillies,01.1.7.2.1.04,2026,8,Urban,103.62,-4.07
+Green chilli,Green chillies,01.1.7.2.1.04,2026,8,Combined,107.68,-2.57
+Green chilli,Green chillies,01.1.7.2.1.04,2026,7,Rural,105.79,-1.96
+Green chilli,Green chillies,01.1.7.2.1.04,2026,7,Urban,102.6,-5.09
+Green chilli,Green chillies,01.1.7.2.1.04,2026,7,Combined,104.79,-2.94
+Green chilli,Green chillies,01.1.7.2.1.04,2026,6,Rural,102.11,19.1
+Green chilli,Green chillies,01.1.7.2.1.04,2026,6,Urban,100.08,15.59
+Green chilli,Green chillies,01.1.7.2.1.04,2026,6,Combined,101.48,17.99
+Green chilli,Green chillies,01.1.7.2.1.04,2026,5,Rural,102.55,22.21
+Green chilli,Green chillies,01.1.7.2.1.04,2026,5,Urban,99.91,19.72
+Green chilli,Green chillies,01.1.7.2.1.04,2026,5,Combined,101.73,21.43
+Green chilli,Green chillies,01.1.7.2.1.04,2026,4,Rural,106.82,24.44
+Green chilli,Green chillies,01.1.7.2.1.04,2026,4,Urban,102.19,18.97
+Green chilli,Green chillies,01.1.7.2.1.04,2026,4,Combined,105.37,22.72
+Green chilli,Green chillies,01.1.7.2.1.04,2026,3,Rural,117.25,34.9
+Green chilli,Green chillies,01.1.7.2.1.04,2026,3,Urban,110.28,28.11
+Green chilli,Green chillies,01.1.7.2.1.04,2026,3,Combined,115.07,32.79
+Green chilli,Green chillies,01.1.7.2.1.04,2026,2,Rural,115.56,36.76
+Green chilli,Green chillies,01.1.7.2.1.04,2026,2,Urban,108.88,30.2
+Green chilli,Green chillies,01.1.7.2.1.04,2026,2,Combined,113.47,34.72
+Green chilli,Green chillies,01.1.7.2.1.04,2026,1,Rural,103.42,18.61
+Green chilli,Green chillies,01.1.7.2.1.04,2026,1,Urban,98.83,13.16
+Green chilli,Green chillies,01.1.7.2.1.04,2026,1,Combined,101.98,16.9
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,12,Rural,95.7,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,12,Urban,93.92,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,12,Combined,95.09,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,11,Rural,94.68,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,11,Urban,93.37,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,11,Combined,94.23,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,10,Rural,94.1,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,10,Urban,92.98,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,10,Combined,93.72,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,9,Rural,93.99,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,9,Urban,93.16,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,9,Combined,93.71,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,8,Rural,94.03,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,8,Urban,92.75,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,8,Combined,93.59,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,7,Rural,93.98,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,7,Urban,93.24,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,7,Combined,93.72,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,6,Rural,93.82,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,6,Urban,93.18,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,6,Combined,93.6,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,5,Rural,94.2,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,5,Urban,93.93,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,5,Combined,94.11,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,4,Rural,95.03,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,4,Urban,94.78,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,4,Combined,94.95,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,3,Rural,96.57,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,3,Urban,95.41,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,3,Combined,96.17,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,2,Rural,98.09,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,2,Urban,95.61,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,2,Combined,97.24,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,1,Rural,99.51,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,1,Urban,96.45,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2025,1,Combined,98.46,
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,11,Rural,118.09,24.73
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,11,Urban,116.46,24.73
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,11,Combined,117.53,24.73
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,10,Rural,115.78,23.04
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,10,Urban,114.88,23.55
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,10,Combined,115.48,23.21
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,9,Rural,113.94,21.22
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,9,Urban,112.91,21.2
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,9,Combined,113.59,21.21
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,8,Rural,112.0,19.11
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,8,Urban,109.86,18.45
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,8,Combined,111.27,18.88
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,7,Rural,109.85,16.89
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,7,Urban,107.72,15.53
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,7,Combined,109.12,16.43
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,6,Rural,107.9,15.0
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,6,Urban,105.72,13.46
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,6,Combined,107.15,14.48
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,5,Rural,106.13,12.67
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,5,Urban,103.63,10.33
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,5,Combined,105.28,11.87
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,4,Rural,103.79,9.22
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,4,Urban,101.49,7.08
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,4,Combined,103.0,8.48
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,3,Rural,101.63,5.24
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,3,Urban,98.78,3.53
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,3,Combined,100.65,4.65
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,2,Rural,99.46,1.4
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,2,Urban,96.62,1.06
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,2,Combined,98.48,1.28
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,1,Rural,96.72,-2.8
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,1,Urban,94.52,-2.0
+Dry chillies,Dry chillies,01.1.9.4.1.01,2026,1,Combined,95.97,-2.53
+Ginger (green),Ginger,01.1.9.4.1.04,2025,12,Rural,64.14,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,12,Urban,67.15,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,12,Combined,65.16,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,11,Rural,65.95,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,11,Urban,68.84,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,11,Combined,66.93,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,10,Rural,66.62,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,10,Urban,69.87,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,10,Combined,67.72,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,9,Rural,65.98,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,9,Urban,70.27,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,9,Combined,67.43,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,8,Rural,65.21,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,8,Urban,68.52,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,8,Combined,66.33,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,7,Rural,60.52,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,7,Urban,62.78,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,7,Combined,61.28,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,6,Rural,58.77,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,6,Urban,61.12,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,6,Combined,59.56,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,5,Rural,58.35,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,5,Urban,59.57,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,5,Combined,58.76,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,4,Rural,58.97,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,4,Urban,59.66,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,4,Combined,59.2,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,3,Rural,59.39,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,3,Urban,60.09,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,3,Combined,59.63,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,2,Rural,60.43,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,2,Urban,61.21,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,2,Combined,60.69,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,1,Rural,65.95,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,1,Urban,66.53,
+Ginger (green),Ginger,01.1.9.4.1.04,2025,1,Combined,66.15,
+Ginger (green),Ginger,01.1.9.4.1.04,2026,11,Rural,88.43,34.09
+Ginger (green),Ginger,01.1.9.4.1.04,2026,11,Urban,96.11,39.61
+Ginger (green),Ginger,01.1.9.4.1.04,2026,11,Combined,91.03,36.01
+Ginger (green),Ginger,01.1.9.4.1.04,2026,10,Rural,97.07,45.71
+Ginger (green),Ginger,01.1.9.4.1.04,2026,10,Urban,106.95,53.08
+Ginger (green),Ginger,01.1.9.4.1.04,2026,10,Combined,100.41,48.28
+Ginger (green),Ginger,01.1.9.4.1.04,2026,9,Rural,106.8,61.86
+Ginger (green),Ginger,01.1.9.4.1.04,2026,9,Urban,115.69,64.65
+Ginger (green),Ginger,01.1.9.4.1.04,2026,9,Combined,109.81,62.85
+Ginger (green),Ginger,01.1.9.4.1.04,2026,8,Rural,112.54,72.58
+Ginger (green),Ginger,01.1.9.4.1.04,2026,8,Urban,120.68,76.12
+Ginger (green),Ginger,01.1.9.4.1.04,2026,8,Combined,115.29,73.82
+Ginger (green),Ginger,01.1.9.4.1.04,2026,7,Rural,109.25,80.52
+Ginger (green),Ginger,01.1.9.4.1.04,2026,7,Urban,118.86,89.33
+Ginger (green),Ginger,01.1.9.4.1.04,2026,7,Combined,112.5,83.57
+Ginger (green),Ginger,01.1.9.4.1.04,2026,6,Rural,86.74,47.58
+Ginger (green),Ginger,01.1.9.4.1.04,2026,6,Urban,95.18,55.73
+Ginger (green),Ginger,01.1.9.4.1.04,2026,6,Combined,89.59,50.41
+Ginger (green),Ginger,01.1.9.4.1.04,2026,5,Rural,75.77,29.86
+Ginger (green),Ginger,01.1.9.4.1.04,2026,5,Urban,81.95,37.57
+Ginger (green),Ginger,01.1.9.4.1.04,2026,5,Combined,77.86,32.5
+Ginger (green),Ginger,01.1.9.4.1.04,2026,4,Rural,66.38,12.57
+Ginger (green),Ginger,01.1.9.4.1.04,2026,4,Urban,70.29,17.82
+Ginger (green),Ginger,01.1.9.4.1.04,2026,4,Combined,67.7,14.36
+Ginger (green),Ginger,01.1.9.4.1.04,2026,3,Rural,66.16,11.39
+Ginger (green),Ginger,01.1.9.4.1.04,2026,3,Urban,69.61,15.84
+Ginger (green),Ginger,01.1.9.4.1.04,2026,3,Combined,67.33,12.91
+Ginger (green),Ginger,01.1.9.4.1.04,2026,2,Rural,66.17,9.51
+Ginger (green),Ginger,01.1.9.4.1.04,2026,2,Urban,68.68,12.22
+Ginger (green),Ginger,01.1.9.4.1.04,2026,2,Combined,67.02,10.43
+Ginger (green),Ginger,01.1.9.4.1.04,2026,1,Rural,65.03,-1.4
+Ginger (green),Ginger,01.1.9.4.1.04,2026,1,Urban,67.86,1.99
+Ginger (green),Ginger,01.1.9.4.1.04,2026,1,Combined,65.99,-0.25
+Banana,Banana,01.1.6.1.1.01,2025,12,Rural,94.27,
+Banana,Banana,01.1.6.1.1.01,2025,12,Urban,97.95,
+Banana,Banana,01.1.6.1.1.01,2025,12,Combined,95.69,
+Banana,Banana,01.1.6.1.1.01,2025,11,Rural,97.11,
+Banana,Banana,01.1.6.1.1.01,2025,11,Urban,99.34,
+Banana,Banana,01.1.6.1.1.01,2025,11,Combined,97.97,
+Banana,Banana,01.1.6.1.1.01,2025,10,Rural,99.72,
+Banana,Banana,01.1.6.1.1.01,2025,10,Urban,101.44,
+Banana,Banana,01.1.6.1.1.01,2025,10,Combined,100.38,
+Banana,Banana,01.1.6.1.1.01,2025,9,Rural,103.24,
+Banana,Banana,01.1.6.1.1.01,2025,9,Urban,104.98,
+Banana,Banana,01.1.6.1.1.01,2025,9,Combined,103.91,
+Banana,Banana,01.1.6.1.1.01,2025,8,Rural,107.88,
+Banana,Banana,01.1.6.1.1.01,2025,8,Urban,108.28,
+Banana,Banana,01.1.6.1.1.01,2025,8,Combined,108.03,
+Banana,Banana,01.1.6.1.1.01,2025,7,Rural,108.77,
+Banana,Banana,01.1.6.1.1.01,2025,7,Urban,107.94,
+Banana,Banana,01.1.6.1.1.01,2025,7,Combined,108.45,
+Banana,Banana,01.1.6.1.1.01,2025,6,Rural,108.27,
+Banana,Banana,01.1.6.1.1.01,2025,6,Urban,106.71,
+Banana,Banana,01.1.6.1.1.01,2025,6,Combined,107.67,
+Banana,Banana,01.1.6.1.1.01,2025,5,Rural,108.01,
+Banana,Banana,01.1.6.1.1.01,2025,5,Urban,105.84,
+Banana,Banana,01.1.6.1.1.01,2025,5,Combined,107.17,
+Banana,Banana,01.1.6.1.1.01,2025,4,Rural,107.27,
+Banana,Banana,01.1.6.1.1.01,2025,4,Urban,106.6,
+Banana,Banana,01.1.6.1.1.01,2025,4,Combined,107.01,
+Banana,Banana,01.1.6.1.1.01,2025,3,Rural,106.6,
+Banana,Banana,01.1.6.1.1.01,2025,3,Urban,107.24,
+Banana,Banana,01.1.6.1.1.01,2025,3,Combined,106.85,
+Banana,Banana,01.1.6.1.1.01,2025,2,Rural,101.89,
+Banana,Banana,01.1.6.1.1.01,2025,2,Urban,104.34,
+Banana,Banana,01.1.6.1.1.01,2025,2,Combined,102.83,
+Banana,Banana,01.1.6.1.1.01,2025,1,Rural,97.48,
+Banana,Banana,01.1.6.1.1.01,2025,1,Urban,101.0,
+Banana,Banana,01.1.6.1.1.01,2025,1,Combined,98.84,
+Banana,Banana,01.1.6.1.1.01,2026,11,Rural,110.39,13.67
+Banana,Banana,01.1.6.1.1.01,2026,11,Urban,112.32,13.07
+Banana,Banana,01.1.6.1.1.01,2026,11,Combined,111.14,13.44
+Banana,Banana,01.1.6.1.1.01,2026,10,Rural,110.77,11.08
+Banana,Banana,01.1.6.1.1.01,2026,10,Urban,112.44,10.84
+Banana,Banana,01.1.6.1.1.01,2026,10,Combined,111.41,10.99
+Banana,Banana,01.1.6.1.1.01,2026,9,Rural,111.59,8.1
+Banana,Banana,01.1.6.1.1.01,2026,9,Urban,111.87,6.56
+Banana,Banana,01.1.6.1.1.01,2026,9,Combined,111.7,7.5
+Banana,Banana,01.1.6.1.1.01,2026,8,Rural,115.67,7.22
+Banana,Banana,01.1.6.1.1.01,2026,8,Urban,113.09,4.44
+Banana,Banana,01.1.6.1.1.01,2026,8,Combined,114.68,6.15
+Banana,Banana,01.1.6.1.1.01,2026,7,Rural,114.81,5.55
+Banana,Banana,01.1.6.1.1.01,2026,7,Urban,112.13,3.88
+Banana,Banana,01.1.6.1.1.01,2026,7,Combined,113.78,4.91
+Banana,Banana,01.1.6.1.1.01,2026,6,Rural,112.65,4.04
+Banana,Banana,01.1.6.1.1.01,2026,6,Urban,109.22,2.35
+Banana,Banana,01.1.6.1.1.01,2026,6,Combined,111.33,3.4
+Banana,Banana,01.1.6.1.1.01,2026,5,Rural,108.97,0.89
+Banana,Banana,01.1.6.1.1.01,2026,5,Urban,105.41,-0.41
+Banana,Banana,01.1.6.1.1.01,2026,5,Combined,107.6,0.4
+Banana,Banana,01.1.6.1.1.01,2026,4,Rural,105.99,-1.19
+Banana,Banana,01.1.6.1.1.01,2026,4,Urban,102.24,-4.09
+Banana,Banana,01.1.6.1.1.01,2026,4,Combined,104.55,-2.3
+Banana,Banana,01.1.6.1.1.01,2026,3,Rural,106.38,-0.21
+Banana,Banana,01.1.6.1.1.01,2026,3,Urban,104.28,-2.76
+Banana,Banana,01.1.6.1.1.01,2026,3,Combined,105.57,-1.19
+Banana,Banana,01.1.6.1.1.01,2026,2,Rural,102.68,0.77
+Banana,Banana,01.1.6.1.1.01,2026,2,Urban,102.86,-1.42
+Banana,Banana,01.1.6.1.1.01,2026,2,Combined,102.75,-0.08
+Banana,Banana,01.1.6.1.1.01,2026,1,Rural,96.73,-0.77
+Banana,Banana,01.1.6.1.1.01,2026,1,Urban,99.01,-1.97
+Banana,Banana,01.1.6.1.1.01,2026,1,Combined,97.61,-1.24
+Apple,Apple,01.1.6.3.1.01,2025,12,Rural,87.3,
+Apple,Apple,01.1.6.3.1.01,2025,12,Urban,91.53,
+Apple,Apple,01.1.6.3.1.01,2025,12,Combined,89.17,
+Apple,Apple,01.1.6.3.1.01,2025,11,Rural,88.37,
+Apple,Apple,01.1.6.3.1.01,2025,11,Urban,91.49,
+Apple,Apple,01.1.6.3.1.01,2025,11,Combined,89.75,
+Apple,Apple,01.1.6.3.1.01,2025,10,Rural,90.54,
+Apple,Apple,01.1.6.3.1.01,2025,10,Urban,93.52,
+Apple,Apple,01.1.6.3.1.01,2025,10,Combined,91.86,
+Apple,Apple,01.1.6.3.1.01,2025,9,Rural,101.41,
+Apple,Apple,01.1.6.3.1.01,2025,9,Urban,102.0,
+Apple,Apple,01.1.6.3.1.01,2025,9,Combined,101.67,
+Apple,Apple,01.1.6.3.1.01,2025,8,Rural,117.94,
+Apple,Apple,01.1.6.3.1.01,2025,8,Urban,114.82,
+Apple,Apple,01.1.6.3.1.01,2025,8,Combined,116.57,
+Apple,Apple,01.1.6.3.1.01,2025,7,Rural,145.41,
+Apple,Apple,01.1.6.3.1.01,2025,7,Urban,132.39,
+Apple,Apple,01.1.6.3.1.01,2025,7,Combined,139.66,
+Apple,Apple,01.1.6.3.1.01,2025,6,Rural,141.9,
+Apple,Apple,01.1.6.3.1.01,2025,6,Urban,129.74,
+Apple,Apple,01.1.6.3.1.01,2025,6,Combined,136.53,
+Apple,Apple,01.1.6.3.1.01,2025,5,Rural,134.24,
+Apple,Apple,01.1.6.3.1.01,2025,5,Urban,123.95,
+Apple,Apple,01.1.6.3.1.01,2025,5,Combined,129.7,
+Apple,Apple,01.1.6.3.1.01,2025,4,Rural,124.92,
+Apple,Apple,01.1.6.3.1.01,2025,4,Urban,117.26,
+Apple,Apple,01.1.6.3.1.01,2025,4,Combined,121.54,
+Apple,Apple,01.1.6.3.1.01,2025,3,Rural,113.69,
+Apple,Apple,01.1.6.3.1.01,2025,3,Urban,109.61,
+Apple,Apple,01.1.6.3.1.01,2025,3,Combined,111.89,
+Apple,Apple,01.1.6.3.1.01,2025,2,Rural,102.97,
+Apple,Apple,01.1.6.3.1.01,2025,2,Urban,102.94,
+Apple,Apple,01.1.6.3.1.01,2025,2,Combined,102.96,
+Apple,Apple,01.1.6.3.1.01,2025,1,Rural,95.28,
+Apple,Apple,01.1.6.3.1.01,2025,1,Urban,96.33,
+Apple,Apple,01.1.6.3.1.01,2025,1,Combined,95.74,
+Apple,Apple,01.1.6.3.1.01,2026,11,Rural,103.13,16.71
+Apple,Apple,01.1.6.3.1.01,2026,11,Urban,106.5,16.4
+Apple,Apple,01.1.6.3.1.01,2026,11,Combined,104.62,16.57
+Apple,Apple,01.1.6.3.1.01,2026,10,Rural,107.56,18.8
+Apple,Apple,01.1.6.3.1.01,2026,10,Urban,109.97,17.59
+Apple,Apple,01.1.6.3.1.01,2026,10,Combined,108.63,18.26
+Apple,Apple,01.1.6.3.1.01,2026,9,Rural,120.25,18.58
+Apple,Apple,01.1.6.3.1.01,2026,9,Urban,119.91,17.55
+Apple,Apple,01.1.6.3.1.01,2026,9,Combined,120.1,18.13
+Apple,Apple,01.1.6.3.1.01,2026,8,Rural,139.26,18.08
+Apple,Apple,01.1.6.3.1.01,2026,8,Urban,132.17,15.11
+Apple,Apple,01.1.6.3.1.01,2026,8,Combined,136.13,16.78
+Apple,Apple,01.1.6.3.1.01,2026,7,Rural,150.12,3.24
+Apple,Apple,01.1.6.3.1.01,2026,7,Urban,137.73,4.03
+Apple,Apple,01.1.6.3.1.01,2026,7,Combined,144.64,3.57
+Apple,Apple,01.1.6.3.1.01,2026,6,Rural,141.4,-0.35
+Apple,Apple,01.1.6.3.1.01,2026,6,Urban,131.19,1.11
+Apple,Apple,01.1.6.3.1.01,2026,6,Combined,136.89,0.26
+Apple,Apple,01.1.6.3.1.01,2026,5,Rural,132.68,-1.17
+Apple,Apple,01.1.6.3.1.01,2026,5,Urban,126.09,1.72
+Apple,Apple,01.1.6.3.1.01,2026,5,Combined,129.77,0.05
+Apple,Apple,01.1.6.3.1.01,2026,4,Rural,124.93,0.01
+Apple,Apple,01.1.6.3.1.01,2026,4,Urban,119.65,2.04
+Apple,Apple,01.1.6.3.1.01,2026,4,Combined,122.6,0.87
+Apple,Apple,01.1.6.3.1.01,2026,3,Rural,115.31,1.43
+Apple,Apple,01.1.6.3.1.01,2026,3,Urban,112.76,2.88
+Apple,Apple,01.1.6.3.1.01,2026,3,Combined,114.19,2.06
+Apple,Apple,01.1.6.3.1.01,2026,2,Rural,104.65,1.64
+Apple,Apple,01.1.6.3.1.01,2026,2,Urban,104.87,1.87
+Apple,Apple,01.1.6.3.1.01,2026,2,Combined,104.75,1.74
+Apple,Apple,01.1.6.3.1.01,2026,1,Rural,93.44,-1.93
+Apple,Apple,01.1.6.3.1.01,2026,1,Urban,96.81,0.5
+Apple,Apple,01.1.6.3.1.01,2026,1,Combined,94.93,-0.85
+Sugar,Sugar,01.1.8.1.1.01,2025,12,Rural,105.38,
+Sugar,Sugar,01.1.8.1.1.01,2025,12,Urban,105.11,
+Sugar,Sugar,01.1.8.1.1.01,2025,12,Combined,105.29,
+Sugar,Sugar,01.1.8.1.1.01,2025,11,Rural,105.55,
+Sugar,Sugar,01.1.8.1.1.01,2025,11,Urban,105.1,
+Sugar,Sugar,01.1.8.1.1.01,2025,11,Combined,105.41,
+Sugar,Sugar,01.1.8.1.1.01,2025,10,Rural,105.48,
+Sugar,Sugar,01.1.8.1.1.01,2025,10,Urban,105.09,
+Sugar,Sugar,01.1.8.1.1.01,2025,10,Combined,105.36,
+Sugar,Sugar,01.1.8.1.1.01,2025,9,Rural,105.06,
+Sugar,Sugar,01.1.8.1.1.01,2025,9,Urban,104.76,
+Sugar,Sugar,01.1.8.1.1.01,2025,9,Combined,104.97,
+Sugar,Sugar,01.1.8.1.1.01,2025,8,Rural,104.7,
+Sugar,Sugar,01.1.8.1.1.01,2025,8,Urban,104.6,
+Sugar,Sugar,01.1.8.1.1.01,2025,8,Combined,104.67,
+Sugar,Sugar,01.1.8.1.1.01,2025,7,Rural,104.15,
+Sugar,Sugar,01.1.8.1.1.01,2025,7,Urban,103.98,
+Sugar,Sugar,01.1.8.1.1.01,2025,7,Combined,104.1,
+Sugar,Sugar,01.1.8.1.1.01,2025,6,Rural,104.16,
+Sugar,Sugar,01.1.8.1.1.01,2025,6,Urban,103.85,
+Sugar,Sugar,01.1.8.1.1.01,2025,6,Combined,104.06,
+Sugar,Sugar,01.1.8.1.1.01,2025,5,Rural,104.07,
+Sugar,Sugar,01.1.8.1.1.01,2025,5,Urban,103.81,
+Sugar,Sugar,01.1.8.1.1.01,2025,5,Combined,103.99,
+Sugar,Sugar,01.1.8.1.1.01,2025,4,Rural,103.82,
+Sugar,Sugar,01.1.8.1.1.01,2025,4,Urban,103.44,
+Sugar,Sugar,01.1.8.1.1.01,2025,4,Combined,103.7,
+Sugar,Sugar,01.1.8.1.1.01,2025,3,Rural,103.24,
+Sugar,Sugar,01.1.8.1.1.01,2025,3,Urban,102.9,
+Sugar,Sugar,01.1.8.1.1.01,2025,3,Combined,103.14,
+Sugar,Sugar,01.1.8.1.1.01,2025,2,Rural,101.94,
+Sugar,Sugar,01.1.8.1.1.01,2025,2,Urban,101.91,
+Sugar,Sugar,01.1.8.1.1.01,2025,2,Combined,101.93,
+Sugar,Sugar,01.1.8.1.1.01,2025,1,Rural,100.51,
+Sugar,Sugar,01.1.8.1.1.01,2025,1,Urban,100.27,
+Sugar,Sugar,01.1.8.1.1.01,2025,1,Combined,100.43,
+Sugar,Sugar,01.1.8.1.1.01,2026,11,Rural,140.55,33.16
+Sugar,Sugar,01.1.8.1.1.01,2026,11,Urban,138.21,31.5
+Sugar,Sugar,01.1.8.1.1.01,2026,11,Combined,139.82,32.64
+Sugar,Sugar,01.1.8.1.1.01,2026,10,Rural,134.03,27.06
+Sugar,Sugar,01.1.8.1.1.01,2026,10,Urban,133.13,26.68
+Sugar,Sugar,01.1.8.1.1.01,2026,10,Combined,133.75,26.95
+Sugar,Sugar,01.1.8.1.1.01,2026,9,Rural,136.51,29.94
+Sugar,Sugar,01.1.8.1.1.01,2026,9,Urban,135.64,29.47
+Sugar,Sugar,01.1.8.1.1.01,2026,9,Combined,136.24,29.79
+Sugar,Sugar,01.1.8.1.1.01,2026,8,Rural,130.78,24.91
+Sugar,Sugar,01.1.8.1.1.01,2026,8,Urban,128.49,22.84
+Sugar,Sugar,01.1.8.1.1.01,2026,8,Combined,130.07,24.27
+Sugar,Sugar,01.1.8.1.1.01,2026,7,Rural,109.44,5.09
+Sugar,Sugar,01.1.8.1.1.01,2026,7,Urban,108.73,4.57
+Sugar,Sugar,01.1.8.1.1.01,2026,7,Combined,109.22,4.92
+Sugar,Sugar,01.1.8.1.1.01,2026,6,Rural,106.41,2.16
+Sugar,Sugar,01.1.8.1.1.01,2026,6,Urban,106.13,2.19
+Sugar,Sugar,01.1.8.1.1.01,2026,6,Combined,106.32,2.17
+Sugar,Sugar,01.1.8.1.1.01,2026,5,Rural,105.75,1.62
+Sugar,Sugar,01.1.8.1.1.01,2026,5,Urban,105.46,1.59
+Sugar,Sugar,01.1.8.1.1.01,2026,5,Combined,105.66,1.61
+Sugar,Sugar,01.1.8.1.1.01,2026,4,Rural,105.32,1.44
+Sugar,Sugar,01.1.8.1.1.01,2026,4,Urban,104.94,1.45
+Sugar,Sugar,01.1.8.1.1.01,2026,4,Combined,105.2,1.44
+Sugar,Sugar,01.1.8.1.1.01,2026,3,Rural,105.24,1.94
+Sugar,Sugar,01.1.8.1.1.01,2026,3,Urban,104.81,1.86
+Sugar,Sugar,01.1.8.1.1.01,2026,3,Combined,105.11,1.91
+Sugar,Sugar,01.1.8.1.1.01,2026,2,Rural,105.15,3.14
+Sugar,Sugar,01.1.8.1.1.01,2026,2,Urban,104.65,2.69
+Sugar,Sugar,01.1.8.1.1.01,2026,2,Combined,104.99,3.0
+Sugar,Sugar,01.1.8.1.1.01,2026,1,Rural,105.2,4.67
+Sugar,Sugar,01.1.8.1.1.01,2026,1,Urban,104.77,4.49
+Sugar,Sugar,01.1.8.1.1.01,2026,1,Combined,105.06,4.61

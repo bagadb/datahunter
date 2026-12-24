@@ -1,0 +1,54 @@
+PASS csv counts == run_summary signal_counts  [{'WARNING': 0, 'WATCH': 8, 'EASING': 12, 'INSUFFICIENT DATA': 1}]
+PASS run_summary 'signals' list matches csv
+PASS EASING base-effect count == EASING & mom>0  [2]
+PASS PDF caption count line
+PASS PDF section headers carry the same counts
+PASS PDF group-size line sums to total
+PASS PDF table footnote counts
+PASS PDF table row counts per signal match  [table rows W0 Wt8 E12 (base 2) none1 total21]
+PASS PDF KPI tile text present (month-to-date banner + counts)
+PASS every table row's MoM and score equal the CSV  [[]]
+PASS PDF has charts and expected pages  [9 pages]
+PASS PDF embeds 2 chart images
+PASS PDF text: no 'nan'/'None' artifacts
+PASS PDF: no High/Medium/Low confidence tiers shown; 'guaranteed' only appears negated
+PASS MoM, YoY and state counts recomputed from raw state rows match  [[]]
+PASS CPI YoY per row equals the raw MoSPI pull  [[]]
+PASS unscorable rows have NaN score (nothing imputed)  [['Wheat atta']]
+PASS rows with missing inputs have no trailing/speed metrics invented (Wheat atta)
+PASS history store holds closed months only (no month-to-date)  [max stored=202611 < 202612]
+PASS stored closed months equal this run's live pull  [147 rows compared]
+PASS pressure_score == weight*(0.5*mom+0.5*accel)  [max abs diff 0.0000]
+PASS easing_but_rising fires exactly on EASING & MoM>0  [['Garlic', 'Mustard oil']]
+PASS watch_but_falling fires exactly on WATCH & MoM<0  [['Tur/Arhar (whole)', 'Apple']]
+PASS every flagged row has a note and sub-label
+PASS signal values unchanged vocabulary (WARNING flip logic safe)
+PASS trailing metrics + speed tags unchanged when data after as_of is truncated or replaced with garbage  [16 as-of/perturbation combos, leaks=[]]
+PASS live trailing window ends at the last PUBLISHED CPI month, not the month-to-date month  [2023-12..2026-11]
+PASS replayed signals reproduce the earlier backtest replay exactly (same code path, no hindsight)  [1974 rows]
+PASS min 24 observations enforced
+PASS OOS validation panel only pairs as_of with the NEXT month's outcome  [panel generated or not required for this run]
+PASS page 1 has a low-coverage caution naming every thin WARNING/WATCH item  [['Chana dal']]
+PASS signal-section lines for thin WARNING/WATCH items carry a THIN COVERAGE tag
+PASS table marks thin WARNING/WATCH rows with a dagger
+PASS no negative-zero artifacts anywhere in the PDF text
+PASS no negative-zero in notes/CSV text fields
+PASS Apple (YoY-driven WATCH) reads as flat/not a price rise and shows 0.0, not -0.0  [WATCH is YoY-driven (YoY acceleration +3.1pp), not a current-month price rise: mandi price is flat this month (0.0% MoM)]
+PASS right chart x-limits leave 20% of data range of clear space beyond the extreme data labels (parameters in chart.py)
+PASS value labels use point-offset padding (>=7pt) on both signs
+PASS early_warning: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)  [{'n_text_text': 0, 'n_text_bar': 0, 'n_ylabel': 0, 'n_title': 0, 'n_outside': 0}]
+PASS score_drivers: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)  [{'n_text_text': 0, 'n_text_bar': 0, 'n_ylabel': 0, 'n_title': 0, 'n_outside': 0}]
+PASS early_warning: >=25px clear gap between the subtitle lines and the plot titles  [29.4]
+PASS score_drivers: >=20px clear gap between subtitle lines and plot  [25.7]
+PASS overlap detector self-test flags a deliberately overlapping figure  [text_text=1 text_bar=3]
+PASS score_drivers.png is opaque RGB (no alpha/soft-mask layer)
+PASS score_drivers: widest label is Tur/Arhar (whole) * and >=30px whitespace sits to its left in the PNG  [leftmost label='Tur/Arhar (whole)', first dark px column=48]
+PASS PDF chart images carry no soft-mask layer
+PASS no '1 states' anywhere; Wheat atta reads '1 state'
+PASS every 'N state(s)' phrase is correctly pluralised  [23 phrases]
+PASS early_warning.png: nothing touches the image edges (no clipping)  [edge min px=255]
+PASS score_drivers.png: nothing touches the image edges (no clipping)  [edge min px=255]
+PASS HTML report has jump nav, search, and freshness section
+PASS HTML report has a forward-looking call table
+PASS HTML uses tabular numerals
+PASS client PDF carries adapted/derived licence footer
