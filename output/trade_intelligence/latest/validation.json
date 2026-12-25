@@ -12,7 +12,7 @@
     {
       "name": "status values are allowed",
       "ok": true,
-      "detail": "['CONGESTED', 'NORMAL', 'n/a']",
+      "detail": "['ELEVATED', 'NORMAL', 'n/a']",
       "severity": "error"
     },
     {
@@ -30,7 +30,7 @@
     {
       "name": "status vocabulary",
       "ok": true,
-      "detail": "['CONGESTED', 'NORMAL', 'n/a']",
+      "detail": "['ELEVATED', 'NORMAL', 'n/a']",
       "severity": "error"
     },
     {
@@ -42,13 +42,13 @@
     {
       "name": "pulse index within 0-100",
       "ok": true,
-      "detail": "40.80642159721103",
+      "detail": "52.25",
       "severity": "error"
     },
     {
       "name": "port_pulse.csv written",
       "ok": true,
-      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-22/port_pulse.csv",
+      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-25/port_pulse.csv",
       "severity": "error"
     },
     {
@@ -66,25 +66,25 @@
     {
       "name": "Paradip cargo matches archived PDF",
       "ok": true,
-      "detail": "pdf=400414 table=400414.0",
+      "detail": "pdf=646285 table=646285.0",
       "severity": "error"
     },
     {
       "name": "Paradip anchorage matches archived PDF",
       "ok": true,
-      "detail": "pdf=11 table=11.0",
+      "detail": "pdf=6 table=6.0",
       "severity": "error"
     },
     {
       "name": "JNPA cargo matches archived PDF",
       "ok": true,
-      "detail": "pdf=324182.15 table=324182.15",
+      "detail": "pdf=227760.91 table=227760.91",
       "severity": "error"
     },
     {
       "name": "Mangalore anchorage matches archived PDF",
       "ok": true,
-      "detail": "pdf=10 table=10.0",
+      "detail": "pdf=6 table=6.0",
       "severity": "error"
     },
     {
@@ -96,13 +96,13 @@
     {
       "name": "summary pulse matches analysis",
       "ok": true,
-      "detail": "40.8",
+      "detail": "52.2",
       "severity": "error"
     },
     {
       "name": "client PDF exists",
       "ok": true,
-      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-22/trade_intelligence_report.pdf",
+      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-25/trade_intelligence_report.pdf",
       "severity": "error"
     },
     {
@@ -156,7 +156,7 @@
     {
       "name": "daily PDF snapshots archived",
       "ok": true,
-      "detail": "archived=17",
+      "detail": "archived=13",
       "severity": "error"
     }
   ]

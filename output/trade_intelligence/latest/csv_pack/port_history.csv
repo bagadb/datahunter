@@ -1,13 +1,9 @@
 obs_date,cargo_t,cargo_ly_t,month_cum_t,berthed,sailed,anchorage,port,source_url,archive,held_on,day_tonnage
+2026-12-23,646285.0,472103.0,9666883.0,9,7.0,6,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr2412.pdf,paradip_2026-12-24.pdf,2026-12-24,
+2026-12-22,540763.0,609761.0,9020598.0,9,10.0,9,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr2312.pdf,paradip_2026-12-23.pdf,2026-12-23,
 2026-12-21,400414.0,512282.0,8479835.0,9,4.0,11,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr2212.pdf,paradip_2026-12-22.pdf,2026-12-22,
 2026-12-20,365749.0,363965.0,8079421.0,7,8.0,13,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr2112.pdf,paradip_2026-12-21.pdf,2026-12-21,
 2026-12-19,385456.0,327964.0,7713672.0,4,5.0,11,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr2012.pdf,paradip_2026-12-20.pdf,2026-12-20,
 2026-12-18,436279.0,339432.0,7328216.0,6,9.0,14,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr1912.pdf,paradip_2026-12-19.pdf,2026-12-19,
-2026-12-17,391529.0,268238.0,6891937.0,5,3.0,10,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr1812.pdf,paradip_2026-12-18.pdf,2026-12-18,
-2026-12-16,368977.0,456272.0,6500408.0,7,8.0,8,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr1712.pdf,paradip_2026-12-17.pdf,2026-12-17,
-2026-12-15,308894.0,428381.0,6131431.0,9,7.0,6,paradip,https://www.paradipport.gov.in/uploads/2026/12/dtr1612.pdf,paradip_2026-12-16.pdf,2026-12-16,
-2026-12-22,,,,9,,10,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/22-12-2026.pdf,mangalore_2026-12-22.pdf,,
-2026-12-21,106603.0,,,14,,6,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/21-12-2026.pdf,mangalore_2026-12-21.pdf,,106603.0
+2026-12-21,106603.0,,,14,,6,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/21-12-2026_0.pdf,mangalore_2026-12-21.pdf,,106603.0
 2026-12-19,,,,17,,7,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/19-12-2026.pdf,mangalore_2026-12-19.pdf,,
-2026-12-18,,,,13,,4,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/18-12-2026.pdf,mangalore_2026-12-18.pdf,,
-2026-12-16,,,,6,,2,mangalore,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/16-12-2026.pdf,mangalore_2026-12-16.pdf,,
