@@ -8,9 +8,9 @@
   },
   "backtest_span": {
     "first_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_dates": 9,
-    "n_prints": 18,
+    "last_date": "2026-12-26",
+    "n_dates": 10,
+    "n_prints": 17,
     "ports_with_history": [
       "paradip",
       "mangalore",
@@ -20,39 +20,39 @@
     ]
   },
   "overall": {
-    "calls": 8,
-    "correct": 3,
-    "hit_rate_pct": 37.5,
-    "note": "Scored on 8 real next-day queue pairs from 2026-12-14 to 2026-12-22. This is a short window; treat the hit rate as a first check, not a long-run proof."
+    "calls": 7,
+    "correct": 4,
+    "hit_rate_pct": 57.1,
+    "note": "Scored on 7 real next-day queue pairs from 2026-12-14 to 2026-12-26. This is a short window; treat the hit rate as a first check, not a long-run proof."
   },
   "per_port": [
     {
       "port": "paradip",
-      "prints": 8,
+      "prints": 7,
       "first_date": "2026-12-14",
-      "last_date": "2026-12-21",
-      "calls": 5,
+      "last_date": "2026-12-20",
+      "calls": 4,
       "correct": 2,
-      "hit_rate_pct": 40.0,
-      "congested_calls": 4,
+      "hit_rate_pct": 50.0,
+      "congested_calls": 3,
       "congested_correct": 2,
       "easing_calls": 1,
       "easing_correct": 0,
       "mixed_or_unscored": 1,
-      "n_examples": 6
+      "n_examples": 5
     },
     {
       "port": "mangalore",
       "prints": 6,
       "first_date": "2026-12-15",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-26",
       "calls": 3,
-      "correct": 1,
-      "hit_rate_pct": 33.3,
+      "correct": 2,
+      "hit_rate_pct": 66.7,
       "congested_calls": 2,
       "congested_correct": 1,
       "easing_calls": 1,
-      "easing_correct": 0,
+      "easing_correct": 1,
       "mixed_or_unscored": 1,
       "n_examples": 4
     },
@@ -60,7 +60,7 @@
       "port": "jnpa",
       "prints": 2,
       "first_date": "2026-12-21",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-25",
       "calls": 0,
       "correct": 0,
       "hit_rate_pct": null,
@@ -143,6 +143,32 @@
       "verdict": "Right"
     },
     {
+      "port": "mangalore",
+      "decision_date": "2026-12-21",
+      "call": "Likely easing / normal",
+      "leading_signal": "6 ships waiting; queue -1 vs previous print; cargo 106,603 t; 14 ships at berth",
+      "next_date": "2026-12-26",
+      "next_anchorage": 5.0,
+      "today_anchorage": 6.0,
+      "outcome": "Likely easing / normal",
+      "scored": true,
+      "correct": true,
+      "verdict": "Right"
+    },
+    {
+      "port": "paradip",
+      "decision_date": "2026-12-15",
+      "call": "Likely easing / normal",
+      "leading_signal": "6 ships waiting; queue -3 vs previous print; cargo 308,894 t; cargo -29.5% vs previous print; 9 ships at berth",
+      "next_date": "2026-12-16",
+      "next_anchorage": 8.0,
+      "today_anchorage": 6.0,
+      "outcome": "Likely more congested / delays next",
+      "scored": true,
+      "correct": false,
+      "verdict": "Wrong"
+    },
+    {
       "port": "paradip",
       "decision_date": "2026-12-18",
       "call": "Likely more congested / delays next",
@@ -150,19 +176,6 @@
       "next_date": "2026-12-19",
       "next_anchorage": 11.0,
       "today_anchorage": 14.0,
-      "outcome": "Likely easing / normal",
-      "scored": true,
-      "correct": false,
-      "verdict": "Wrong"
-    },
-    {
-      "port": "paradip",
-      "decision_date": "2026-12-20",
-      "call": "Likely more congested / delays next",
-      "leading_signal": "13 ships waiting; queue +2 vs previous print; cargo 365,749 t; cargo -5.1% vs previous print; 7 ships at berth",
-      "next_date": "2026-12-21",
-      "next_anchorage": 11.0,
-      "today_anchorage": 13.0,
       "outcome": "Likely easing / normal",
       "scored": true,
       "correct": false,
@@ -180,44 +193,31 @@
       "scored": true,
       "correct": false,
       "verdict": "Wrong"
-    },
-    {
-      "port": "mangalore",
-      "decision_date": "2026-12-21",
-      "call": "Likely easing / normal",
-      "leading_signal": "6 ships waiting; queue -1 vs previous print; cargo 106,603 t; 14 ships at berth",
-      "next_date": "2026-12-22",
-      "next_anchorage": 10.0,
-      "today_anchorage": 6.0,
-      "outcome": "Likely more congested / delays next",
-      "scored": true,
-      "correct": false,
-      "verdict": "Wrong"
     }
   ],
   "examples": [
     {
       "port": "mangalore",
-      "decision_date": "2026-12-18",
-      "call": "Likely more congested / delays next",
-      "leading_signal": "4 ships waiting; queue +2 vs previous print; 13 ships at berth",
-      "next_date": "2026-12-19",
-      "next_anchorage": 7.0,
-      "today_anchorage": 4.0,
-      "outcome": "Likely more congested / delays next",
+      "decision_date": "2026-12-21",
+      "call": "Likely easing / normal",
+      "leading_signal": "6 ships waiting; queue -1 vs previous print; cargo 106,603 t; 14 ships at berth",
+      "next_date": "2026-12-26",
+      "next_anchorage": 5.0,
+      "today_anchorage": 6.0,
+      "outcome": "Likely easing / normal",
       "scored": true,
       "correct": true,
       "verdict": "Right"
     },
     {
       "port": "mangalore",
-      "decision_date": "2026-12-21",
-      "call": "Likely easing / normal",
-      "leading_signal": "6 ships waiting; queue -1 vs previous print; cargo 106,603 t; 14 ships at berth",
-      "next_date": "2026-12-22",
-      "next_anchorage": 10.0,
-      "today_anchorage": 6.0,
-      "outcome": "Likely more congested / delays next",
+      "decision_date": "2026-12-19",
+      "call": "Likely more congested / delays next",
+      "leading_signal": "7 ships waiting; queue +3 vs previous print; 17 ships at berth",
+      "next_date": "2026-12-21",
+      "next_anchorage": 6.0,
+      "today_anchorage": 7.0,
+      "outcome": "Likely easing / normal",
       "scored": true,
       "correct": false,
       "verdict": "Wrong"
@@ -248,9 +248,9 @@
       {
         "port_id": "jnpa",
         "port": "JNPA",
-        "obs_date": "2026-12-22",
+        "obs_date": "2026-12-25",
         "call": "Watch / mixed",
-        "leading_signal": "cargo 324,182 t; cargo +6.1% vs previous print; 18 ships at berth",
+        "leading_signal": "cargo 388,161 t; cargo +27.1% vs previous print; 17 ships at berth",
         "hit_rate_pct": null,
         "calls_tested": 0,
         "status": "NORMAL"
@@ -258,21 +258,21 @@
       {
         "port_id": "mangalore",
         "port": "New Mangalore",
-        "obs_date": "2026-12-22",
-        "call": "Likely more congested / delays next",
-        "leading_signal": "10 ships waiting; queue +4 vs previous print; 9 ships at berth",
-        "hit_rate_pct": 33.3,
+        "obs_date": "2026-12-26",
+        "call": "Likely easing / normal",
+        "leading_signal": "5 ships waiting; queue -1 vs previous print; 9 ships at berth",
+        "hit_rate_pct": 66.7,
         "calls_tested": 3,
-        "status": "CONGESTED"
+        "status": "ELEVATED"
       },
       {
         "port_id": "paradip",
         "port": "Paradip",
-        "obs_date": "2026-12-21",
-        "call": "Watch / mixed",
-        "leading_signal": "11 ships waiting; queue -2 vs previous print; cargo 400,414 t; cargo +9.5% vs previous print; 9 ships at berth",
-        "hit_rate_pct": 40.0,
-        "calls_tested": 5,
+        "obs_date": "2026-12-20",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "13 ships waiting; queue +2 vs previous print; cargo 365,749 t; cargo -5.1% vs previous print; 7 ships at berth",
+        "hit_rate_pct": 50.0,
+        "calls_tested": 4,
         "status": "CONGESTED"
       }
     ]
