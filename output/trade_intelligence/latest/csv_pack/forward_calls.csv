@@ -1,6 +1,6 @@
 port_id,port,obs_date,call,leading_signal,hit_rate_pct,calls_tested,status
 chennai,Chennai,2026-12-21,Watch / mixed,"cargo 18,420 t; 12 ships at berth",,0,NORMAL
 deendayal,Deendayal,2026-12-21,Watch / mixed,not enough queue data for a directional call,,0,n/a
-jnpa,JNPA,2026-12-22,Watch / mixed,"cargo 324,182 t; cargo +6.1% vs previous print; 18 ships at berth",,0,NORMAL
-mangalore,New Mangalore,2026-12-22,Likely more congested / delays next,10 ships waiting; queue +4 vs previous print; 9 ships at berth,33.3,3,CONGESTED
-paradip,Paradip,2026-12-21,Watch / mixed,"11 ships waiting; queue -2 vs previous print; cargo 400,414 t; cargo +9.5% vs previous print; 9 ships at berth",40.0,5,CONGESTED
+jnpa,JNPA,2026-12-25,Watch / mixed,"cargo 388,161 t; cargo +27.1% vs previous print; 17 ships at berth",,0,NORMAL
+mangalore,New Mangalore,2026-12-26,Likely easing / normal,5 ships waiting; queue -1 vs previous print; 9 ships at berth,66.7,3,ELEVATED
+paradip,Paradip,2026-12-20,Likely more congested / delays next,"13 ships waiting; queue +2 vs previous print; cargo 365,749 t; cargo -5.1% vs previous print; 7 ships at berth",50.0,4,CONGESTED

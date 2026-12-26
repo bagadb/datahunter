@@ -1,0 +1,21 @@
+label,n_same_month,corr_same_month,n_lead_1m,corr_mandi_leads_cpi_1m
+Apple,7,-0.314,6,-0.839
+Banana,7,-0.675,6,-0.98
+Chana (whole),7,0.974,6,0.95
+Chana dal,7,-0.817,6,-0.903
+Dry chillies,7,-0.57,6,-0.998
+Garlic,7,-0.534,6,-0.98
+Ginger (green),7,0.448,6,0.572
+Green chilli,7,0.05,6,0.174
+Groundnut,7,-0.681,6,-0.993
+Masur (whole),7,-0.346,6,0.23
+Moong (whole),7,-0.789,6,-0.935
+Mustard oil,7,-0.692,6,-0.285
+Onion,7,0.996,6,0.922
+Potato,7,0.69,6,0.783
+Rice,7,-0.749,6,-0.981
+Sugar,7,-0.486,6,-0.91
+Tomato,7,0.976,6,0.728
+Tur/Arhar (whole),7,0.728,6,0.957
+Urad (whole),7,-0.623,6,-0.998
+Wheat,7,-0.796,6,-0.966
