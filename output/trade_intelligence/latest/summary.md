@@ -1,16 +1,16 @@
-# India Port & Trade Pulse — 2026-12-22
+# India Port & Trade Pulse — 2026-12-27
 
-Pulse index: 40.8. Ports scored: 4 of 5. 2 CONGESTED, 0 ELEVATED, 2 NORMAL, 1 n/a.
+Pulse index: 43.1. Ports scored: 4 of 5. 1 CONGESTED, 1 ELEVATED, 2 NORMAL, 1 n/a.
 
-**New Mangalore set to face more congestion soon**
+**Paradip may tighten, New Mangalore set to ease**
 
-Consumers may see slight delays in receiving goods from the west coast. Shipping lines will need to adjust schedules as queues grow at New Mangalore. Other ports remain stable for now.
+Consumers may see slight delays in goods arriving from the east. Shippers at Paradip could face longer wait times. New Mangalore’s easing should speed up loading for exporters.
 
 | Port | Date | Status | Cargo t | vs baseline | Anchorage | Berthed | Occupancy |
 |---|---|---|---:|---:|---:|---:|---:|
-| Paradip | 2026-12-21 | CONGESTED | 400,414 | +6.5% | 11 | 9 | 56.2% |
-| JNPA | 2026-12-22 | NORMAL | 324,182 | n/a% | n/a | 18 | 62.2% |
-| New Mangalore | 2026-12-22 | CONGESTED | n/a | n/a% | 10 | 9 | 56.2% |
+| Paradip | 2026-12-20 | CONGESTED | 365,749 | n/a% | 13 | 7 | 43.8% |
+| JNPA | 2026-12-27 | NORMAL | 214,776 | n/a% | n/a | 18 | 67.0% |
+| New Mangalore | 2026-12-21 | ELEVATED | 106,603 | n/a% | 6 | 14 | 87.5% |
 | Chennai | 2026-12-21 | NORMAL | 18,420 | n/a% | n/a | 12 | 60.0% |
 | Deendayal | 2026-12-21 | n/a | n/a | n/a% | n/a | n/a | n/a% |
 
@@ -22,6 +22,6 @@ Consumers may see slight delays in receiving goods from the west coast. Shipping
 
 ## Insights
 
-Consumers may see slight delays in receiving goods from the west coast. Shipping lines will need to adjust schedules as queues grow at New Mangalore. Other ports remain stable for now. Ports where the waiting ship queue grew and at least four ships wait are likely to see more congestion, while a shrinking queue with fewer than eight ships suggests easing. Other cases remain mixed. Shippers should watch New Mangalore for possible delays, while Chennai, JNPA and Paradip are stable for now. Industries relying on cargo volumes may see modest growth, and households can expect no major supply shocks. From 2026-12-14 to 2026-12-22 we scored 3 right of 8 calls, a hit rate of 37.5% on eight real next‑day queue pairs. We called Mangalore on 2026-12-18 likely more congested and the next queue moved that way, which was right. We called Mangalore on 2026-12-21 likely easing but the next queue did not follow, which was a miss. The window is very short, covering only eight observations, so the hit rate is a preliminary check rather than a long‑run proof.
+Consumers may see slight delays in goods arriving from the east. Shippers at Paradip could face longer wait times. New Mangalore’s easing should speed up loading for exporters. The queue length and berth usage show whether ships are waiting longer or shorter, and cargo volumes indicate how busy each port is. Shippers should watch ports where queues are growing, like Paradip, as delays may raise freight costs. Ports with shrinking queues, such as New Mangalore, suggest smoother flows and stable pricing. Overall, mixed signals at Chennai, JNPA and Deendayal mean carriers should stay flexible, while households may see modest price changes depending on how quickly goods move through these hubs. From 2026-12-14 to 2026-12-27 we got 3 right of 6 calls (50.0%). We correctly predicted congestion in Mangalore on 2026-12-18, but missed the prediction for Mangalore on 2026-12-19. The record covers only six next‑day queue pairs over a two‑week period, so the hit rate is a preliminary check, not a long‑run proof.
 
 Missing ports and metrics are n/a. Figures adapted/derived; not official statistics; no endorsement.
