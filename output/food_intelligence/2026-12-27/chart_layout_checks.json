@@ -1,0 +1,32 @@
+[
+ {
+  "chart": "early_warning",
+  "text_text_overlaps": [],
+  "text_bar_overlaps": [],
+  "ylabel_vs_plot_overlaps": [],
+  "title_collisions": [],
+  "outside_figure": [],
+  "gap_px_between_last_subtitle_and_plot_titles": 29.4,
+  "leftmost_ylabel": "Tur/Arhar (whole)",
+  "n_text_text": 0,
+  "n_text_bar": 0,
+  "n_ylabel": 0,
+  "n_title": 0,
+  "n_outside": 0
+ },
+ {
+  "chart": "score_drivers",
+  "text_text_overlaps": [],
+  "text_bar_overlaps": [],
+  "ylabel_vs_plot_overlaps": [],
+  "title_collisions": [],
+  "outside_figure": [],
+  "gap_px_between_last_subtitle_and_plot_titles": 25.7,
+  "leftmost_ylabel": "Tur/Arhar (whole)",
+  "n_text_text": 0,
+  "n_text_bar": 0,
+  "n_ylabel": 0,
+  "n_title": 0,
+  "n_outside": 0
+ }
+]
