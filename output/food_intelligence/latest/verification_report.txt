@@ -20,7 +20,7 @@ PASS history store holds closed months only (no month-to-date)  [max stored=2026
 PASS stored closed months equal this run's live pull  [147 rows compared]
 PASS pressure_score == weight*(0.5*mom+0.5*accel)  [max abs diff 0.0000]
 PASS easing_but_rising fires exactly on EASING & MoM>0  [['Garlic', 'Mustard oil']]
-PASS watch_but_falling fires exactly on WATCH & MoM<0  [['Tur/Arhar (whole)', 'Apple']]
+PASS watch_but_falling fires exactly on WATCH & MoM<0  [['Potato', 'Tur/Arhar (whole)', 'Apple']]
 PASS every flagged row has a note and sub-label
 PASS signal values unchanged vocabulary (WARNING flip logic safe)
 PASS trailing metrics + speed tags unchanged when data after as_of is truncated or replaced with garbage  [16 as-of/perturbation combos, leaks=[]]
