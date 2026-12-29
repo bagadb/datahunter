@@ -162,7 +162,7 @@
     {
       "name": "watch_but_falling fires exactly on WATCH & MoM<0",
       "ok": true,
-      "detail": "['Tur/Arhar (whole)', 'Apple']",
+      "detail": "['Potato', 'Tur/Arhar (whole)', 'Apple']",
       "severity": "error"
     },
     {
