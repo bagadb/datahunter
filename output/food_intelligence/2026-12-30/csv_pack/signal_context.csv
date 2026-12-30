@@ -1,0 +1,5 @@
+group,n_signals,n_k0,pct_cpi_up_k0,median_cpi_mom_k0,n_k1,pct_cpi_up_k1,median_cpi_mom_k1
+EASING (MoM<=0),708,659,45.83,-0.15,654,44.95,-0.2
+"EASING (base effect, MoM>0)",195,187,71.66,0.59,178,67.98,0.56
+WARNING,305,287,85.37,3.55,291,80.41,2.8
+WATCH,672,641,63.65,0.42,633,67.46,0.47
