@@ -1,0 +1,915 @@
+{
+  "pulse_index": 44.7,
+  "total_cargo_t": 362835.1,
+  "counts": {
+    "CONGESTED": 0,
+    "ELEVATED": 2,
+    "NORMAL": 1,
+    "n/a": 2,
+    "ports": 5,
+    "scored": 3
+  },
+  "ports": [
+    {
+      "port_id": "paradip",
+      "port": "Paradip",
+      "locode": "INPRT",
+      "obs_date": null,
+      "cargo_t": null,
+      "cargo_baseline_t": null,
+      "cargo_vs_baseline_pct": null,
+      "cargo_ly_t": null,
+      "cargo_vs_ly_pct": null,
+      "teu": null,
+      "berthed": null,
+      "anchorage": null,
+      "occupancy_pct": null,
+      "berthing_lists": null,
+      "source": null,
+      "status": "n/a"
+    },
+    {
+      "port_id": "jnpa",
+      "port": "JNPA",
+      "locode": "INNSA",
+      "obs_date": "2026-12-31",
+      "cargo_t": 344415.07,
+      "cargo_baseline_t": null,
+      "cargo_vs_baseline_pct": null,
+      "cargo_ly_t": null,
+      "cargo_vs_ly_pct": null,
+      "teu": 26400.0,
+      "berthed": 14.0,
+      "anchorage": null,
+      "occupancy_pct": 75.54,
+      "berthing_lists": null,
+      "source": "https://www.jnport.gov.in/uploads/content_manager/Daily_Status_20261231122238.pdf",
+      "status": "ELEVATED"
+    },
+    {
+      "port_id": "mangalore",
+      "port": "New Mangalore",
+      "locode": "INNML",
+      "obs_date": "2026-12-31",
+      "cargo_t": null,
+      "cargo_baseline_t": null,
+      "cargo_vs_baseline_pct": null,
+      "cargo_ly_t": null,
+      "cargo_vs_ly_pct": null,
+      "teu": null,
+      "berthed": 12.0,
+      "anchorage": 7.0,
+      "occupancy_pct": 75.0,
+      "berthing_lists": null,
+      "source": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/31-12-2026.pdf",
+      "status": "ELEVATED"
+    },
+    {
+      "port_id": "chennai",
+      "port": "Chennai",
+      "locode": "INMAA",
+      "obs_date": "2026-12-21",
+      "cargo_t": 18420.0,
+      "cargo_baseline_t": null,
+      "cargo_vs_baseline_pct": null,
+      "cargo_ly_t": null,
+      "cargo_vs_ly_pct": null,
+      "teu": null,
+      "berthed": 12.0,
+      "anchorage": null,
+      "occupancy_pct": 60.0,
+      "berthing_lists": null,
+      "source": "https://www.chennaiport.gov.in/api/static/default/vessel_report/pos.pdf",
+      "status": "NORMAL"
+    },
+    {
+      "port_id": "deendayal",
+      "port": "Deendayal",
+      "locode": "INIXY",
+      "obs_date": "2026-12-21",
+      "cargo_t": null,
+      "cargo_baseline_t": null,
+      "cargo_vs_baseline_pct": null,
+      "cargo_ly_t": null,
+      "cargo_vs_ly_pct": null,
+      "teu": null,
+      "berthed": null,
+      "anchorage": null,
+      "occupancy_pct": null,
+      "berthing_lists": 5.0,
+      "source": "https://www.deendayalport.gov.in/api/berthing-status-page?populate=*",
+      "status": "n/a"
+    }
+  ],
+  "context": {
+    "coal_month": "2026-11",
+    "steel_month": "2026-11",
+    "grid_file": "NLDC_PSP_2026-12-20.pdf"
+  },
+  "history": [
+    {
+      "obs_date": "2026-12-31",
+      "cargo_t": null,
+      "berthed": 12,
+      "anchorage": 7,
+      "day_tonnage": null,
+      "port": "mangalore",
+      "source_url": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/31-12-2026.pdf",
+      "archive": "mangalore_2026-12-31.pdf"
+    },
+    {
+      "obs_date": "2026-12-30",
+      "cargo_t": null,
+      "berthed": 12,
+      "anchorage": 7,
+      "day_tonnage": null,
+      "port": "mangalore",
+      "source_url": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/30-12-2026.pdf",
+      "archive": "mangalore_2026-12-30.pdf"
+    },
+    {
+      "obs_date": "2026-12-29",
+      "cargo_t": null,
+      "berthed": 8,
+      "anchorage": 6,
+      "day_tonnage": null,
+      "port": "mangalore",
+      "source_url": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/29-12-2026.pdf",
+      "archive": "mangalore_2026-12-29.pdf"
+    },
+    {
+      "obs_date": "2026-12-28",
+      "cargo_t": null,
+      "berthed": 5,
+      "anchorage": 7,
+      "day_tonnage": null,
+      "port": "mangalore",
+      "source_url": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/28-12-2026.pdf",
+      "archive": "mangalore_2026-12-28.pdf"
+    }
+  ],
+  "history_store": {
+    "seeded": true,
+    "history_baseline": "real_port_daily_baseline",
+    "baseline_dir": "/home/runner/work/datahunter/datahunter/baselines/trade_intelligence",
+    "rows_after_seed": 15,
+    "dates_after_seed": 8,
+    "live_overlay": true,
+    "live_rows": 7,
+    "rows_after_overlay": 20,
+    "dates_after_overlay": 12,
+    "first_obs_date": "2026-12-14",
+    "last_obs_date": "2026-12-31"
+  },
+  "backtest": {
+    "ok": true,
+    "rule": {
+      "name": "Queue-momentum rule",
+      "plain": "If a port's waiting-ship queue grew since the previous print and at least 4 ships are waiting, the call is likely more congested next. If the queue shrank and fewer than 8 ships are waiting, the call is likely easing. Otherwise the call is watch / mixed.",
+      "outcome": "The next available print's anchorage queue: longer means more congested, shorter means easing.",
+      "no_look_ahead": "Each past call uses only that day's queue and the previous print. The next day is the outcome."
+    },
+    "backtest_span": {
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-31",
+      "n_dates": 12,
+      "n_prints": 20,
+      "ports_with_history": [
+        "paradip",
+        "mangalore",
+        "jnpa",
+        "chennai",
+        "deendayal"
+      ]
+    },
+    "overall": {
+      "calls": 9,
+      "correct": 3,
+      "hit_rate_pct": 33.3,
+      "note": "Scored on 9 real next-day queue pairs from 2026-12-14 to 2026-12-31. This is a short window; treat the hit rate as a first check, not a long-run proof."
+    },
+    "per_port": [
+      {
+        "port": "paradip",
+        "prints": 7,
+        "first_date": "2026-12-14",
+        "last_date": "2026-12-20",
+        "calls": 4,
+        "correct": 2,
+        "hit_rate_pct": 50.0,
+        "congested_calls": 3,
+        "congested_correct": 2,
+        "easing_calls": 1,
+        "easing_correct": 0,
+        "mixed_or_unscored": 1,
+        "n_examples": 5
+      },
+      {
+        "port": "mangalore",
+        "prints": 9,
+        "first_date": "2026-12-15",
+        "last_date": "2026-12-31",
+        "calls": 5,
+        "correct": 1,
+        "hit_rate_pct": 20.0,
+        "congested_calls": 3,
+        "congested_correct": 1,
+        "easing_calls": 2,
+        "easing_correct": 0,
+        "mixed_or_unscored": 2,
+        "n_examples": 7
+      },
+      {
+        "port": "jnpa",
+        "prints": 2,
+        "first_date": "2026-12-21",
+        "last_date": "2026-12-31",
+        "calls": 0,
+        "correct": 0,
+        "hit_rate_pct": null,
+        "congested_calls": 0,
+        "congested_correct": 0,
+        "easing_calls": 0,
+        "easing_correct": 0,
+        "mixed_or_unscored": 0,
+        "n_examples": 0
+      },
+      {
+        "port": "chennai",
+        "prints": 1,
+        "first_date": "2026-12-21",
+        "last_date": "2026-12-21",
+        "calls": 0,
+        "correct": 0,
+        "hit_rate_pct": null,
+        "congested_calls": 0,
+        "congested_correct": 0,
+        "easing_calls": 0,
+        "easing_correct": 0,
+        "mixed_or_unscored": 0,
+        "n_examples": 0
+      },
+      {
+        "port": "deendayal",
+        "prints": 1,
+        "first_date": "2026-12-21",
+        "last_date": "2026-12-21",
+        "calls": 0,
+        "correct": 0,
+        "hit_rate_pct": null,
+        "congested_calls": 0,
+        "congested_correct": 0,
+        "easing_calls": 0,
+        "easing_correct": 0,
+        "mixed_or_unscored": 0,
+        "n_examples": 0
+      }
+    ],
+    "hits_and_misses": [
+      {
+        "port": "paradip",
+        "decision_date": "2026-12-16",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "8 ships waiting; queue +2 vs previous print; cargo 368,977 t; cargo +19.5% vs previous print; 7 ships at berth",
+        "next_date": "2026-12-17",
+        "next_anchorage": 10.0,
+        "today_anchorage": 8.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": true,
+        "verdict": "Right"
+      },
+      {
+        "port": "paradip",
+        "decision_date": "2026-12-17",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "10 ships waiting; queue +2 vs previous print; cargo 391,529 t; cargo +6.1% vs previous print; 5 ships at berth",
+        "next_date": "2026-12-18",
+        "next_anchorage": 14.0,
+        "today_anchorage": 10.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": true,
+        "verdict": "Right"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-18",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "4 ships waiting; queue +2 vs previous print; 13 ships at berth",
+        "next_date": "2026-12-19",
+        "next_anchorage": 7.0,
+        "today_anchorage": 4.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": true,
+        "verdict": "Right"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-19",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "7 ships waiting; queue +3 vs previous print; 17 ships at berth",
+        "next_date": "2026-12-21",
+        "next_anchorage": 6.0,
+        "today_anchorage": 7.0,
+        "outcome": "Likely easing / normal",
+        "scored": true,
+        "correct": false,
+        "verdict": "Wrong"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-21",
+        "call": "Likely easing / normal",
+        "leading_signal": "6 ships waiting; queue -1 vs previous print; cargo 106,603 t; 14 ships at berth",
+        "next_date": "2026-12-28",
+        "next_anchorage": 7.0,
+        "today_anchorage": 6.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": false,
+        "verdict": "Wrong"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-28",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "7 ships waiting; queue +1 vs previous print; 5 ships at berth",
+        "next_date": "2026-12-29",
+        "next_anchorage": 6.0,
+        "today_anchorage": 7.0,
+        "outcome": "Likely easing / normal",
+        "scored": true,
+        "correct": false,
+        "verdict": "Wrong"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-29",
+        "call": "Likely easing / normal",
+        "leading_signal": "6 ships waiting; queue -1 vs previous print; 8 ships at berth",
+        "next_date": "2026-12-30",
+        "next_anchorage": 7.0,
+        "today_anchorage": 6.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": false,
+        "verdict": "Wrong"
+      }
+    ],
+    "examples": [
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-18",
+        "call": "Likely more congested / delays next",
+        "leading_signal": "4 ships waiting; queue +2 vs previous print; 13 ships at berth",
+        "next_date": "2026-12-19",
+        "next_anchorage": 7.0,
+        "today_anchorage": 4.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": true,
+        "verdict": "Right"
+      },
+      {
+        "port": "mangalore",
+        "decision_date": "2026-12-29",
+        "call": "Likely easing / normal",
+        "leading_signal": "6 ships waiting; queue -1 vs previous print; 8 ships at berth",
+        "next_date": "2026-12-30",
+        "next_anchorage": 7.0,
+        "today_anchorage": 6.0,
+        "outcome": "Likely more congested / delays next",
+        "scored": true,
+        "correct": false,
+        "verdict": "Wrong"
+      }
+    ],
+    "today": {
+      "calls": [
+        {
+          "port_id": "chennai",
+          "port": "Chennai",
+          "obs_date": "2026-12-21",
+          "call": "Watch / mixed",
+          "leading_signal": "cargo 18,420 t; 12 ships at berth",
+          "hit_rate_pct": null,
+          "calls_tested": 0,
+          "status": "NORMAL"
+        },
+        {
+          "port_id": "deendayal",
+          "port": "Deendayal",
+          "obs_date": "2026-12-21",
+          "call": "Watch / mixed",
+          "leading_signal": "not enough queue data for a directional call",
+          "hit_rate_pct": null,
+          "calls_tested": 0,
+          "status": "n/a"
+        },
+        {
+          "port_id": "jnpa",
+          "port": "JNPA",
+          "obs_date": "2026-12-31",
+          "call": "Watch / mixed",
+          "leading_signal": "cargo 344,415 t; cargo +12.8% vs previous print; 14 ships at berth",
+          "hit_rate_pct": null,
+          "calls_tested": 0,
+          "status": "ELEVATED"
+        },
+        {
+          "port_id": "mangalore",
+          "port": "New Mangalore",
+          "obs_date": "2026-12-31",
+          "call": "Watch / mixed",
+          "leading_signal": "7 ships waiting; queue +0 vs previous print; 12 ships at berth",
+          "hit_rate_pct": 20.0,
+          "calls_tested": 5,
+          "status": "ELEVATED"
+        },
+        {
+          "port_id": "paradip",
+          "port": "Paradip",
+          "obs_date": "2026-12-20",
+          "call": "Likely more congested / delays next",
+          "leading_signal": "13 ships waiting; queue +2 vs previous print; cargo 365,749 t; cargo -5.1% vs previous print; 7 ships at berth",
+          "hit_rate_pct": 50.0,
+          "calls_tested": 4,
+          "status": "n/a"
+        }
+      ]
+    },
+    "context": {
+      "coal_month": "2026-11",
+      "steel_month": "2026-11",
+      "grid_file": "NLDC_PSP_2026-12-20.pdf"
+    },
+    "limits": [
+      "Coal and steel sources currently publish only the latest monthly header in this pipeline, so they are context, not a scored monthly backtest.",
+      "Grid-India is a daily file listing, not a port-queue history.",
+      "JNPA, Chennai and Deendayal usually contribute one print per run; their history grows as daily snapshots accumulate."
+    ],
+    "data_notes": {
+      "source": "Real Paradip daily traffic reports and New Mangalore daily vessel positions, plus any later daily snapshots stored by the pipeline.",
+      "never_synthesized": true
+    }
+  },
+  "forward_calls": [
+    {
+      "port_id": "chennai",
+      "port": "Chennai",
+      "obs_date": "2026-12-21",
+      "call": "Watch / mixed",
+      "leading_signal": "cargo 18,420 t; 12 ships at berth",
+      "hit_rate_pct": null,
+      "calls_tested": 0,
+      "status": "NORMAL"
+    },
+    {
+      "port_id": "deendayal",
+      "port": "Deendayal",
+      "obs_date": "2026-12-21",
+      "call": "Watch / mixed",
+      "leading_signal": "not enough queue data for a directional call",
+      "hit_rate_pct": null,
+      "calls_tested": 0,
+      "status": "n/a"
+    },
+    {
+      "port_id": "jnpa",
+      "port": "JNPA",
+      "obs_date": "2026-12-31",
+      "call": "Watch / mixed",
+      "leading_signal": "cargo 344,415 t; cargo +12.8% vs previous print; 14 ships at berth",
+      "hit_rate_pct": null,
+      "calls_tested": 0,
+      "status": "ELEVATED"
+    },
+    {
+      "port_id": "mangalore",
+      "port": "New Mangalore",
+      "obs_date": "2026-12-31",
+      "call": "Watch / mixed",
+      "leading_signal": "7 ships waiting; queue +0 vs previous print; 12 ships at berth",
+      "hit_rate_pct": 20.0,
+      "calls_tested": 5,
+      "status": "ELEVATED"
+    },
+    {
+      "port_id": "paradip",
+      "port": "Paradip",
+      "obs_date": "2026-12-20",
+      "call": "Likely more congested / delays next",
+      "leading_signal": "13 ships waiting; queue +2 vs previous print; cargo 365,749 t; cargo -5.1% vs previous print; 7 ships at berth",
+      "hit_rate_pct": 50.0,
+      "calls_tested": 4,
+      "status": "n/a"
+    }
+  ],
+  "run_date": "2026-12-31",
+  "product": "trade_intelligence",
+  "mode": "both",
+  "elapsed_s": 114.1,
+  "started_at": "2026-12-31T08:24:00+00:00",
+  "finished_at": "2026-12-31T08:25:54+00:00",
+  "git_sha": "9640a65e5d0d7ffbe34dac4ee78529f5949e23fa",
+  "code_version": "0.1.0",
+  "engine_version": "0.1.0",
+  "generation_status": "ok",
+  "offline_fixtures": false,
+  "freshness": {
+    "paradip": {
+      "source": "paradip",
+      "endpoint": "https://www.paradipport.gov.in/uploads/{yyyy}/{mm}/dtr{ddmm}.pdf",
+      "last_updated": null,
+      "fetched_at": "2026-12-31T08:24:09+00:00",
+      "ok": false,
+      "files": 0,
+      "errors": [
+        "2026-12-31: Failed after 2 tries: https://www.paradipport.gov.in/uploads/2026/12/dtr3112.pdf (SSLError(MaxRetryError('HTTPSConnectionPool(host=\\'www.paradipport.gov.in\\', port=443): Max retries exceeded with url: /uploads/2026/12/dtr3112.pdf (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for \\'www.paradipport.gov.in\\'. (_ssl.c:1011)\")))')))",
+        "2026-12-30: Failed after 2 tries: https://www.paradipport.gov.in/uploads/2026/12/dtr3012.pdf (SSLError(MaxRetryError('HTTPSConnectionPool(host=\\'www.paradipport.gov.in\\', port=443): Max retries exceeded with url: /uploads/2026/12/dtr3012.pdf (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for \\'www.paradipport.gov.in\\'. (_ssl.c:1011)\")))')))",
+        "2026-12-29: Live fetch skipped; host circuit open for www.paradipport.gov.in: https://www.paradipport.gov.in/uploads/2026/12/dtr2912.pdf",
+        "2026-12-28: Live fetch skipped; host circuit open for www.paradipport.gov.in: https://www.paradipport.gov.in/uploads/2026/12/dtr2812.pdf",
+        "2026-12-27: Live fetch skipped; host circuit open for www.paradipport.gov.in: https://www.paradipport.gov.in/uploads/2026/12/dtr2712.pdf"
+      ],
+      "registry": "DH-0874",
+      "live_ok": false,
+      "fallback": null,
+      "stale": true,
+      "fetch_status": "failed"
+    },
+    "jnpa": {
+      "source": "jnpa",
+      "endpoint": "https://www.jnport.gov.in/page/daily-performance-report/L0RSb0dEcWVrQUxEM1VkaStJdG5xQT09",
+      "last_updated": "2026-12-31",
+      "fetched_at": "2026-12-31T08:24:13+00:00",
+      "ok": true,
+      "pdf": "https://www.jnport.gov.in/uploads/content_manager/Daily_Status_20261231122238.pdf",
+      "error": null,
+      "registry": "DH-0872",
+      "live_ok": true,
+      "fallback": null,
+      "stale": false,
+      "fetch_status": "live"
+    },
+    "mangalore": {
+      "source": "mangalore",
+      "endpoint": "https://newmangaloreport.gov.in/sites/default/files/dailyvessel/{dd}-{mm}-{yyyy}.pdf",
+      "last_updated": "2026-12-31",
+      "fetched_at": "2026-12-31T08:24:17+00:00",
+      "ok": true,
+      "files": 4,
+      "errors": [
+        "2026-12-27: HTTP 404 for https://newmangaloreport.gov.in/sites/default/files/dailyvessel/27-12-2026_0.pdf",
+        "2026-12-26: Live fetch skipped; host circuit open for newmangaloreport.gov.in: https://newmangaloreport.gov.in/sites/default/files/dailyvessel/26-12-2026_0.pdf",
+        "2026-12-25: Live fetch skipped; host circuit open for newmangaloreport.gov.in: https://newmangaloreport.gov.in/sites/default/files/dailyvessel/25-12-2026_0.pdf"
+      ],
+      "registry": "DH-2176",
+      "live_ok": true,
+      "fallback": null,
+      "stale": false,
+      "fetch_status": "live"
+    },
+    "chennai": {
+      "source": "chennai",
+      "endpoint": "https://api.chennaiport.gov.in/api/vessel-report-list",
+      "last_updated": "2026-12-21",
+      "fetched_at": "2026-12-31T08:25:22+00:00",
+      "ok": true,
+      "error": null,
+      "registry": "DH-1591",
+      "live_ok": false,
+      "fallback": "fixture",
+      "stale": true,
+      "fetch_status": "fallback_fixture",
+      "live_error": "Failed after 2 tries: https://api.chennaiport.gov.in/api/vessel-report-list (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='api.chennaiport.gov.in', port=443): Max retries exceeded with url: /api/vessel-report-list (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.chennaiport.gov.in', port=443) at 0x7fad360217f0>, 'Connection to api.chennaiport.gov.in timed out. (connect timeout=10)'))\")))",
+      "fallback_count": 3
+    },
+    "deendayal": {
+      "source": "deendayal",
+      "endpoint": "https://www.deendayalport.gov.in/api/berthing-status-page?populate=*",
+      "last_updated": "2026-12-21",
+      "fetched_at": "2026-12-31T08:25:44+00:00",
+      "ok": true,
+      "error": null,
+      "registry": "DH-1567",
+      "live_ok": false,
+      "fallback": "fixture",
+      "stale": true,
+      "fetch_status": "fallback_fixture",
+      "live_error": "Failed after 2 tries: https://www.deendayalport.gov.in/api/berthing-status-page?populate=* (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.deendayalport.gov.in', port=443): Max retries exceeded with url: /api/berthing-status-page?populate=* (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.deendayalport.gov.in', port=443) at 0x7fad36023f80>, 'Connection to www.deendayalport.gov.in timed out. (connect timeout=10)'))\")))",
+      "fallback_count": 1
+    },
+    "coal": {
+      "source": "coal",
+      "endpoint": "https://coal.gov.in/public-information/monthly-statistics-at-glance",
+      "last_updated": "2026-11",
+      "fetched_at": "2026-12-31T08:25:47+00:00",
+      "ok": true,
+      "pdf": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+      "error": null,
+      "registry": "DH-1592",
+      "live_ok": true,
+      "fallback": null,
+      "stale": false,
+      "fetch_status": "live"
+    },
+    "steel": {
+      "source": "steel",
+      "endpoint": "https://steel.gov.in/monthly-summary",
+      "last_updated": "2026-11",
+      "fetched_at": "2026-12-31T08:25:49+00:00",
+      "ok": true,
+      "pdf": "https://steel.gov.in/sites/default/files/2026-12/Monthly%20Economic%20Report-%20November%202026%20%281%29.pdf",
+      "error": null,
+      "registry": "DH-1593",
+      "live_ok": true,
+      "fallback": null,
+      "stale": false,
+      "fetch_status": "live"
+    },
+    "grid_india": {
+      "source": "grid_india",
+      "endpoint": "https://webapi.grid-india.in/api/v1/file",
+      "last_updated": "NLDC_PSP_2026-12-20.pdf",
+      "fetched_at": "2026-12-31T08:25:51+00:00",
+      "ok": true,
+      "error": null,
+      "registry": "DH-1443",
+      "live_ok": false,
+      "fallback": "fixture",
+      "stale": true,
+      "fetch_status": "fallback_fixture",
+      "live_error": "Failed after 2 tries: POST https://webapi.grid-india.in/api/v1/file (ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))))",
+      "fallback_count": 1
+    },
+    "trade_history": {
+      "source": "trade_history",
+      "endpoint": "/home/runner/work/datahunter/datahunter/baselines/trade_intelligence",
+      "last_updated": "2026-12-31",
+      "fetched_at": "2026-12-31T08:25:51+00:00",
+      "ok": true,
+      "history_baseline": "real_port_daily_baseline",
+      "live_overlay": true,
+      "rows_after_overlay": 20,
+      "fetch_status": "baseline_plus_daily_snapshots"
+    }
+  },
+  "ingestion": {
+    "timeouts": {
+      "connect_s": 10,
+      "read_s": 20
+    },
+    "max_attempts": 2,
+    "live_failures": 5,
+    "fallbacks": [
+      {
+        "url": "https://api.chennaiport.gov.in/api/vessel-report-list",
+        "host": "api.chennaiport.gov.in",
+        "reason": "Failed after 2 tries: https://api.chennaiport.gov.in/api/vessel-report-list (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='api.chennaiport.gov.in', port=443): Max retries exceeded with url: /api/vessel-report-list (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.chennaiport.gov.in', port=443) at 0x7fad360217f0>, 'Connection to api.chennaiport.gov.in timed out. (connect timeout=10)'))\")))",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://www.chennaiport.gov.in/api/static/default/vessel_report/cargohandled.pdf",
+        "host": "www.chennaiport.gov.in",
+        "reason": "Failed after 2 tries: https://www.chennaiport.gov.in/api/static/default/vessel_report/cargohandled.pdf (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.chennaiport.gov.in', port=443): Max retries exceeded with url: /api/static/default/vessel_report/cargohandled.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.chennaiport.gov.in', port=443) at 0x7fad36023dd0>, 'Connection to www.chennaiport.gov.in timed out. (connect timeout=10)'))\")))",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://www.chennaiport.gov.in/api/static/default/vessel_report/pos.pdf",
+        "host": "www.chennaiport.gov.in",
+        "reason": "Failed after 2 tries: https://www.chennaiport.gov.in/api/static/default/vessel_report/pos.pdf (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.chennaiport.gov.in', port=443): Max retries exceeded with url: /api/static/default/vessel_report/pos.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.chennaiport.gov.in', port=443) at 0x7fad36040650>, 'Connection to www.chennaiport.gov.in timed out. (connect timeout=10)'))\")))",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://www.deendayalport.gov.in/api/berthing-status-page?populate=*",
+        "host": "www.deendayalport.gov.in",
+        "reason": "Failed after 2 tries: https://www.deendayalport.gov.in/api/berthing-status-page?populate=* (ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.deendayalport.gov.in', port=443): Max retries exceeded with url: /api/berthing-status-page?populate=* (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.deendayalport.gov.in', port=443) at 0x7fad36023f80>, 'Connection to www.deendayalport.gov.in timed out. (connect timeout=10)'))\")))",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      },
+      {
+        "url": "https://webapi.grid-india.in/api/v1/file",
+        "host": "webapi.grid-india.in",
+        "reason": "Failed after 2 tries: POST https://webapi.grid-india.in/api/v1/file (ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))))",
+        "fallback": "fixture",
+        "live_ok": false,
+        "stale": true
+      }
+    ],
+    "circuit_open_hosts": [
+      "newmangaloreport.gov.in",
+      "www.chennaiport.gov.in",
+      "www.paradipport.gov.in"
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "n_checks": 25,
+    "n_failed": 0,
+    "checks": [
+      {
+        "name": "five configured ports present",
+        "ok": true,
+        "detail": "rows=5",
+        "severity": "error"
+      },
+      {
+        "name": "status values are allowed",
+        "ok": true,
+        "detail": "['ELEVATED', 'NORMAL', 'n/a']",
+        "severity": "error"
+      },
+      {
+        "name": "missing cargo is NaN not zero-filled",
+        "ok": true,
+        "detail": "zero cargo only allowed when a source printed zero",
+        "severity": "error"
+      },
+      {
+        "name": "five ports in analysis table",
+        "ok": true,
+        "detail": "rows=5",
+        "severity": "error"
+      },
+      {
+        "name": "status vocabulary",
+        "ok": true,
+        "detail": "['ELEVATED', 'NORMAL', 'n/a']",
+        "severity": "error"
+      },
+      {
+        "name": "n/a ports do not invent cargo",
+        "ok": true,
+        "detail": "status n/a is allowed when operational metrics are missing",
+        "severity": "error"
+      },
+      {
+        "name": "Paradip missing source stays n/a",
+        "ok": true,
+        "detail": "n/a",
+        "severity": "error"
+      },
+      {
+        "name": "pulse index within 0-100",
+        "ok": true,
+        "detail": "44.666666666666664",
+        "severity": "error"
+      },
+      {
+        "name": "port_pulse.csv written",
+        "ok": true,
+        "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-31/port_pulse.csv",
+        "severity": "error"
+      },
+      {
+        "name": "published CSV keeps n/a for missing cargo",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "JNPA anchorage published as n/a",
+        "ok": true,
+        "detail": "n/a",
+        "severity": "error"
+      },
+      {
+        "name": "JNPA cargo matches archived PDF",
+        "ok": true,
+        "detail": "pdf=344415.07 table=344415.07",
+        "severity": "error"
+      },
+      {
+        "name": "Mangalore anchorage matches archived PDF",
+        "ok": true,
+        "detail": "pdf=7 table=7.0",
+        "severity": "error"
+      },
+      {
+        "name": "run_summary stub exists",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "summary pulse matches analysis",
+        "ok": true,
+        "detail": "44.7",
+        "severity": "error"
+      },
+      {
+        "name": "client PDF exists",
+        "ok": true,
+        "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-31/trade_intelligence_report.pdf",
+        "severity": "error"
+      },
+      {
+        "name": "client PDF licence footer",
+        "ok": true,
+        "detail": "                                                                                                                    Page 3\n\nFigures adapted/derived from official port and ministry publications; not official statistics; no endorsement by the port authorities, the Ministry of Coal, the Ministry of Steel,\nGrid-India or the Government of India. Missing ports and metrics are n/a and are never filled.\n\f",
+        "severity": "error"
+      },
+      {
+        "name": "client PDF does not print None or nan",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "csv pack exists",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "HTML brief exists",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "Markdown summary exists",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "HTML uses tabular numerals",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "HTML marks missing values n/a",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "Markdown marks missing values n/a",
+        "ok": true,
+        "detail": "",
+        "severity": "error"
+      },
+      {
+        "name": "daily PDF snapshots archived",
+        "ok": true,
+        "detail": "archived=9",
+        "severity": "error"
+      }
+    ]
+  },
+  "storage": {
+    "sqlite": "/home/runner/work/datahunter/datahunter/data/report_factory.sqlite",
+    "r2": false
+  },
+  "commentary": "Consumers may see slight delays in goods arriving from the east coast. Shipping lines will need to adjust schedules as queues grow at Paradip. Ports with stable conditions will continue to operate normally. The queue at Paradip grew by 2 ships to 13 waiting, while New Mangalore\u2019s queue stayed flat at 7 ships. Chennai has 12 ships at berth and JNPA has 14 ships at berth, with cargo volumes of 18,420 tonnes and 344,415 tonnes respectively. Shippers should expect possible delays at Paradip, but stable queues at Chennai and JNPA mean smoother deliveries for steel, coal and other goods to households. From 2026-12-14 to 2026-12-31 we made 3 correct calls out of 9 real next\u2011day queue pairs, a hit rate of 33.3%. We correctly predicted congestion on 2026-12-18 in Mangalore, but we missed the easing forecast on 2026-12-29 in Mangalore. The record covers only a short two\u2011week window with nine observations, so the hit rate is a preliminary check rather than a robust long\u2011run performance metric.",
+  "commentary_source": "llm (openai/gpt-oss-120b)",
+  "commentary_detail": "headline_layer1=llm; layer2=llm; layer3=llm; layer4=llm",
+  "catchy_headline": "Paradip faces rising congestion, others hold steady",
+  "layman_summary": "Consumers may see slight delays in goods arriving from the east coast. Shipping lines will need to adjust schedules as queues grow at Paradip. Ports with stable conditions will continue to operate normally.",
+  "report_copy": {
+    "headline": "Paradip faces rising congestion, others hold steady",
+    "layer1_whats_coming": "Consumers may see slight delays in goods arriving from the east coast. Shipping lines will need to adjust schedules as queues grow at Paradip. Ports with stable conditions will continue to operate normally.",
+    "layer2_why_and_business": {
+      "why": "The queue at Paradip grew by 2 ships to 13 waiting, while New Mangalore\u2019s queue stayed flat at 7 ships. Chennai has 12 ships at berth and JNPA has 14 ships at berth, with cargo volumes of 18,420 tonnes and 344,415 tonnes respectively.",
+      "business": "Shippers should expect possible delays at Paradip, but stable queues at Chennai and JNPA mean smoother deliveries for steel, coal and other goods to households."
+    },
+    "layer3_track_record": {
+      "summary": "From 2026-12-14 to 2026-12-31 we made 3 correct calls out of 9 real next\u2011day queue pairs, a hit rate of 33.3%.",
+      "examples": "We correctly predicted congestion on 2026-12-18 in Mangalore, but we missed the easing forecast on 2026-12-29 in Mangalore.",
+      "limits": "The record covers only a short two\u2011week window with nine observations, so the hit rate is a preliminary check rather than a robust long\u2011run performance metric."
+    },
+    "layer4_technical": {
+      "chart_titles": {
+        "calls": "Port congestion calls",
+        "trends": "Queue and cargo trends",
+        "track_record": "Historical call accuracy"
+      },
+      "explainers": {
+        "port_pulse": "The Port Pulse stands at 44.7 today.",
+        "turnaround": "JNPA has 14 ships at berth and New Mangalore has 12 ships at berth, indicating current turnaround capacity.",
+        "anchorage": "Paradip has 13 ships waiting and New Mangalore has 7 ships waiting, showing anchorage pressure.",
+        "hit_rate": "The overall call confidence is mixed with Watch signals across the major ports.",
+        "z_score": "A z-score would compare today's queue with a usual range; this report does not use a z-score."
+      },
+      "analyst_bullets": [
+        "JNPA cargo is 344,415 t with a +12.8% change and 14 ships at berth; status ELEVATED.",
+        "New Mangalore has 7 ships waiting, 12 ships at berth and status ELEVATED.",
+        "Chennai cargo is 18,420 t, 12 ships at berth and status NORMAL."
+      ]
+    }
+  },
+  "approval_status": "pending_review",
+  "approved_by": null,
+  "reviewed_at": null
+}
