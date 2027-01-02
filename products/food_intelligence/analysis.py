@@ -109,12 +109,25 @@ def run(ctx, fetched):
     table = table.sort_values("pressure_score", ascending=False, na_position="last").reset_index(drop=True)
 
     out = ctx.output_dir
-    table.round(6).to_csv(out / "pressure_scores.csv", index=False)
-    nat.round(3).to_csv(out / "mandi_national.csv", index=False)
-    states.to_csv(out / "mandi_states.csv", index=False)
-    cpi.to_csv(out / "cpi_items.csv", index=False)
-    ll.round(3).to_csv(out / "lead_lag.csv", index=False)
-    rain_anom.round(2).to_csv(out / "rainfall_anomaly.csv", index=False)
+    def _write(frame, path, rounded=None):
+        data = frame if frame is not None else pd.DataFrame()
+        if rounded is not None and len(data):
+            data = data.round(rounded)
+        if data.empty and len(data.columns) == 0:
+            path.write_text("")
+            return
+        data.to_csv(path, index=False)
+
+    _write(table, out / "pressure_scores.csv", 6)
+    _write(nat, out / "mandi_national.csv", 3)
+    _write(states, out / "mandi_states.csv")
+    if cpi is None or (cpi.empty and len(cpi.columns) == 0):
+        cpi = pd.DataFrame(columns=["label", "cpi_item", "cpi_code", "year", "month", "sector", "index", "inflation"])
+    _write(cpi, out / "cpi_items.csv")
+    _write(ll, out / "lead_lag.csv", 3)
+    _write(rain_anom, out / "rainfall_anomaly.csv", 2)
+    if ctx_df is None or ctx_df.empty:
+        ctx_df = pd.DataFrame(columns=["group", "n_signals", "n_k0", "pct_cpi_up_k0", "median_cpi_mom_k0", "n_k1", "pct_cpi_up_k1", "median_cpi_mom_k1"])
     ctx_df.round(2).to_csv(out / "signal_context.csv", index=False)
     weights.to_csv(out / "cpi_weights.csv", index=False)
     write_backtest(backtest, out / "signals_and_backtest.json")

@@ -304,14 +304,36 @@ def fetch_grid(ctx) -> dict:
     return {"latest_file": latest, "error": err}
 
 
+def _skipped(ctx, source: str, registry: str | None = None) -> dict:
+    ctx.freshness.record(
+        source,
+        endpoint=None,
+        last_updated=None,
+        ok=False,
+        skipped=True,
+        fetch_status="disabled",
+        registry=registry,
+    )
+    return {"latest": None, "rows": [], "error": "source turned off", "skipped": True}
+
+
 def fetch_all(ctx) -> dict:
-    return {
-        "paradip": fetch_paradip(ctx),
-        "jnpa": fetch_jnpa(ctx),
-        "mangalore": fetch_mangalore(ctx),
-        "chennai": fetch_chennai(ctx),
-        "deendayal": fetch_deendayal(ctx),
-        "coal": fetch_coal(ctx),
-        "steel": fetch_steel(ctx),
-        "grid": fetch_grid(ctx),
+    fetchers = {
+        "paradip": (fetch_paradip, "DH-0874"),
+        "jnpa": (fetch_jnpa, "DH-0872"),
+        "mangalore": (fetch_mangalore, "DH-2176"),
+        "chennai": (fetch_chennai, "DH-1591"),
+        "deendayal": (fetch_deendayal, "DH-1567"),
+        "coal": (fetch_coal, "DH-1592"),
+        "steel": (fetch_steel, "DH-1593"),
+        "grid": (fetch_grid, "DH-1443"),
     }
+    out = {}
+    for name, (fn, registry) in fetchers.items():
+        source_key = "grid_india" if name == "grid" else name
+        if ctx.source_enabled(source_key):
+            out[name] = fn(ctx)
+        else:
+            print(f"{name}: skipped (source turned off)")
+            out[name] = _skipped(ctx, source_key, registry)
+    return out

@@ -92,7 +92,8 @@ def test_daily_workflow_is_primary_runner():
     daily = (root / ".github" / "workflows" / "daily_reports.yml").read_text()
     portal = (root / ".github" / "workflows" / "portal.yml").read_text()
     readme = (root / "README.md").read_text()
-    assert 'cron: "30 1 * * *"' in daily
+    assert 'cron: "30 1 * * *"' not in daily
+    assert "schedule:" not in daily
     assert "timeout-minutes: 15" in daily
     assert "contents: write" in daily
     assert "pull-requests: write" in daily
@@ -105,9 +106,9 @@ def test_daily_workflow_is_primary_runner():
     assert "OCI" not in daily
     assert "OCI" not in portal
     assert "stamp-approved" in portal
-    assert "GitHub Actions is the primary free" in readme
+    assert "Data Hunter Harness" in readme
+    assert "start-harness.bat" in readme
     assert "DATAHUNTER_LLM_MODEL" in readme
-    assert "Settings → Secrets and variables → Actions" in readme
 
 
 def test_open_review_pr_creates_then_updates(monkeypatch, tmp_path):

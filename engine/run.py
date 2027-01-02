@@ -51,11 +51,26 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--workdir", default=None, help="Working directory for outputs, cache, and SQLite")
     ap.add_argument("--db", default=None, help="SQLite path (default: <workdir>/data/report_factory.sqlite)")
     ap.add_argument("--list-products", action="store_true")
+    ap.add_argument("--enabled-sources", default=None, help="JSON object of source_id -> bool")
     return ap.parse_args(argv)
 
 
 def _modes(mode: str) -> list[str]:
     return ["client", "personal"] if mode == "both" else [mode]
+
+
+def _enabled_sources(raw: str | None) -> dict | None:
+    import json
+    import os
+
+    blob = raw or os.environ.get("DATAHUNTER_ENABLED_SOURCES")
+    if not blob:
+        return None
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -97,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
         store=store,
         freshness=FreshnessTracker(),
         offline_fixtures=Path(args.offline_fixtures) if args.offline_fixtures else None,
+        enabled_sources=_enabled_sources(args.enabled_sources),
     )
 
     started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -105,16 +121,33 @@ def main(argv: list[str] | None = None) -> int:
     status = "ok"
     summary: dict = {}
     try:
+        from engine.llm.adapter import llm_call_log, llm_elapsed_s, reset_llm_calls
+
+        reset_llm_calls()
+        stages: dict[str, float] = {}
+        t_fetch = time.time()
         fetched = product.sources.fetch_all(ctx)
+        stages["fetch_s"] = round(time.time() - t_fetch, 3)
         ingestion = annotate_freshness(ctx.freshness, http)
+        t_compute = time.time()
         analysis = product.analysis.run(ctx, fetched)
+        stages["compute_s"] = round(time.time() - t_compute, 3)
         validator = Validator()
+        t_validate = time.time()
         if hasattr(product.analysis, "validate"):
             validator.extend(product.analysis.validate(ctx, analysis))
+        stages["validate_s"] = round(time.time() - t_validate, 3)
+        t_render = time.time()
         for mode in _modes(args.mode):
             product.report.build(ctx, analysis, mode)
+        render_total = time.time() - t_render
+        llm_s = llm_elapsed_s()
+        stages["llm_s"] = llm_s
+        stages["render_s"] = round(max(render_total - llm_s, 0.0), 3)
+        t_verify = time.time()
         if hasattr(product.report, "verify"):
             validator.extend(product.report.verify(ctx, analysis))
+        stages["validate_s"] = round(stages["validate_s"] + (time.time() - t_verify), 3)
         analysis_summary = analysis.get("summary") or {}
         narrative = ctx.extras.get("narrative") or {}
         commentary = ctx.extras.get("commentary")
@@ -140,6 +173,11 @@ def main(argv: list[str] | None = None) -> int:
             "freshness": ctx.freshness.as_dict(),
             "ingestion": ingestion,
             "validation": validator.as_dict(),
+            "telemetry": {
+                "stages": stages,
+                "sources": ingestion.get("source_stats") or [],
+                "llm_calls": llm_call_log(),
+            },
             "storage": {"sqlite": str(db_path), "r2": r2.enabled},
             "commentary": narrative.get("text") or (commentary.text if commentary else None),
             "commentary_source": commentary_label,

@@ -68,4 +68,5 @@ def test_bts_evidence_ledger_and_cname(tmp_path):
     assert "GitHub Actions" in workflow
     assert "OCI" not in workflow
     assert "OCI" not in daily
-    assert 'cron: "30 1 * * *"' in daily
+    assert 'cron: "30 1 * * *"' not in daily
+    assert "workflow_dispatch" in daily

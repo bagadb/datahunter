@@ -1,8 +1,9 @@
 name: Daily reports
 
-# Primary $0 daily compute runner for Data Hunter.
-# Live ingestion is bounded (connect 10s, read 20s, one retry) and falls back
-# to bundled fixtures without pretending a failed live fetch succeeded.
+# Retired as the daily runner. The Data Hunter Harness on the local PC now
+# fetches, reviews, and publishes. This workflow stays available for a manual
+# workflow_dispatch only. The cron schedule is removed so GitHub Actions no
+# longer opens the daily review pull request.
 # Optional Kaggle LLM secrets: DATAHUNTER_LLM_BASE_URL, DATAHUNTER_LLM_API_KEY,
 # DATAHUNTER_LLM_MODEL (default kaggle-llm). If unset or unreachable, reports
 # use deterministic grounded headlines and layman summaries.
@@ -10,8 +11,6 @@ name: Daily reports
 # Trade history seeds from baselines/trade_intelligence and appends daily snapshots.
 
 on:
-  schedule:
-    - cron: "30 1 * * *"  # 07:00 IST
   workflow_dispatch:
     inputs:
       run_date:

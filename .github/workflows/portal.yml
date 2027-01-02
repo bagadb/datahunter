@@ -4,10 +4,11 @@ name: Static report portal
 # Custom domain: datahunter.shreyasl.work
 # Namecheap CNAME: Host datahunter → bagadb.github.io
 # DNS nameservers for shreyasl.work stay at Namecheap.
-# Daily live ingestion runs on GitHub Actions (.github/workflows/daily_reports.yml)
-# and lands on master only after a human merges the dated reports/YYYY-MM-DD
-# pull request. This workflow then stamps approval_status=approved and publishes
-# those pre-built outputs, or rebuilds from offline fixtures.
+# GitHub Actions still deploys Pages. Daily live ingestion now runs in the
+# Data Hunter Harness on the local PC. Publishing from the harness pushes
+# approved outputs to master. This workflow then stamps
+# approval_status=approved and publishes those pre-built outputs, or rebuilds
+# from offline fixtures when outputs are missing.
 
 on:
   workflow_dispatch:

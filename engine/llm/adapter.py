@@ -4,10 +4,18 @@ Python computes every metric. The LLM may only write grounded interpretation
 that references those values. When no LLM endpoint is configured, a
 deterministic fallback is used. Fabricated numbers fail closed to the fallback.
 
-Hosted Kaggle / vLLM wiring (preferred):
-  DATAHUNTER_LLM_BASE_URL  e.g. https://rasping-retry-caboose.ngrok-free.dev/v1
-  DATAHUNTER_LLM_API_KEY
-  DATAHUNTER_LLM_MODEL     default kaggle-llm (Qwen/Qwen3-8B-AWQ)
+Default local provider (LM Studio on the same PC):
+  DATAHUNTER_LLM_BASE_URL  default http://localhost:1234/v1 when DATAHUNTER_LLM_PROVIDER=lmstudio
+  DATAHUNTER_LLM_MODEL     default gemma-4-12b-it-uncensored-heretic
+  DATAHUNTER_LLM_API_KEY   optional for LM Studio
+
+Fallback provider (Groq):
+  DATAHUNTER_LLM_FALLBACK_BASE_URL  default https://api.groq.com/openai/v1
+  DATAHUNTER_LLM_FALLBACK_MODEL     default openai/gpt-oss-120b
+  GROQ_API_KEY or DATAHUNTER_LLM_FALLBACK_API_KEY
+
+Hosted Kaggle / vLLM wiring still works:
+  DATAHUNTER_LLM_BASE_URL, DATAHUNTER_LLM_API_KEY, DATAHUNTER_LLM_MODEL
 
 Legacy aliases LLM_API_KEY, LLM_BASE_URL and LLM_MODEL still work.
 """
@@ -34,9 +42,30 @@ SENTENCE_RE = re.compile(r"[^.!?]+[.!?]+")
 DEFAULT_KAGGLE_MODEL = "kaggle-llm"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
-VLLM_HOST_MARKERS = ("ngrok", "kaggle", "localhost", "127.0.0.1")
+DEFAULT_LMSTUDIO_BASE = "http://localhost:1234/v1"
+DEFAULT_LMSTUDIO_MODEL = "gemma-4-12b-it-uncensored-heretic"
+DEFAULT_GROQ_BASE = "https://api.groq.com/openai/v1"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+VLLM_HOST_MARKERS = ("ngrok", "kaggle")
+LOCAL_HOSTS = ("localhost", "127.0.0.1")
 GPT_OSS_LAYER4_MAX_TOKENS = 1200
 MAX_LLM_RETRY_AFTER_S = 30.0
+LLM_CALLS: list[dict[str, Any]] = []
+LLM_ELAPSED_S = 0.0
+
+
+def reset_llm_calls() -> None:
+    global LLM_ELAPSED_S
+    LLM_CALLS.clear()
+    LLM_ELAPSED_S = 0.0
+
+
+def llm_call_log() -> list[dict[str, Any]]:
+    return list(LLM_CALLS)
+
+
+def llm_elapsed_s() -> float:
+    return round(LLM_ELAPSED_S, 3)
 
 
 @dataclass
@@ -131,10 +160,30 @@ def sentence_count(text: str) -> int:
     return 1 if (text or "").strip() else 0
 
 
+def _provider_name() -> str:
+    return (os.environ.get("DATAHUNTER_LLM_PROVIDER") or "").strip().lower()
+
+
 def llm_config() -> dict[str, str]:
-    """Resolve hosted Kaggle vars first, then legacy LLM_* aliases."""
+    """Resolve LM Studio, hosted Kaggle, then legacy LLM_* aliases."""
+    provider = _provider_name()
     kaggle_base = os.environ.get("DATAHUNTER_LLM_BASE_URL", "").strip()
     legacy_base = os.environ.get("LLM_BASE_URL", "").strip()
+    if provider in {"lmstudio", "lm-studio", "local"}:
+        base = (kaggle_base or DEFAULT_LMSTUDIO_BASE).rstrip("/")
+        model = os.environ.get("DATAHUNTER_LLM_MODEL", "").strip() or DEFAULT_LMSTUDIO_MODEL
+        api_key = (
+            os.environ.get("DATAHUNTER_LLM_API_KEY", "").strip()
+            or os.environ.get("LLM_API_KEY", "").strip()
+            or "lm-studio"
+        )
+        return {
+            "base_url": base,
+            "api_key": api_key,
+            "model": model,
+            "kaggle": "",
+            "provider": "lmstudio",
+        }
     base = (kaggle_base or legacy_base or DEFAULT_OPENAI_BASE).rstrip("/")
     api_key = (
         os.environ.get("DATAHUNTER_LLM_API_KEY", "").strip()
@@ -151,12 +200,38 @@ def llm_config() -> dict[str, str]:
         "api_key": api_key,
         "model": model,
         "kaggle": "1" if kaggle_base else "",
+        "provider": provider or ("kaggle" if kaggle_base else "openai"),
+    }
+
+
+def fallback_llm_config() -> dict[str, str] | None:
+    """Groq (or another OpenAI-compatible fallback). None if no key is configured."""
+    api_key = (
+        os.environ.get("DATAHUNTER_LLM_FALLBACK_API_KEY", "").strip()
+        or os.environ.get("GROQ_API_KEY", "").strip()
+    )
+    if not api_key:
+        return None
+    base = (
+        os.environ.get("DATAHUNTER_LLM_FALLBACK_BASE_URL", "").strip()
+        or DEFAULT_GROQ_BASE
+    ).rstrip("/")
+    model = os.environ.get("DATAHUNTER_LLM_FALLBACK_MODEL", "").strip() or DEFAULT_GROQ_MODEL
+    return {
+        "base_url": base,
+        "api_key": api_key,
+        "model": model,
+        "kaggle": "",
+        "provider": "groq",
     }
 
 
 def llm_configured(cfg: dict[str, str] | None = None) -> bool:
     cfg = cfg or llm_config()
     if cfg.get("kaggle"):
+        return True
+    host = _base_url_host(cfg)
+    if host in LOCAL_HOSTS or cfg.get("provider") == "lmstudio":
         return True
     return bool(cfg.get("api_key"))
 
@@ -422,11 +497,16 @@ def _base_url_host(cfg: dict[str, str]) -> str:
 
 
 def _uses_vllm_chat_template(cfg: dict[str, str]) -> bool:
-    """vLLM/Qwen thinking flags are rejected by Groq and other hosted APIs."""
+    """vLLM/Qwen thinking flags are rejected by Groq, LM Studio, and other hosted APIs."""
     if (cfg.get("model") or "").strip() == DEFAULT_KAGGLE_MODEL:
         return True
     host = _base_url_host(cfg)
-    return any(marker in host for marker in VLLM_HOST_MARKERS)
+    if any(marker in host for marker in VLLM_HOST_MARKERS):
+        return True
+    if host in LOCAL_HOSTS:
+        model = (cfg.get("model") or "").lower()
+        return "qwen" in model or "vllm" in model
+    return False
 
 
 def _is_gpt_oss(cfg: dict[str, str]) -> bool:
@@ -459,19 +539,80 @@ def _numeric_retry_after(response: requests.Response) -> float | None:
     return min(max(value, 0.0), MAX_LLM_RETRY_AFTER_S)
 
 
+def _usage_tokens(payload: dict[str, Any]) -> tuple[int | None, int | None]:
+    usage = payload.get("usage") if isinstance(payload, dict) else None
+    if not isinstance(usage, dict):
+        return None, None
+    prompt = usage.get("prompt_tokens")
+    completion = usage.get("completion_tokens")
+    try:
+        prompt_n = int(prompt) if prompt is not None else None
+    except (TypeError, ValueError):
+        prompt_n = None
+    try:
+        completion_n = int(completion) if completion is not None else None
+    except (TypeError, ValueError):
+        completion_n = None
+    return prompt_n, completion_n
+
+
 def _post_chat_completions(
     url: str,
     headers: dict[str, str],
     payload: dict[str, Any],
     timeout: tuple[int, int],
 ) -> str:
-    response = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    delay = _numeric_retry_after(response)
-    if delay is not None:
-        time.sleep(delay)
+    global LLM_ELAPSED_S
+    retries = 0
+    t0 = time.perf_counter()
+    response = None
+    try:
         response = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    response.raise_for_status()
-    return str(response.json()["choices"][0]["message"]["content"])
+        delay = _numeric_retry_after(response)
+        if delay is not None:
+            retries = 1
+            time.sleep(delay)
+            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        latency = time.perf_counter() - t0
+        LLM_ELAPSED_S += latency
+        response.raise_for_status()
+        body = response.json()
+        content = str(body["choices"][0]["message"]["content"])
+    except Exception as exc:  # noqa: BLE001
+        latency = time.perf_counter() - t0
+        if response is None:
+            LLM_ELAPSED_S += latency
+        LLM_CALLS.append({
+            "provider_url": url,
+            "model": payload.get("model"),
+            "http_status": getattr(response, "status_code", None),
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "tokens_per_sec": None,
+            "latency_ms": round(latency * 1000, 1),
+            "retries": retries,
+            "json_mode": bool(payload.get("response_format")),
+            "error": str(exc),
+        })
+        raise
+    latency = time.perf_counter() - t0
+    prompt_tokens, completion_tokens = _usage_tokens(body)
+    tps = None
+    if completion_tokens and latency > 0:
+        tps = round(completion_tokens / latency, 2)
+    LLM_CALLS.append({
+        "provider_url": url,
+        "model": payload.get("model"),
+        "http_status": getattr(response, "status_code", None),
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "tokens_per_sec": tps,
+        "latency_ms": round(latency * 1000, 1),
+        "retries": retries,
+        "json_mode": bool(payload.get("response_format")),
+        "error": None,
+    })
+    return content
 
 
 def _chat_payload(cfg: dict[str, str], prompt: str, json_mode: bool) -> dict[str, Any]:
@@ -583,22 +724,27 @@ def _generate_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> 
     status: dict[str, str] = {}
     llm_sections = 0
     for section in progressive.SECTIONS:
+        before = len(LLM_CALLS)
         try:
             raw = _call_section(cfg, evidence, section, timeout)
         except Exception as exc:  # noqa: BLE001
             status[section] = f"fallback: LLM call failed: {exc}"
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         parsed = progressive.parse_section_copy(raw, section)
         if not parsed:
             status[section] = "fallback: rejected unstructured LLM section copy"
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         issues = progressive.validate_section(parsed, evidence, section, fabricated_numbers)
         if issues:
             status[section] = "fallback: rejected LLM narrative: " + "; ".join(issues)
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         copy = progressive.apply_section(copy, parsed, section)
         status[section] = "llm"
         llm_sections += 1
+        _mark_section_calls(before, section, cfg, accepted=True, reason=None)
 
     detail = progressive.section_status_detail(status)
     if llm_sections == 0:
@@ -623,27 +769,35 @@ def _generate_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> 
     )
 
 
-def generate_commentary(evidence: dict, timeout: int | None = None) -> CommentaryResult:
-    fallback = fallback_narrative(evidence)
-    cfg = llm_config()
-    if not llm_configured(cfg):
-        fallback.detail = "LLM endpoint unset"
-        return fallback
+def _mark_section_calls(start: int, section: str, cfg: dict[str, str], *, accepted: bool, reason: str | None) -> None:
+    for row in LLM_CALLS[start:]:
+        row["section"] = section
+        row["provider"] = cfg.get("provider") or cfg.get("base_url")
+        row["model"] = cfg.get("model") or row.get("model")
+        row["accepted"] = accepted
+        row["rejection_reason"] = reason
 
+
+def _commentary_used_llm(result: CommentaryResult) -> bool:
+    if (result.source or "").startswith("llm"):
+        return True
+    detail = result.detail or ""
+    return any(f"{name}=llm" in detail.replace(" ", "") for name in ("headline_layer1", "layer2", "layer3", "layer4"))
+
+
+def _generate_with_cfg(cfg: dict[str, str], evidence: dict, timeout: int | None) -> CommentaryResult:
     progressive_mode = bool(evidence.get("backtest") or evidence.get("forward_calls"))
     wait = timeout if timeout is not None else (60 if progressive_mode else 20)
     if progressive_mode:
         return _generate_progressive(cfg, evidence, wait)
-
+    fallback = fallback_narrative(evidence)
     try:
         raw = _call_llm(cfg, _prompt(evidence), wait)
     except Exception as exc:  # noqa: BLE001
         fallback.detail = f"LLM call failed: {exc}"
         return fallback
-
     parsed = parse_narrative_payload(raw)
     if not parsed:
-        # Accept a plain commentary paragraph from older prompts, but still fill headline/layman.
         text = _strip_model_text(raw)
         bad = fabricated_numbers(text, evidence)
         if bad or not text:
@@ -658,7 +812,6 @@ def generate_commentary(evidence: dict, timeout: int | None = None) -> Commentar
             catchy_headline=fallback.catchy_headline,
             layman_summary=fallback.layman_summary,
         )
-
     issues = narrative_issues(parsed, evidence)
     if issues:
         fallback.detail = "rejected LLM narrative: " + "; ".join(issues)
@@ -671,3 +824,30 @@ def generate_commentary(evidence: dict, timeout: int | None = None) -> Commentar
         catchy_headline=parsed["catchy_headline"],
         layman_summary=parsed["layman_summary"],
     )
+
+
+def generate_commentary(evidence: dict, timeout: int | None = None) -> CommentaryResult:
+    reset_llm_calls()
+    fallback = fallback_narrative(evidence)
+    cfg = llm_config()
+    if not llm_configured(cfg):
+        fb = fallback_llm_config()
+        if fb:
+            result = _generate_with_cfg(fb, evidence, timeout)
+            if _commentary_used_llm(result):
+                result.detail = (result.detail or "") + f"; provider fallback: {fb['model']}"
+                return result
+        fallback.detail = "LLM endpoint unset"
+        return fallback
+
+    result = _generate_with_cfg(cfg, evidence, timeout)
+    if _commentary_used_llm(result):
+        return result
+    fb = fallback_llm_config()
+    if fb and fb.get("base_url") != cfg.get("base_url"):
+        second = _generate_with_cfg(fb, evidence, timeout)
+        if _commentary_used_llm(second):
+            second.detail = (second.detail or "") + f"; provider fallback: {fb['model']}"
+            return second
+        result.detail = (result.detail or "") + f"; fallback provider also failed: {second.detail}"
+    return result
