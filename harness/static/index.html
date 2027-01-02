@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Hunter Harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lexend:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-checker" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <h1 class="brand-title">DATA <span>HUNTER</span></h1>
+            <p class="brand-sub">Harness · run, review, and publish from this PC</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-hero" id="btnTheme" type="button"><span id="themeIcon">🌙</span> <span class="hide-sm" id="themeLabel">Dark</span></button>
+          <a class="btn btn-pink" href="https://datahunter.shreyasl.work" target="_blank" rel="noreferrer">Open live site</a>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpis"></div>
+    </div>
+  </header>
+  <div class="answer-bar">
+    <div class="container answer-row" id="answers"></div>
+  </div>
+  <main class="container workspace" id="app"></main>
+  <nav class="bottom-nav" aria-label="Harness screens">
+    <button type="button" data-screen="reports" class="active">Reports</button>
+    <button type="button" data-screen="lab">Lab</button>
+    <button type="button" data-screen="catalogue">Catalogue</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

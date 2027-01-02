@@ -51,11 +51,26 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--workdir", default=None, help="Working directory for outputs, cache, and SQLite")
     ap.add_argument("--db", default=None, help="SQLite path (default: <workdir>/data/report_factory.sqlite)")
     ap.add_argument("--list-products", action="store_true")
+    ap.add_argument("--enabled-sources", default=None, help="JSON object of source_id -> bool")
     return ap.parse_args(argv)
 
 
 def _modes(mode: str) -> list[str]:
     return ["client", "personal"] if mode == "both" else [mode]
+
+
+def _enabled_sources(raw: str | None) -> dict | None:
+    import json
+    import os
+
+    blob = raw or os.environ.get("DATAHUNTER_ENABLED_SOURCES")
+    if not blob:
+        return None
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -97,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
         store=store,
         freshness=FreshnessTracker(),
         offline_fixtures=Path(args.offline_fixtures) if args.offline_fixtures else None,
+        enabled_sources=_enabled_sources(args.enabled_sources),
     )
 
     started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()

@@ -66,7 +66,7 @@ def _write_summary_stub(ctx, analysis, commentary):
     summary["freshness"] = ctx.freshness.as_dict()
     path = ctx.output_dir / "run_summary.json"
     existing = json.loads(path.read_text()) if path.exists() else {}
-    merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
+    merged = {**existing, **summary, "commentary": commentary.text, "commentary_source": commentary.source,
               "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
               "report_copy": commentary.report_copy, "backtest": analysis.get("backtest"),
               "freshness": ctx.freshness.as_dict(), "run_date": ctx.run_id}

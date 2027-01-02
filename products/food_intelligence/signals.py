@@ -43,6 +43,11 @@ def pct(x, d=1):
     return round(float(x), d)
 
 
+def pct_txt(x, d=1) -> str:
+    value = pct(x, d)
+    return "n/a" if value is None else str(value)
+
+
 def call_of(m2, r):
     out = []
     for a, b in zip(m2, r):
@@ -364,7 +369,7 @@ def run_backtest(nat_h, cpi_h, today_t: int, nat_live=None, cpi_live=None, decis
         if dirn == "DOWN":
             same = dict(calls=pc.get("cheaper_calls"), hit_rate_pct=pc.get("cheaper_hit_rate_pct"))
         leading = (
-            f"Wholesale two-month move {pct(r.m_mom2, 2)}%; last shop-price monthly change {pct(r.c_mom_prev, 2)}%"
+            f"Wholesale two-month move {pct_txt(r.m_mom2, 2)}%; last shop-price monthly change {pct_txt(r.c_mom_prev, 2)}%"
         )
         calls.append(dict(
             commodity=r.label,

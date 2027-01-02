@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -15,6 +16,7 @@ from engine.ingestion.cache import SnapshotCache
 DEFAULT_UA = "data-hunter-report-factory/0.1 (research; contact via data-hunter)"
 
 # Strict bounds so a slow Indian government or port feed cannot stall a CI job.
+# The local harness sets DATAHUNTER_HTTP_PROFILE=local for a home-PC budget.
 CONNECT_TIMEOUT_S = 10
 READ_TIMEOUT_S = 20
 DEFAULT_TIMEOUT = (CONNECT_TIMEOUT_S, READ_TIMEOUT_S)
@@ -22,6 +24,9 @@ MAX_ATTEMPTS = 2  # initial try + at most 1 retry
 DEFAULT_BACKOFF_S = 0.5
 MAX_RETRY_AFTER_S = 2.0
 HOST_FAILURE_THRESHOLD = 2
+LOCAL_CONNECT_TIMEOUT_S = 20
+LOCAL_READ_TIMEOUT_S = 45
+LOCAL_MAX_RETRY_AFTER_S = 20.0
 
 
 class FetchError(RuntimeError):
@@ -80,16 +85,27 @@ class FixtureStore:
         return key in self.index or url in self.index
 
 
+def http_profile() -> str:
+    return (os.environ.get("DATAHUNTER_HTTP_PROFILE") or "").strip().lower()
+
+
+def timeout_budget() -> tuple[float, float, float]:
+    if http_profile() == "local":
+        return LOCAL_CONNECT_TIMEOUT_S, LOCAL_READ_TIMEOUT_S, LOCAL_MAX_RETRY_AFTER_S
+    return CONNECT_TIMEOUT_S, READ_TIMEOUT_S, MAX_RETRY_AFTER_S
+
+
 def bound_timeout(timeout: int | float | tuple | None = None) -> tuple[float, float]:
-    """Clamp any caller timeout to the strict connect/read budget."""
+    """Clamp any caller timeout to the connect/read budget for this profile."""
+    connect_cap, read_cap, _retry = timeout_budget()
     if timeout is None:
-        return DEFAULT_TIMEOUT
+        return (connect_cap, read_cap)
     if isinstance(timeout, (tuple, list)) and len(timeout) == 2:
-        connect = min(float(timeout[0]), CONNECT_TIMEOUT_S)
-        read = min(float(timeout[1]), READ_TIMEOUT_S)
+        connect = min(float(timeout[0]), connect_cap)
+        read = min(float(timeout[1]), read_cap)
         return (connect, read)
-    value = min(float(timeout), READ_TIMEOUT_S)
-    return (min(CONNECT_TIMEOUT_S, value), value)
+    value = min(float(timeout), read_cap)
+    return (min(connect_cap, value), value)
 
 
 def bound_attempts(retries: int | None = None) -> int:
@@ -296,7 +312,7 @@ class HttpClient:
         header = response.headers.get("Retry-After")
         if header:
             try:
-                return min(max(float(header), 0.5), MAX_RETRY_AFTER_S)
+                return min(max(float(header), 0.5), timeout_budget()[2])
             except ValueError:
                 pass
         return min(backoff, DEFAULT_BACKOFF_S)

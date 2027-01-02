@@ -125,13 +125,37 @@ Use the `*.pages.dev` hostname Cloudflare shows for the project. The apex domain
 
 `.github/workflows/portal.yml` builds the static site and deploys it to GitHub Pages for `bagadb/datahunter`. On merge to `master` it stamps `approval_status: approved` and publishes pre-built outputs when they are present, otherwise it rebuilds from the offline fixtures.
 
+## Data Hunter Harness (this PC)
+
+The daily work now runs on your Windows desktop. GitHub Pages only hosts the published site.
+
+One-command start:
+
+```bat
+start-harness.bat
+```
+
+or in PowerShell:
+
+```powershell
+.\start-harness.ps1
+```
+
+The script creates `.venv` if needed, installs dependencies, and binds the harness to `0.0.0.0:8787` so a phone on the same Wi-Fi can open it.
+
+1. Install Python 3.11+ and Git. Keep this repository cloned on the PC that will publish.
+2. Start LM Studio, load `gemma-4-12b-it-uncensored-heretic`, set context to 16K, GPU only, and start the local OpenAI-compatible server on port `1234`.
+3. Optional: set `GROQ_API_KEY` if you want Groq (`openai/gpt-oss-120b`) as the fallback when LM Studio is down.
+4. Run `start-harness.bat`.
+5. On this PC open `http://127.0.0.1:8787`. On your phone open `http://<pc-wifi-ip>:8787`.
+
+The Reports screen shows last run, next scheduled run, validation, freshness, who wrote each commentary section, logs, preview, Approve / Reject, and Publish now. Lab and Catalogue are in the bottom nav; Catalogue opens the existing 4,305-source browser. If the PC was off at 07:00 IST, that slot is recorded as skipped and is not caught up.
+
+Publishing uses your local git credentials, commits the approved outputs, and pushes `master`. GitHub Pages then updates `https://datahunter.shreyasl.work`.
+
 ## Schedule
 
-GitHub Actions is the primary free ($0) daily compute runner.
-
-`.github/workflows/daily_reports.yml` runs at `30 1 * * *` (07:00 IST) and on `workflow_dispatch`. Optional inputs are `run_date` (`YYYY-MM-DD`, default today in Asia/Kolkata) and `offline` (boolean, default false). The job times out after 15 minutes, uses `concurrency` to prevent overlapping runs, and authenticates with the built-in `GITHUB_TOKEN` (`contents: write`, `pull-requests: write`). No extra PAT or credit card is required.
-
-The workflow runs `food_intelligence` and `trade_intelligence` (`--mode both`), stamps `approval_status: pending_review` with `engine/publish.py`, sanity-checks the portal, commits `output/<product>/<YYYY-MM-DD>/` and `output/<product>/latest/` onto `reports/<YYYY-MM-DD>`, and opens or updates a human-in-the-loop review pull request against `master`. Merge that pull request after review to publish `datahunter.shreyasl.work`.
+`.github/workflows/daily_reports.yml` no longer has a cron. `workflow_dispatch` remains for a manual cloud run if you ever need it. The harness scheduler is the daily runner.
 
 Live HTTP fetches use a 10s connect timeout, a 20s read timeout, and at most one retry. If a live source fails or times out, the run falls back to the bundled fixture or cached snapshot for that source and records the failure, fallback, and stale freshness in `run_summary.json` and `/bts/`. A failed live fetch is never marked as a successful live pull.
 
@@ -155,4 +179,4 @@ If those secrets are unset or the endpoint is unreachable, commentary falls back
 6. Every report records run date, freshness, git SHA, code version, and generation status.
 7. `--mode client` writes the commercial PDF and CSV pack. `--mode personal` writes Markdown, HTML, and exploratory outputs. `--mode both` writes all of them.
 8. The LLM never invents numbers. Every report carries a grounded `catchy_headline` and `layman_summary`.
-9. Fresh runs start as `pending_review`. Publishing to the live portal waits for a human merge.
+9. Fresh runs start as `pending_review`. Publishing to the live portal waits for Approve in the harness, unless auto-publish is turned on for that report.

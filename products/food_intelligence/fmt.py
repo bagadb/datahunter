@@ -13,9 +13,18 @@ def sgn(x, d=1, plus=True):
 
 
 def nstates(n):
-    """'1 state', '2 states', '0 states'."""
+    """'1 state', '2 states', '0 states'. Missing counts stay n/a, never nan."""
+    if n is None or pd.isna(n):
+        return "n/a states"
     n = int(n)
     return f"{n} state" if n == 1 else f"{n} states"
+
+
+def nstates_count(n) -> str:
+    """Plain integer state count, or n/a when the value is missing."""
+    if n is None or pd.isna(n):
+        return "n/a"
+    return str(int(n))
 
 
 def na(x, d=1, sign=False, suf=""):

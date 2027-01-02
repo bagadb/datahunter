@@ -45,6 +45,15 @@ def pressure_formula_ok(df: pd.DataFrame, atol: float = 0.01) -> tuple[bool, flo
     return bool(np.allclose(calc, scored.pressure_score, atol=atol)), diff
 
 
+def _read_csv(path: Path) -> pd.DataFrame:
+    if not path.exists() or path.stat().st_size <= 1:
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path)
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
+
+
 def run_checks(ctx, analysis) -> list[CheckResult]:
     res: list[CheckResult] = []
 
@@ -52,7 +61,11 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
         res.append(CheckResult(name=name, ok=bool(ok), detail=str(detail) if detail else ""))
 
     out = ctx.output_dir
-    df = pd.read_csv(out / "pressure_scores.csv")
+    df = _read_csv(out / "pressure_scores.csv")
+    if df.empty or "signal" not in df.columns:
+        chk("pressure_scores.csv has scored rows", False, "missing or empty pressure_scores.csv")
+        (out / "verification_report.txt").write_text("FAIL pressure_scores.csv has scored rows\n")
+        return res
     summ = json.loads((out / "run_summary.json").read_text())
     pdf = out / "food_inflation_report.pdf"
     if not pdf.exists():
@@ -111,10 +124,13 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     chk("PDF: no High/Medium/Low confidence tiers shown; 'guaranteed' only appears negated",
         not re.search(r"(high|medium|low) confidence|confidence: ?(high|medium|low)", low) and g_ok and "confidence tiers are retired" in low)
 
-    st = pd.read_csv(out / "mandi_states.csv")
-    cp = pd.read_csv(out / "cpi_items.csv")
+    st = _read_csv(out / "mandi_states.csv")
+    cp = _read_csv(out / "cpi_items.csv")
     mism = []
     my, mm = map(int, summ["mandi_latest_month"].split("-"))
+    if st.empty or "label" not in st.columns:
+        mism.append("mandi_states.csv empty")
+        st = pd.DataFrame(columns=["label", "year", "month", "price", "price_prev_month", "price_prev_year"])
     for r in df.itertuples():
         s = st[(st.label == r.commodity) & (st.year == my) & (st.month == mm)]
         a = s.dropna(subset=["price", "price_prev_month"])
@@ -130,6 +146,9 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     if summ.get("cpi_latest_month"):
         cm_y, cm_m = map(int, summ["cpi_latest_month"].split("-"))
         cmis = []
+        if cp.empty or "label" not in cp.columns:
+            cmis.append("cpi_items.csv empty")
+            cp = pd.DataFrame(columns=["label", "year", "month", "sector", "inflation"])
         for r in df.itertuples():
             x = cp[(cp.label == r.commodity) & (cp.year == cm_y) & (cp.month == cm_m) & (cp.sector == "Combined")]
             v = x.inflation.iloc[0] if len(x) else np.nan
@@ -143,11 +162,15 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
         wheat[["trail_corr_k0", "trail_corr_k1", "trail_hit_k0"]].isna().all(axis=None) if len(wheat) else False)
 
     hist_dir = history.history_dir(ctx.workdir)
-    nat_live = pd.read_csv(out / "mandi_national.csv")
-    nat_h = pd.read_csv(hist_dir / "mandi_history_national.csv")
+    nat_live = _read_csv(out / "mandi_national.csv")
+    nat_h = _read_csv(hist_dir / "mandi_history_national.csv")
     cur = summ["run_date"]
     cur_ym = int(cur[:4]) * 100 + int(cur[5:7])
-    chk("history store holds closed months only (no month-to-date)", nat_h.ym.max() < cur_ym, f"max stored={nat_h.ym.max()} < {cur_ym}")
+    if nat_h.empty or "ym" not in nat_h.columns:
+        chk("history store holds closed months only (no month-to-date)", False, "history store empty")
+        nat_h = pd.DataFrame(columns=["label", "year", "month", "price", "ym"])
+    else:
+        chk("history store holds closed months only (no month-to-date)", nat_h.ym.max() < cur_ym, f"max stored={nat_h.ym.max()} < {cur_ym}")
     mrg = nat_live[nat_live.ym < cur_ym].merge(nat_h, on=["label", "ym"], suffixes=("", "_h"))
     chk("stored closed months equal this run's live pull", np.allclose(mrg.price, mrg.price_h, equal_nan=True) and len(mrg) > 20, f"{len(mrg)} rows compared")
     formula_df = analysis.get("table")
@@ -167,7 +190,7 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     commodities = commodities_from_config(ctx.config)
     nat_c, cpi_c = history.load_store(hist_dir)
     nat_c = nat_c[nat_c.ym < cur_ym]
-    w = pd.read_csv(out / "cpi_weights.csv")
+    w = _read_csv(out / "cpi_weights.csv")
     sig_full = history.replay_signals(nat_c, w, int(nat_c.ym.max()), commodities)
     rng = np.random.default_rng(3)
     leaks = []
@@ -247,17 +270,24 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     chk("value labels use point-offset padding (>=7pt) on both signs",
         "xytext=(7 if val >= 0 else -7, 0)" in src and 'textcoords="offset points"' in src)
 
-    lay = {d_["chart"]: d_ for d_ in json.loads((out / "chart_layout_checks.json").read_text())}
-    for nm, dd in lay.items():
-        chk(f"{nm}: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)",
-            dd["n_text_text"] == dd["n_text_bar"] == dd["n_ylabel"] == dd["n_title"] == dd["n_outside"] == 0,
-            str({k: dd[k] for k in ("n_text_text", "n_text_bar", "n_ylabel", "n_title", "n_outside")}))
-    chk("early_warning: >=25px clear gap between the subtitle lines and the plot titles",
-        lay["early_warning"]["gap_px_between_last_subtitle_and_plot_titles"] >= 25,
-        str(lay["early_warning"]["gap_px_between_last_subtitle_and_plot_titles"]))
-    chk("score_drivers: >=20px clear gap between subtitle lines and plot",
-        lay["score_drivers"]["gap_px_between_last_subtitle_and_plot_titles"] >= 20,
-        str(lay["score_drivers"]["gap_px_between_last_subtitle_and_plot_titles"]))
+    layout_path = out / "chart_layout_checks.json"
+    if not layout_path.exists():
+        chk("chart layout checks exist", False, "charts were not rendered because no commodity could be scored")
+        lay = {}
+    else:
+        lay = {d_["chart"]: d_ for d_ in json.loads(layout_path.read_text())}
+        for nm, dd in lay.items():
+            chk(f"{nm}: zero text/text, text/bar, y-label/plot, title and outside-figure overlaps (measured from rendered bounding boxes)",
+                dd["n_text_text"] == dd["n_text_bar"] == dd["n_ylabel"] == dd["n_title"] == dd["n_outside"] == 0,
+                str({k: dd[k] for k in ("n_text_text", "n_text_bar", "n_ylabel", "n_title", "n_outside")}))
+        if "early_warning" in lay:
+            chk("early_warning: >=25px clear gap between the subtitle lines and the plot titles",
+                lay["early_warning"]["gap_px_between_last_subtitle_and_plot_titles"] >= 25,
+                str(lay["early_warning"]["gap_px_between_last_subtitle_and_plot_titles"]))
+        if "score_drivers" in lay:
+            chk("score_drivers: >=20px clear gap between subtitle lines and plot",
+                lay["score_drivers"]["gap_px_between_last_subtitle_and_plot_titles"] >= 20,
+                str(lay["score_drivers"]["gap_px_between_last_subtitle_and_plot_titles"]))
 
     import matplotlib
     matplotlib.use("Agg")
@@ -271,21 +301,40 @@ def run_checks(ctx, analysis) -> list[CheckResult]:
     plt.close(f_)
     chk("overlap detector self-test flags a deliberately overlapping figure",
         badf["n_text_text"] >= 1 and badf["n_text_bar"] >= 1, f"text_text={badf['n_text_text']} text_bar={badf['n_text_bar']}")
-    im3 = Image.open(out / "score_drivers.png")
-    a3 = np.array(im3.convert("L"))
-    cols3 = np.where(a3.min(axis=0) < 200)[0]
-    chk("score_drivers.png is opaque RGB (no alpha/soft-mask layer)",
-        im3.mode == "RGB" and Image.open(out / "early_warning.png").mode == "RGB")
-    chk("score_drivers: widest label is Tur/Arhar (whole) * and >=30px whitespace sits to its left in the PNG",
-        str(lay["score_drivers"]["leftmost_ylabel"]).startswith("Tur/Arhar (whole)") and cols3.min() >= 30,
-        f"leftmost label={lay['score_drivers']['leftmost_ylabel']!r}, first dark px column={cols3.min()}")
+    if (out / "score_drivers.png").exists() and (out / "early_warning.png").exists() and "score_drivers" in lay:
+        im3 = Image.open(out / "score_drivers.png")
+        a3 = np.array(im3.convert("L"))
+        cols3 = np.where(a3.min(axis=0) < 200)[0]
+        chk("score_drivers.png is opaque RGB (no alpha/soft-mask layer)",
+            im3.mode == "RGB" and Image.open(out / "early_warning.png").mode == "RGB")
+        chk("score_drivers: widest label is Tur/Arhar (whole) * and >=30px whitespace sits to its left in the PNG",
+            str(lay["score_drivers"]["leftmost_ylabel"]).startswith("Tur/Arhar (whole)") and cols3.min() >= 30,
+            f"leftmost label={lay['score_drivers']['leftmost_ylabel']!r}, first dark px column={cols3.min()}")
+    else:
+        chk("score_drivers.png is opaque RGB (no alpha/soft-mask layer)", False, "chart images missing")
     chk("PDF chart images carry no soft-mask layer", " smask " not in imgs)
-    chk("no '1 states' anywhere; Wheat atta reads '1 state'",
-        not re.search(r"\b1 states\b", txt) and (re.search(r"Wheat atta[^\n]*\(1 state with", " ".join(txt.split())) is not None or "Wheat atta" not in txt))
+    wheat_n = None
+    if len(wheat):
+        raw_n = wheat.iloc[0].n_states_mom
+        wheat_n = None if pd.isna(raw_n) else int(raw_n)
+    wheat_phrase = None if wheat_n is None else (f"{wheat_n} state" if wheat_n == 1 else f"{wheat_n} states")
+    chk(
+        "no '1 states' anywhere; Wheat atta uses the matching state-count phrase",
+        not re.search(r"\b1 states\b", txt)
+        and (
+            "Wheat atta" not in txt
+            or wheat_phrase is None
+            or re.search(r"Wheat atta.{0,80}" + re.escape(wheat_phrase) + r" with", " ".join(txt.split())) is not None
+        ),
+        f"wheat_n={wheat_n}",
+    )
     allstates = re.findall(r"\b(\d+) (states?)\b", txt)
     chk("every 'N state(s)' phrase is correctly pluralised", all((n_ == "1") == (w_ == "state") for n_, w_ in allstates), f"{len(allstates)} phrases")
 
     for nm in ["early_warning.png", "score_drivers.png"]:
+        if not (out / nm).exists():
+            chk(f"{nm}: nothing touches the image edges (no clipping)", False, "chart image missing")
+            continue
         im = np.array(Image.open(out / nm).convert("L"))
         edge = [im[:3, :].min(), im[-3:, :].min(), im[:, :3].min(), im[:, -3:].min()]
         chk(f"{nm}: nothing touches the image edges (no clipping)", min(edge) > 245, f"edge min px={min(edge)}")

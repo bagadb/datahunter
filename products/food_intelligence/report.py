@@ -38,7 +38,7 @@ def _markdown(analysis, summary) -> str:
         lines.append(
             f"| {r.commodity} | {r.signal_detail} | {na(r.pressure_score, 2, True)} | "
             f"{na(r.mandi_mom_pct, 1, True)}% | {na(r.mandi_yoy_pct, 1, True)}% | "
-            f"{na(r.cpi_yoy_pct, 2, True)}% | {int(r.n_states_mom)} |"
+            f"{na(r.cpi_yoy_pct, 2, True)}% | {('n/a' if pd.isna(r.n_states_mom) else int(r.n_states_mom))} |"
         )
     lines += ["", "## Insights", "", summary.get("commentary") or "Deterministic summary only.", "", "## Source freshness", ""]
     for src, row in (summary.get("freshness") or {}).items():
@@ -59,7 +59,7 @@ def _write_summary_stub(ctx, analysis, commentary):
     path = ctx.output_dir / "run_summary.json"
     if path.exists():
         existing = json.loads(path.read_text())
-    merged = {**summary, **existing, "commentary": commentary.text, "commentary_source": commentary.source,
+    merged = {**existing, **summary, "commentary": commentary.text, "commentary_source": commentary.source,
               "catchy_headline": commentary.catchy_headline, "layman_summary": commentary.layman_summary,
               "report_copy": commentary.report_copy, "backtest": analysis.get("backtest"),
               "freshness": ctx.freshness.as_dict()}

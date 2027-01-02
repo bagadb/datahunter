@@ -5,11 +5,13 @@ Uses engine.ingestion for retry/backoff (429/5xx), raw snapshots, and fixtures.
 from __future__ import annotations
 
 import io
+import json
 import os
 import random
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 
@@ -83,16 +85,63 @@ def agmarknet_month(http, cfg, cmdt_id, year, month):
     return pd.DataFrame(rows), average
 
 
-def fetch_agmarknet(http, cfg, commodities, months, status, workers=3, polite=True):
+def _prev_month(year: int, month: int) -> tuple[int, int]:
+    return (year, month - 1) if month > 1 else (year - 1, 12)
+
+
+def agmarknet_month_cache_dir(workdir: Path) -> Path:
+    path = Path(workdir) / "data" / "food_intelligence" / "agmarknet_months"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _closed_month_cache_path(cache_dir: Path, cmdt_id: int, year: int, month: int) -> Path:
+    return Path(cache_dir) / f"{cmdt_id}_{year}_{month:02d}.json"
+
+
+def _month_needs_live_fetch(year: int, month: int, run_date: date | None) -> bool:
+    """Current and previous calendar months can still revise; older months do not."""
+    if run_date is None:
+        return True
+    current = (run_date.year, run_date.month)
+    previous = _prev_month(*current)
+    return (year, month) in {current, previous}
+
+
+def fetch_agmarknet(http, cfg, commodities, months, status, workers=3, polite=True, cache_dir=None, run_date=None):
     jobs = [(c, y, m) for c in commodities for (y, m) in months]
     nat, st, errors = [], [], []
+    cache_hits = 0
+    live_calls = 0
 
     def work(job):
+        nonlocal cache_hits, live_calls
         (label, cid, _, _), y, m = job
+        cached_path = _closed_month_cache_path(cache_dir, cid, y, m) if cache_dir else None
+        if (
+            cached_path is not None
+            and cached_path.exists()
+            and not _month_needs_live_fetch(y, m, run_date)
+            and getattr(http, "fixtures", None) is None
+        ):
+            try:
+                payload = json.loads(cached_path.read_text())
+                sdf = pd.DataFrame(payload.get("rows") or [])
+                avg = payload.get("average") or {}
+                cache_hits += 1
+                return label, y, m, sdf, avg, None
+            except Exception:  # noqa: BLE001
+                pass
         if polite:
             pace_live_source(http)
         try:
             sdf, avg = agmarknet_month(http, cfg, cid, y, m)
+            live_calls += 1
+            if cached_path is not None and getattr(http, "fixtures", None) is None:
+                cached_path.write_text(json.dumps({
+                    "rows": sdf.to_dict("records") if sdf is not None else [],
+                    "average": avg,
+                }, default=str))
             return label, y, m, sdf, avg, None
         except Exception as e:  # noqa: BLE001
             return label, y, m, None, None, str(e)
@@ -111,6 +160,8 @@ def fetch_agmarknet(http, cfg, commodities, months, status, workers=3, polite=Tr
         "calls": len(jobs), "failed": len(errors), "errors": errors[:10],
         "ok": len(errors) < len(jobs),
         "last_updated": f"{months[-1][0]}-{months[-1][1]:02d}" if months else None,
+        "cache_hits": cache_hits,
+        "live_calls": live_calls,
     }
     states = pd.concat(st, ignore_index=True) if st else pd.DataFrame()
     return pd.DataFrame(nat), states
@@ -266,19 +317,43 @@ def fetch_all(ctx):
         print("! could not validate Agmarknet ids:", e)
 
     months = month_list(int(cfg["thresholds"]["mandi_months"]), ctx.run_date)
-    print(f"Agmarknet: {len(commodities)} commodities x {len(months)} months ...")
-    nat_raw, states = fetch_agmarknet(
-        ctx.http, cfg, commodities, months, status,
-        workers=int(cfg["thresholds"].get("agmarknet_workers", 3)),
-        polite=ctx.offline_fixtures is None,
-    )
-    print("MoSPI CPI ...")
-    cpi, headline, cpi_ym = fetch_cpi(ctx.http, cfg, commodities, status, ctx.run_date)
-    weights = fetch_cpi_weights(ctx.http, cfg, status)
-    print("World Bank CCKP rainfall ...")
-    rain, rain_coll = fetch_rainfall(ctx.http, cfg, status, ctx.run_date)
-    print("data.gov.in daily snapshot (freshness only) ...")
-    dgi = fetch_datagovin_snapshot(ctx.http, cfg, commodities, status, polite=ctx.offline_fixtures is None)
+    if ctx.source_enabled("agmarknet"):
+        print(f"Agmarknet: {len(commodities)} commodities x {len(months)} months ...")
+        nat_raw, states = fetch_agmarknet(
+            ctx.http, cfg, commodities, months, status,
+            workers=int(cfg["thresholds"].get("agmarknet_workers", 3)),
+            polite=ctx.offline_fixtures is None,
+            cache_dir=agmarknet_month_cache_dir(ctx.workdir),
+            run_date=ctx.run_date,
+        )
+    else:
+        print("Agmarknet: skipped (source turned off)")
+        nat_raw, states = pd.DataFrame(), pd.DataFrame()
+        status["agmarknet"] = {"ok": False, "skipped": True, "last_updated": None, "fetch_status": "disabled"}
+    if ctx.source_enabled("mospi_cpi"):
+        print("MoSPI CPI ...")
+        cpi, headline, cpi_ym = fetch_cpi(ctx.http, cfg, commodities, status, ctx.run_date)
+    else:
+        print("MoSPI CPI: skipped (source turned off)")
+        cpi, headline, cpi_ym = pd.DataFrame(), pd.DataFrame(), None
+        status["mospi_cpi"] = {"ok": False, "skipped": True, "last_updated": None, "fetch_status": "disabled"}
+    if ctx.source_enabled("cpi_weights"):
+        weights = fetch_cpi_weights(ctx.http, cfg, status)
+    else:
+        weights = pd.DataFrame(columns=["cpi_code", "cpi_item", "cpi_weight_pct"])
+        status["cpi_weights"] = {"ok": False, "skipped": True, "last_updated": None, "fetch_status": "disabled"}
+    if ctx.source_enabled("cckp"):
+        print("World Bank CCKP rainfall ...")
+        rain, rain_coll = fetch_rainfall(ctx.http, cfg, status, ctx.run_date)
+    else:
+        rain, rain_coll = pd.Series(dtype=float), None
+        status["cckp"] = {"ok": False, "skipped": True, "last_updated": None, "fetch_status": "disabled"}
+    if ctx.source_enabled("data_gov_in"):
+        print("data.gov.in daily snapshot (freshness only) ...")
+        dgi = fetch_datagovin_snapshot(ctx.http, cfg, commodities, status, polite=ctx.offline_fixtures is None)
+    else:
+        dgi = pd.DataFrame()
+        status["data_gov_in"] = {"ok": False, "skipped": True, "last_updated": None, "fetch_status": "disabled"}
 
     for key, row in status.items():
         ctx.freshness.record(

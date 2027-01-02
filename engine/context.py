@@ -25,6 +25,18 @@ class RunContext:
     freshness: FreshnessTracker
     offline_fixtures: Path | None = None
     extras: dict[str, Any] = field(default_factory=dict)
+    enabled_sources: dict[str, bool] | None = None
+
+    def source_enabled(self, name: str) -> bool:
+        if not self.enabled_sources:
+            return True
+        aliases = {"grid": "grid_india", "grid_india": "grid"}
+        if name in self.enabled_sources:
+            return bool(self.enabled_sources[name])
+        alt = aliases.get(name)
+        if alt and alt in self.enabled_sources:
+            return bool(self.enabled_sources[alt])
+        return True
 
     @property
     def run_id(self) -> str:

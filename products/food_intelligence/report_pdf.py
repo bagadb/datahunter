@@ -18,7 +18,7 @@ from reportlab.platypus import (
 )
 
 from engine.pdf.builder import LICENCE_FOOTER, client_footer_html
-from products.food_intelligence.fmt import nstates, sgn
+from products.food_intelligence.fmt import nstates, nstates_count, sgn
 
 NAVY = colors.HexColor("#0F1C2E")
 RED = colors.HexColor("#B42318")
@@ -70,7 +70,14 @@ def load(out_dir):
     out_dir = Path(out_dir)
     df = pd.read_csv(out_dir / "pressure_scores.csv")
     summ = json.loads((out_dir / "run_summary.json").read_text())
-    ctx = pd.read_csv(out_dir / "signal_context.csv") if (out_dir / "signal_context.csv").exists() else pd.DataFrame()
+    ctx_path = out_dir / "signal_context.csv"
+    if ctx_path.exists() and ctx_path.stat().st_size > 1:
+        try:
+            ctx = pd.read_csv(ctx_path)
+        except pd.errors.EmptyDataError:
+            ctx = pd.DataFrame()
+    else:
+        ctx = pd.DataFrame()
     df["pressure_score"] = pd.to_numeric(df.pressure_score)
     df = df.sort_values("pressure_score", ascending=False, na_position="last").reset_index(drop=True)
     for c in ("easing_but_rising", "watch_but_falling", "mandi_is_partial"):
@@ -481,7 +488,7 @@ def build_report(out_dir, pdf_path, mode="client"):
     if len(unscored):
         st.append(Paragraph(
             "<b>Not scored</b> (" + str(len(unscored)) + "): " + "; ".join(
-                f"<b>{r.commodity}</b> ({nstates(r.n_states_mom)} with a matched MoM price, {int(r.n_states_yoy)} with a YoY price this run)"
+                f"<b>{r.commodity}</b> ({nstates(r.n_states_mom)} with a matched MoM price, {nstates_count(r.n_states_yoy)} with a YoY price this run)"
                 for r in unscored.itertuples()
             ) + ". Nothing is imputed: a commodity without a usable current-month price and prior-year price simply gets no score.",
             bul, bulletText="•",
@@ -511,7 +518,7 @@ def build_report(out_dir, pdf_path, mode="client"):
             sig = "Watch**"
         basis = "MTD" if r.mandi_is_partial else "Closed"
         cov = f"{f(r.coverage_pct, 0, suf='%')}{' (thin)' if r.coverage_flag == 'thin' else ''}"
-        hit = f"{f(r.trail_hit_k0 * 100 if pd.notna(getattr(r, 'trail_hit_k0', np.nan)) else np.nan, 0, suf='%')} (n={int(r.trail_hit_n_k0)})" if pd.notna(getattr(r, "trail_hit_k0", np.nan)) else "n/a"
+        hit = f"{f(r.trail_hit_k0 * 100 if pd.notna(getattr(r, 'trail_hit_k0', np.nan)) else np.nan, 0, suf='%')} (n={nstates_count(getattr(r, 'trail_hit_n_k0', None))})" if pd.notna(getattr(r, "trail_hit_k0", np.nan)) else "n/a"
         spd = {"fast": "Fast (same month)", "slow": "Slow (next month)", "mixed": "Mixed", "weak": "Weak link"}.get(getattr(r, "speed_tag", None), "Unknown")
         trk = str(r.trail_link).title() if isinstance(getattr(r, "trail_link", None), str) and r.trail_link != "insufficient history" else "n/a"
         marks = ""
@@ -526,7 +533,7 @@ def build_report(out_dir, pdf_path, mode="client"):
             Paragraph(f(r.mandi_yoy_pct, 1, True), num),
             Paragraph(f(r.yoy_accel_pp, 1, True), num),
             Paragraph(f(r.pressure_score, 2, True), num),
-            sig, basis, f"{int(r.n_states_mom)} / {int(r.n_states_yoy)}", cov,
+            sig, basis, f"{nstates_count(r.n_states_mom)} / {nstates_count(r.n_states_yoy)}", cov,
             Paragraph(spd, cs),
             Paragraph(f(getattr(r, "trail_corr_k0", np.nan), 2), num),
             Paragraph(f(getattr(r, "trail_corr_k1", np.nan), 2), num),

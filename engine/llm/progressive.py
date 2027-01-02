@@ -174,8 +174,8 @@ def fallback_food_copy(evidence: dict) -> dict[str, Any]:
     )
     if onion_mixed and onion_row:
         why += (
-            f"Onions disagree: wholesale moved {onion_row.get('wholesale_2m_momentum_pct')}% over two months, "
-            f"while shop onion prices changed {onion_row.get('retail_mom_prev_pct')}% last month, so the call stays mixed."
+            f"Onions disagree: wholesale moved {_fmt_num(onion_row.get('wholesale_2m_momentum_pct'))}% over two months, "
+            f"while shop onion prices changed {_fmt_num(onion_row.get('retail_mom_prev_pct'))}% last month, so the call stays mixed."
         )
     else:
         why += "When the two sides disagree, or wholesale barely moved, the call stays mixed."
@@ -253,8 +253,8 @@ def _food_analyst_bullets(evidence: dict) -> list[str]:
         if not row:
             continue
         bullets.append(
-            f"{name}: wholesale {row.get('wholesale_mom_pct')}% this month and {row.get('wholesale_mom_prev_pct')}% last month; "
-            f"shop prices changed {row.get('retail_mom_prev_pct')}% last month; call {row.get('call')}."
+            f"{name}: wholesale {_fmt_num(row.get('wholesale_mom_pct'))}% this month and {_fmt_num(row.get('wholesale_mom_prev_pct'))}% last month; "
+            f"shop prices changed {_fmt_num(row.get('retail_mom_prev_pct'))}% last month; call {row.get('call')}."
         )
     if len(bullets) < 3:
         bullets.append("Python computed every call and hit rate from the stored wholesale and retail history.")
@@ -393,7 +393,15 @@ def _call_list_text(evidence: dict) -> str:
 def _fmt_num(value: Any) -> str:
     if value is None or value == "":
         return "n/a"
-    return str(value)
+    try:
+        if value != value:  # NaN
+            return "n/a"
+    except Exception:
+        pass
+    text = str(value)
+    if text.lower() in {"none", "nan", "nat"}:
+        return "n/a"
+    return text
 
 
 def _freshness_caveats(evidence: dict) -> str:
