@@ -1,0 +1,21 @@
+commodity,call,call_code,leading_signal,wholesale_mom_pct,wholesale_mom_prev_pct,wholesale_2m_momentum_pct,wholesale_yoy_pct,retail_mom_prev_pct,retail_yoy_prev_pct,wholesale_minus_retail_yoy_gap_pp,commodity_hit_rate_next_release_pct,commodity_calls_tested,same_direction_hit_rate_pct,same_direction_calls_tested,commodity_two_month_hit_rate_pct
+Potato,Likely pricier next,UP,Wholesale two-month move 5.94%; last shop-price monthly change 1.15%,0.1,5.9,5.94,-3.9,1.15,-16.73,12.9,84.8,66,85.4,41.0,73.8
+Chana (whole),Likely pricier next,UP,Wholesale two-month move 4.16%; last shop-price monthly change 3.93%,0.2,4.0,4.16,26.9,3.93,9.49,17.4,90.0,40,93.1,29.0,87.2
+Garlic,Likely pricier next,UP,Wholesale two-month move 3.79%; last shop-price monthly change 1.31%,2.1,1.7,3.79,-4.0,1.31,65.84,-69.8,96.7,61,97.2,36.0,95.0
+Chana dal,Likely pricier next,UP,Wholesale two-month move 3.29%; last shop-price monthly change 4.38%,1.6,1.7,3.29,3.0,4.38,12.12,-9.1,91.1,45,100.0,23.0,82.2
+Mustard oil,Likely pricier next,UP,Wholesale two-month move 3.09%; last shop-price monthly change 4.33%,1.4,1.7,3.09,-2.5,4.33,14.57,-17.1,82.0,50,83.3,36.0,80.9
+Rice,Likely pricier next,UP,Wholesale two-month move 2.79%; last shop-price monthly change 4.12%,1.1,1.7,2.79,2.2,4.12,17.21,-15.0,93.9,49,100.0,41.0,93.6
+Masur (whole),Likely pricier next,UP,Wholesale two-month move 2.29%; last shop-price monthly change 1.37%,0.6,1.7,2.29,1.0,1.37,5.35,-4.3,89.7,39,90.3,31.0,92.1
+Wheat,Likely pricier next,UP,Wholesale two-month move 2.19%; last shop-price monthly change 2.29%,0.5,1.7,2.19,1.8,2.29,5.18,-3.4,92.0,50,97.2,36.0,89.6
+Sugar,Likely pricier next,UP,Wholesale two-month move 1.09%; last shop-price monthly change 4.54%,-0.6,1.7,1.09,-1.1,4.54,32.64,-33.7,92.5,40,90.6,32.0,85.4
+Urad (whole),Likely pricier next,UP,Wholesale two-month move 0.89%; last shop-price monthly change 2.06%,-0.8,1.7,0.89,-1.5,2.06,13.81,-15.3,88.6,44,91.2,34.0,92.7
+Groundnut,Likely pricier next,UP,Wholesale two-month move 0.69%; last shop-price monthly change 1.24%,-1.0,1.7,0.69,-1.8,1.24,20.39,-22.2,83.3,42,87.1,31.0,82.5
+Tomato,Likely to cool off next,DOWN,Wholesale two-month move -14.36%; last shop-price monthly change -6.48%,-11.1,-3.2,-14.36,-41.8,-6.48,-19.23,-22.5,76.6,64,86.2,29.0,61.3
+Onion,Mixed,MIXED,Wholesale two-month move -17.51%; last shop-price monthly change 1.18%,-19.4,1.9,-17.51,76.2,1.18,117.87,-41.6,87.9,66,,,79.7
+Apple,Mixed,MIXED,Wholesale two-month move 1.65%; last shop-price monthly change -3.69%,-0.0,1.7,1.65,3.5,-3.69,16.57,-13.1,96.7,61,,,90.0
+Banana,Mixed,MIXED,Wholesale two-month move 0.79%; last shop-price monthly change -0.24%,-0.9,1.7,0.79,-1.4,-0.24,13.44,-14.8,81.6,49,,,77.1
+Green chilli,Mixed,MIXED,Wholesale two-month move 0.59%; last shop-price monthly change -4.15%,-1.1,1.7,0.59,-2.4,-4.15,5.86,-8.3,80.0,50,,,63.3
+Dry chillies,Mixed,MIXED,Wholesale two-month move -0.51%; last shop-price monthly change 1.78%,-2.2,1.7,-0.51,-5.0,1.78,24.73,-29.7,87.8,49,,,85.4
+Moong (whole),Mixed,MIXED,Wholesale two-month move 0.49%; last shop-price monthly change 2.02%,-1.2,1.7,0.49,-2.0,2.02,7.05,-9.0,88.4,43,,,90.2
+Tur/Arhar (whole),Mixed,MIXED,Wholesale two-month move 0.31%; last shop-price monthly change 5.08%,-0.5,0.8,0.31,29.7,5.08,20.77,8.9,88.6,44,,,90.5
+Ginger (green),Mixed,MIXED,Wholesale two-month move 0.19%; last shop-price monthly change -9.34%,-1.5,1.7,0.19,-3.2,-9.34,36.01,-39.2,95.2,63,,,91.8

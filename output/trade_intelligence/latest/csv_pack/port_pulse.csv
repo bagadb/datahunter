@@ -1,6 +1,6 @@
 port_id,port,locode,obs_date,cargo_t,cargo_baseline_t,cargo_vs_baseline_pct,cargo_ly_t,cargo_vs_ly_pct,teu,berthed,anchorage,occupancy_pct,berthing_lists,source,status
-paradip,Paradip,INPRT,2026-12-21,400414.0,376147.3333333333,6.451372777688191,512282.0,-21.837191234515362,n/a,9.0,11.0,56.25,n/a,https://www.paradipport.gov.in/uploads/2026/12/dtr2212.pdf,CONGESTED
-jnpa,JNPA,INNSA,2026-12-22,324182.15,n/a,n/a,n/a,n/a,27597.0,18.0,n/a,62.23,n/a,https://www.jnport.gov.in/uploads/content_manager/Daily_Status_20261222120902.pdf,NORMAL
-mangalore,New Mangalore,INNML,2026-12-22,n/a,n/a,n/a,n/a,n/a,n/a,9.0,10.0,56.25,n/a,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/22-12-2026.pdf,CONGESTED
+paradip,Paradip,INPRT,2026-12-23,646285.0,425732.2,51.80552469369242,472103.0,36.89491488086287,n/a,9.0,6.0,56.25,n/a,https://www.paradipport.gov.in/uploads/2026/12/dtr2412.pdf,ELEVATED
+jnpa,JNPA,INNSA,2026-12-24,227760.91,n/a,n/a,n/a,n/a,18993.0,17.0,n/a,70.06,n/a,https://www.jnport.gov.in/uploads/content_manager/Daily_Status_20261224121311.pdf,NORMAL
+mangalore,New Mangalore,INNML,2026-12-21,106603.0,n/a,n/a,n/a,n/a,n/a,14.0,6.0,87.5,n/a,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/21-12-2026_0.pdf,ELEVATED
 chennai,Chennai,INMAA,2026-12-21,18420.0,n/a,n/a,n/a,n/a,n/a,12.0,n/a,60.0,n/a,https://www.chennaiport.gov.in/api/static/default/vessel_report/pos.pdf,NORMAL
 deendayal,Deendayal,INIXY,2026-12-21,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,5.0,https://www.deendayalport.gov.in/api/berthing-status-page?populate=*,n/a
