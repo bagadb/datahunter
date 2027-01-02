@@ -50,6 +50,22 @@ VLLM_HOST_MARKERS = ("ngrok", "kaggle")
 LOCAL_HOSTS = ("localhost", "127.0.0.1")
 GPT_OSS_LAYER4_MAX_TOKENS = 1200
 MAX_LLM_RETRY_AFTER_S = 30.0
+LLM_CALLS: list[dict[str, Any]] = []
+LLM_ELAPSED_S = 0.0
+
+
+def reset_llm_calls() -> None:
+    global LLM_ELAPSED_S
+    LLM_CALLS.clear()
+    LLM_ELAPSED_S = 0.0
+
+
+def llm_call_log() -> list[dict[str, Any]]:
+    return list(LLM_CALLS)
+
+
+def llm_elapsed_s() -> float:
+    return round(LLM_ELAPSED_S, 3)
 
 
 @dataclass
@@ -523,19 +539,80 @@ def _numeric_retry_after(response: requests.Response) -> float | None:
     return min(max(value, 0.0), MAX_LLM_RETRY_AFTER_S)
 
 
+def _usage_tokens(payload: dict[str, Any]) -> tuple[int | None, int | None]:
+    usage = payload.get("usage") if isinstance(payload, dict) else None
+    if not isinstance(usage, dict):
+        return None, None
+    prompt = usage.get("prompt_tokens")
+    completion = usage.get("completion_tokens")
+    try:
+        prompt_n = int(prompt) if prompt is not None else None
+    except (TypeError, ValueError):
+        prompt_n = None
+    try:
+        completion_n = int(completion) if completion is not None else None
+    except (TypeError, ValueError):
+        completion_n = None
+    return prompt_n, completion_n
+
+
 def _post_chat_completions(
     url: str,
     headers: dict[str, str],
     payload: dict[str, Any],
     timeout: tuple[int, int],
 ) -> str:
-    response = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    delay = _numeric_retry_after(response)
-    if delay is not None:
-        time.sleep(delay)
+    global LLM_ELAPSED_S
+    retries = 0
+    t0 = time.perf_counter()
+    response = None
+    try:
         response = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    response.raise_for_status()
-    return str(response.json()["choices"][0]["message"]["content"])
+        delay = _numeric_retry_after(response)
+        if delay is not None:
+            retries = 1
+            time.sleep(delay)
+            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        latency = time.perf_counter() - t0
+        LLM_ELAPSED_S += latency
+        response.raise_for_status()
+        body = response.json()
+        content = str(body["choices"][0]["message"]["content"])
+    except Exception as exc:  # noqa: BLE001
+        latency = time.perf_counter() - t0
+        if response is None:
+            LLM_ELAPSED_S += latency
+        LLM_CALLS.append({
+            "provider_url": url,
+            "model": payload.get("model"),
+            "http_status": getattr(response, "status_code", None),
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "tokens_per_sec": None,
+            "latency_ms": round(latency * 1000, 1),
+            "retries": retries,
+            "json_mode": bool(payload.get("response_format")),
+            "error": str(exc),
+        })
+        raise
+    latency = time.perf_counter() - t0
+    prompt_tokens, completion_tokens = _usage_tokens(body)
+    tps = None
+    if completion_tokens and latency > 0:
+        tps = round(completion_tokens / latency, 2)
+    LLM_CALLS.append({
+        "provider_url": url,
+        "model": payload.get("model"),
+        "http_status": getattr(response, "status_code", None),
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "tokens_per_sec": tps,
+        "latency_ms": round(latency * 1000, 1),
+        "retries": retries,
+        "json_mode": bool(payload.get("response_format")),
+        "error": None,
+    })
+    return content
 
 
 def _chat_payload(cfg: dict[str, str], prompt: str, json_mode: bool) -> dict[str, Any]:
@@ -647,22 +724,27 @@ def _generate_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> 
     status: dict[str, str] = {}
     llm_sections = 0
     for section in progressive.SECTIONS:
+        before = len(LLM_CALLS)
         try:
             raw = _call_section(cfg, evidence, section, timeout)
         except Exception as exc:  # noqa: BLE001
             status[section] = f"fallback: LLM call failed: {exc}"
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         parsed = progressive.parse_section_copy(raw, section)
         if not parsed:
             status[section] = "fallback: rejected unstructured LLM section copy"
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         issues = progressive.validate_section(parsed, evidence, section, fabricated_numbers)
         if issues:
             status[section] = "fallback: rejected LLM narrative: " + "; ".join(issues)
+            _mark_section_calls(before, section, cfg, accepted=False, reason=status[section])
             continue
         copy = progressive.apply_section(copy, parsed, section)
         status[section] = "llm"
         llm_sections += 1
+        _mark_section_calls(before, section, cfg, accepted=True, reason=None)
 
     detail = progressive.section_status_detail(status)
     if llm_sections == 0:
@@ -685,6 +767,15 @@ def _generate_progressive(cfg: dict[str, str], evidence: dict, timeout: int) -> 
         layman_summary=copy["layer1_whats_coming"],
         report_copy=copy,
     )
+
+
+def _mark_section_calls(start: int, section: str, cfg: dict[str, str], *, accepted: bool, reason: str | None) -> None:
+    for row in LLM_CALLS[start:]:
+        row["section"] = section
+        row["provider"] = cfg.get("provider") or cfg.get("base_url")
+        row["model"] = cfg.get("model") or row.get("model")
+        row["accepted"] = accepted
+        row["rejection_reason"] = reason
 
 
 def _commentary_used_llm(result: CommentaryResult) -> bool:
@@ -736,6 +827,7 @@ def _generate_with_cfg(cfg: dict[str, str], evidence: dict, timeout: int | None)
 
 
 def generate_commentary(evidence: dict, timeout: int | None = None) -> CommentaryResult:
+    reset_llm_calls()
     fallback = fallback_narrative(evidence)
     cfg = llm_config()
     if not llm_configured(cfg):

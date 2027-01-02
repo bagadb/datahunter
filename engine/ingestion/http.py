@@ -139,9 +139,81 @@ class HttpClient:
         self.calls = 0
         self.failures = 0
         self.fallback_events: list[dict[str, Any]] = []
+        self.request_log: list[dict[str, Any]] = []
         self._host_failures: dict[str, int] = {}
         self._open_hosts: set[str] = set()
         self._lock = threading.Lock()
+
+    def _log_request(
+        self,
+        url: str,
+        *,
+        mode: str,
+        status: int | None,
+        nbytes: int,
+        latency_ms: float,
+        retries: int = 0,
+        http_429: int = 0,
+        error: str | None = None,
+    ) -> None:
+        row = {
+            "url": url,
+            "mode": mode,
+            "http_status": status,
+            "bytes": int(nbytes or 0),
+            "latency_ms": round(float(latency_ms), 1),
+            "retries": int(retries),
+            "http_429": int(http_429),
+            "error": error,
+            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        with self._lock:
+            self.request_log.append(row)
+
+    def source_stats(self) -> list[dict[str, Any]]:
+        from engine.ingestion.fallback import source_for_url
+
+        grouped: dict[str, dict[str, Any]] = {}
+        with self._lock:
+            rows = list(self.request_log)
+        for row in rows:
+            source = source_for_url(str(row.get("url") or "")) or "other"
+            bucket = grouped.setdefault(source, {
+                "source": source,
+                "requests": 0,
+                "retries": 0,
+                "http_429": 0,
+                "bytes": 0,
+                "latency_ms": 0.0,
+                "modes": {},
+                "statuses": {},
+                "last_status": None,
+                "fetched_at": None,
+                "errors": [],
+            })
+            bucket["requests"] += 1
+            bucket["retries"] += int(row.get("retries") or 0)
+            bucket["http_429"] += int(row.get("http_429") or 0)
+            bucket["bytes"] += int(row.get("bytes") or 0)
+            bucket["latency_ms"] += float(row.get("latency_ms") or 0)
+            mode = str(row.get("mode") or "unknown")
+            bucket["modes"][mode] = bucket["modes"].get(mode, 0) + 1
+            status = row.get("http_status")
+            if status is not None:
+                key = str(status)
+                bucket["statuses"][key] = bucket["statuses"].get(key, 0) + 1
+                bucket["last_status"] = status
+            bucket["fetched_at"] = row.get("fetched_at") or bucket["fetched_at"]
+            if row.get("error"):
+                bucket["errors"].append(row["error"])
+        out = []
+        for bucket in grouped.values():
+            n = max(bucket["requests"], 1)
+            bucket["latency_ms_avg"] = round(bucket["latency_ms"] / n, 1)
+            bucket["latency_ms"] = round(bucket["latency_ms"], 1)
+            bucket["errors"] = bucket["errors"][:5]
+            out.append(bucket)
+        return sorted(out, key=lambda r: r["source"])
 
     def ingestion_summary(self) -> dict[str, Any]:
         with self._lock:
@@ -153,6 +225,8 @@ class HttpClient:
             "live_failures": len(events),
             "fallbacks": events,
             "circuit_open_hosts": open_hosts,
+            "requests": list(self.request_log),
+            "source_stats": self.source_stats(),
         }
 
     def get_json(
@@ -167,19 +241,32 @@ class HttpClient:
         if use_cache:
             cached = self.cache.read_json(url, params)
             if cached is not None:
-                return self.cache.unwrap_json(cached)
+                data = self.cache.unwrap_json(cached)
+                self._log_request(url, mode="cache", status=None, nbytes=len(json.dumps(data, default=str)), latency_ms=0)
+                return data
         if self.fixtures is not None:
             data = self.fixtures.lookup_json(url, params)
             self.cache.write_json(url, params, data, resolved_url=FixtureStore.key(url, params))
             self._count_call()
+            self._log_request(url, mode="fixture", status=None, nbytes=len(json.dumps(data, default=str)), latency_ms=0)
             return data
+        t0 = time.perf_counter()
         try:
             data, resolved = self._request_json(
                 url, params, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
             )
+            n429 = self._take_429()
+            self._log_request(
+                url, mode="live", status=200, nbytes=len(json.dumps(data, default=str)),
+                latency_ms=(time.perf_counter() - t0) * 1000, retries=n429, http_429=n429,
+            )
         except FetchError as exc:
             data = self._fallback_json(url, params, str(exc))
             resolved = FixtureStore.key(url, params)
+            self._log_request(
+                url, mode="fallback_fixture", status=None, nbytes=len(json.dumps(data, default=str)),
+                latency_ms=(time.perf_counter() - t0) * 1000, error=str(exc),
+            )
         self.cache.write_json(url, params, data, resolved_url=resolved)
         return data
 
@@ -196,18 +283,27 @@ class HttpClient:
         if use_cache:
             cached = self.cache.read_bytes(url, filename)
             if cached is not None:
+                self._log_request(url, mode="cache", status=None, nbytes=len(cached), latency_ms=0)
                 return cached
         if self.fixtures is not None:
             content = self.fixtures.lookup_bytes(url, params)
             self.cache.write_bytes(url, content, filename)
             self._count_call()
+            self._log_request(url, mode="fixture", status=None, nbytes=len(content), latency_ms=0)
             return content
+        t0 = time.perf_counter()
         try:
             content = self._request_bytes(
                 url, params, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
             )
+            n429 = self._take_429()
+            self._log_request(url, mode="live", status=200, nbytes=len(content), latency_ms=(time.perf_counter() - t0) * 1000, retries=n429, http_429=n429)
         except FetchError as exc:
             content = self._fallback_bytes(url, params, str(exc))
+            self._log_request(
+                url, mode="fallback_fixture", status=None, nbytes=len(content),
+                latency_ms=(time.perf_counter() - t0) * 1000, error=str(exc),
+            )
         self.cache.write_bytes(url, content, filename)
         return content
 
@@ -233,18 +329,28 @@ class HttpClient:
         cache_key = "POST " + FixtureStore.key(url, payload)
         cached = self.cache.read_json(cache_key, None)
         if cached is not None:
-            return self.cache.unwrap_json(cached)
+            data = self.cache.unwrap_json(cached)
+            self._log_request(url, mode="cache", status=None, nbytes=len(json.dumps(data, default=str)), latency_ms=0)
+            return data
         if self.fixtures is not None:
             data = json.loads(self.fixtures.lookup_post_bytes(url, payload).decode())
             self.cache.write_json(cache_key, None, data, resolved_url=cache_key)
             self._count_call()
+            self._log_request(url, mode="fixture", status=None, nbytes=len(json.dumps(data, default=str)), latency_ms=0)
             return data
+        t0 = time.perf_counter()
         try:
             data = self._request_post_json(
                 url, payload or {}, bound_attempts(retries), bound_timeout(timeout), bound_backoff(backoff)
             )
+            n429 = self._take_429()
+            self._log_request(url, mode="live", status=200, nbytes=len(json.dumps(data, default=str)), latency_ms=(time.perf_counter() - t0) * 1000, retries=n429, http_429=n429)
         except FetchError as exc:
             data = self._fallback_post_json(url, payload, str(exc))
+            self._log_request(
+                url, mode="fallback_fixture", status=None, nbytes=len(json.dumps(data, default=str)),
+                latency_ms=(time.perf_counter() - t0) * 1000, error=str(exc),
+            )
         self.cache.write_json(cache_key, None, data, resolved_url=url)
         return data
 
@@ -258,6 +364,16 @@ class HttpClient:
     def _circuit_open(self, url: str) -> bool:
         with self._lock:
             return self._host(url) in self._open_hosts
+
+    def _note_429(self, url: str) -> None:
+        with self._lock:
+            self._pending_429 = getattr(self, "_pending_429", 0) + 1
+
+    def _take_429(self) -> int:
+        with self._lock:
+            n = getattr(self, "_pending_429", 0)
+            self._pending_429 = 0
+            return n
 
     def _note_host_success(self, url: str) -> None:
         host = self._host(url)
@@ -331,6 +447,8 @@ class HttpClient:
                 r = self.session.get(url, params=params, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
+                    if r.status_code == 429:
+                        self._note_429(url)
                     self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:
@@ -368,6 +486,8 @@ class HttpClient:
                 r = self.session.get(url, params=params, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
+                    if r.status_code == 429:
+                        self._note_429(url)
                     self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:
@@ -405,6 +525,8 @@ class HttpClient:
                 r = self.session.post(url, json=payload, timeout=timeout)
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"HTTP {r.status_code}: {r.text[:200]}"
+                    if r.status_code == 429:
+                        self._note_429(url)
                     self._maybe_sleep(attempt, attempts, self._retry_after(r, backoff))
                     continue
                 if r.status_code != 200:

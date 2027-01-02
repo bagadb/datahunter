@@ -68,6 +68,9 @@ class HarnessDB:
         self._conn.row_factory = sqlite3.Row
         with self._lock:
             self._conn.executescript(SCHEMA)
+            cols = {row[1] for row in self._conn.execute("PRAGMA table_info(publishes)").fetchall()}
+            if "commit_sha" not in cols:
+                self._conn.execute("ALTER TABLE publishes ADD COLUMN commit_sha TEXT")
             self._conn.commit()
 
     def close(self) -> None:
@@ -200,6 +203,20 @@ class HarnessDB:
         with self._lock:
             self._conn.execute(f"UPDATE publishes SET {cols} WHERE id = ?", values)
             self._conn.commit()
+
+    def list_publishes(self, product: str | None = None, limit: int = 30) -> list[dict[str, Any]]:
+        with self._lock:
+            if product:
+                rows = self._conn.execute(
+                    "SELECT * FROM publishes WHERE product = ? ORDER BY id DESC LIMIT ?",
+                    (product, limit),
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM publishes ORDER BY id DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        return [dict(r) for r in rows]
 
     def latest_publish(self, product: str | None = None) -> dict[str, Any] | None:
         with self._lock:

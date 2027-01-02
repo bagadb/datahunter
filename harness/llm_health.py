@@ -13,19 +13,32 @@ from harness.clock import iso
 def _probe(base_url: str, api_key: str | None, timeout: float = 2.5) -> dict[str, Any]:
     url = base_url.rstrip("/") + "/models"
     headers = {"Authorization": f"Bearer {api_key or 'lm-studio'}"}
+    t0 = __import__("time").perf_counter()
     try:
         response = requests.get(url, headers=headers, timeout=timeout)
-        ok = response.status_code < 500
+        latency_ms = round((__import__("time").perf_counter() - t0) * 1000, 1)
         models = []
+        loaded = []
+        context_size = None
         if response.ok:
             payload = response.json() if response.content else {}
             for row in payload.get("data") or []:
                 if isinstance(row, dict) and row.get("id"):
                     models.append(row["id"])
+        native = _native_models(base_url, timeout)
+        if native:
+            loaded = native.get("loaded") or []
+            context_size = native.get("context_size")
+            if native.get("models"):
+                models = native["models"]
         return {
-            "reachable": ok and response.status_code != 404 or response.status_code == 200,
+            "reachable": response.status_code == 200,
             "status_code": response.status_code,
             "models": models[:12],
+            "loaded_models": loaded[:12],
+            "model_loaded": bool(loaded or models),
+            "context_size": context_size,
+            "latency_ms": latency_ms,
             "error": None if response.ok else f"HTTP {response.status_code}",
             "checked_at": iso(),
         }
@@ -34,9 +47,43 @@ def _probe(base_url: str, api_key: str | None, timeout: float = 2.5) -> dict[str
             "reachable": False,
             "status_code": None,
             "models": [],
+            "loaded_models": [],
+            "model_loaded": False,
+            "context_size": None,
+            "latency_ms": round((__import__("time").perf_counter() - t0) * 1000, 1),
             "error": str(exc),
             "checked_at": iso(),
         }
+
+
+def _native_models(base_url: str, timeout: float) -> dict[str, Any] | None:
+    root = base_url.rstrip("/")
+    if root.endswith("/v1"):
+        root = root[:-3]
+    try:
+        response = requests.get(root + "/api/v0/models", timeout=timeout)
+        if not response.ok:
+            return None
+        payload = response.json() if response.content else {}
+        rows = payload.get("data") or payload.get("models") or []
+        models = []
+        loaded = []
+        context_size = None
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            mid = row.get("id") or row.get("path") or row.get("model")
+            if mid:
+                models.append(mid)
+            state = str(row.get("state") or row.get("status") or "").lower()
+            if state in {"loaded", "idle", "ready"} or row.get("loaded") is True:
+                loaded.append(mid)
+            ctx = row.get("max_context_length") or row.get("loaded_context_length") or row.get("context_length")
+            if ctx and context_size is None:
+                context_size = ctx
+        return {"models": models, "loaded": loaded, "context_size": context_size}
+    except Exception:
+        return None
 
 
 def llm_status(report_cfg: dict[str, Any] | None = None) -> dict[str, Any]:

@@ -124,12 +124,18 @@ def publish_run(
         url = PAGES_URL
         detail = f"Built portal for {run['product']} {run['run_date']}."
         if dry_run or os.environ.get("DATAHUNTER_PUBLISH_DRY_RUN") == "1":
+            sha = None
+            try:
+                sha = (_git(root, ["rev-parse", "HEAD"], check=False).stdout or "").strip() or None
+            except Exception:
+                sha = None
             db.update_publish(
                 publish_id,
                 finished_at=iso(),
                 status="ok",
                 url=url,
                 detail=detail + " Dry run: git push was skipped.",
+                commit_sha=sha,
             )
             return {"ok": True, "url": url, "dry_run": True, "detail": detail, "publish_id": publish_id}
 
@@ -148,7 +154,15 @@ def publish_run(
         pushed = _git(root, ["push", remote, f"HEAD:{branch}"], check=False)
         if pushed.returncode != 0:
             raise PublishError((pushed.stderr or pushed.stdout or "git push failed").strip())
-        db.update_publish(publish_id, finished_at=iso(), status="ok", url=url, detail=detail + " Pushed to " + branch)
+        sha = (_git(root, ["rev-parse", "HEAD"], check=False).stdout or "").strip() or None
+        db.update_publish(
+            publish_id,
+            finished_at=iso(),
+            status="ok",
+            url=url,
+            detail=detail + " Pushed to " + branch,
+            commit_sha=sha,
+        )
         db.set("last_publish_at", iso())
         db.set("last_publish_url", url)
         return {"ok": True, "url": url, "dry_run": False, "detail": detail, "publish_id": publish_id}

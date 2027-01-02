@@ -53,6 +53,9 @@ def _run_payload(run: dict | None) -> dict | None:
         "generation_status": summary.get("generation_status"),
         "offline": summary.get("offline_fixtures"),
         "publish_gate": gate_publish(run),
+        "telemetry": summary.get("telemetry") or {},
+        "freshness_raw": summary.get("freshness") or {},
+        "git_sha": summary.get("git_sha"),
     }
 
 
@@ -125,6 +128,8 @@ def create_app(workdir: str | Path | None = None, start_scheduler: bool = True) 
             "heartbeat": db.get("last_heartbeat"),
             "llm": llm,
             "last_publish": db.latest_publish(),
+            "publishes": db.list_publishes(limit=20),
+            "schedule_events": db.list_schedule_events(limit=20),
             "pages_url": "https://datahunter.shreyasl.work",
             "products": products,
             "placeholders": {
@@ -149,6 +154,7 @@ def create_app(workdir: str | Path | None = None, start_scheduler: bool = True) 
             "events": db.list_schedule_events(product, 20),
             "next_run_at": nxt.isoformat() if nxt else None,
             "last_publish": db.latest_publish(product),
+            "publishes": db.list_publishes(product, 20),
             "llm": llm_status(cfg),
             "running_id": active_runs().get(product),
         })
