@@ -1,0 +1,6 @@
+port_id,port,locode,obs_date,cargo_t,cargo_baseline_t,cargo_vs_baseline_pct,cargo_ly_t,cargo_vs_ly_pct,teu,berthed,anchorage,occupancy_pct,berthing_lists,source,status
+paradip,Paradip,INPRT,2026-12-21,400414.0,389598.0,2.7761949496660554,512282.0,-21.837191234515362,n/a,9.0,11.0,56.25,n/a,https://www.paradipport.gov.in/uploads/2026/12/dtr2212.pdf,CONGESTED
+jnpa,JNPA,INNSA,2026-12-23,417433.01,n/a,n/a,n/a,n/a,35733.0,18.0,n/a,64.97,n/a,https://www.jnport.gov.in/uploads/content_manager/Daily_Status_20261223123010.pdf,NORMAL
+mangalore,New Mangalore,INNML,2026-12-23,51984.0,106603.0,-51.235893924185994,n/a,n/a,n/a,10.0,7.0,62.5,n/a,https://newmangaloreport.gov.in/sites/default/files/dailyvessel/23-12-2026.pdf,ELEVATED
+chennai,Chennai,INMAA,2026-12-21,18420.0,n/a,n/a,n/a,n/a,n/a,12.0,n/a,60.0,n/a,https://www.chennaiport.gov.in/api/static/default/vessel_report/pos.pdf,NORMAL
+deendayal,Deendayal,INIXY,2026-12-21,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,5.0,https://www.deendayalport.gov.in/api/berthing-status-page?populate=*,n/a

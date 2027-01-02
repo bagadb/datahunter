@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>India Port &amp; Trade Pulse · 2026-12-23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+<style>
+:root {
+  --ink:#141414; --muted:#5c6570; --line:#e6e1d8; --paper:#f7f5f1; --card:#fff;
+  --navy:#0f1c2e; --warn:#b42318; --watch:#b45309; --normal:#1f7a4d; --na:#6b7280;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:84px; }
+html,body { margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; }
+.num, td.r, .kpi b, table { font-variant-numeric: tabular-nums; }
+a { color:var(--navy); }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 22px 80px; }
+header.hero { background:var(--navy); color:#f4efe6; padding:36px 0 28px; }
+header.hero .wrap { padding-top:0; padding-bottom:0; }
+.kicker { letter-spacing:.14em; font-size:11px; text-transform:uppercase; color:#c9b89a; }
+h1 { font-family:"IBM Plex Serif", Georgia, serif; font-weight:600; font-size:34px; line-height:1.15; margin:10px 0 8px; }
+.sub { color:#d9d1c3; font-size:14px; }
+nav.jump { position:sticky; top:0; z-index:20; background:rgba(247,245,241,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); }
+nav.jump .wrap { display:flex; gap:18px; flex-wrap:wrap; padding:12px 22px; }
+nav.jump a { text-decoration:none; font-size:13px; color:var(--muted); }
+.meaning { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--navy);
+  padding:22px 24px 18px; margin:22px 0 8px; }
+.meaning .eyebrow { letter-spacing:.14em; text-transform:uppercase; font-size:11px; color:var(--muted); }
+.meaning h2 { font-family:"IBM Plex Serif", Georgia, serif; font-size:28px; line-height:1.2; margin:8px 0 10px; }
+.meaning .layman { font-size:16px; line-height:1.55; color:#2b3138; margin:0; max-width:68ch; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0; }
+.kpi { background:var(--card); border:1px solid var(--line); padding:16px 16px 14px; }
+.kpi b { display:block; font-size:28px; letter-spacing:-.03em; }
+.kpi span { color:var(--muted); font-size:12px; }
+.kpi.warn b { color:var(--warn); } .kpi.watch b { color:var(--watch); } .kpi.normal b { color:var(--normal); }
+section { margin:36px 0; scroll-margin-top:84px; }
+h2 { font-family:"IBM Plex Serif", Georgia, serif; font-size:22px; margin:0 0 12px; }
+.note { background:#fff; border-left:3px solid var(--watch); padding:12px 14px; color:#3f3a32; font-size:14px; margin:12px 0; }
+.takeaway { color:#3f3a32; font-size:14px; margin:8px 0 0; }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+input[type=search], select { border:1px solid var(--line); background:#fff; padding:8px 10px; font:inherit; min-width:180px; }
+#q { flex:1 1 280px; min-width:min(100%, 280px); }
+.table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; background:#fff; border:1px solid var(--line); }
+table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+th, td { padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+td.r, th.r { text-align:right; }
+td.endpoint { overflow-wrap:anywhere; }
+.swipe-hint { display:none; }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+.pill.warn { background:#f8e6e4; color:var(--warn); }
+.pill.watch { background:#f8ebd3; color:var(--watch); }
+.pill.normal { background:#e5f2ea; color:var(--normal); }
+.pill.na { background:#eee; color:var(--na); }
+.charts { display:grid; grid-template-columns:1fr; gap:18px; }
+.chart { background:#fff; border:1px solid var(--line); padding:8px; min-height:380px; }
+.fallback img { width:100%; height:auto; display:block; }
+details.drawer { background:#fff; border:1px solid var(--line); padding:12px 14px; margin:10px 0; }
+.downloads { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.dl { border:1px solid var(--line); background:#fff; padding:8px 12px; text-decoration:none; font-size:13px; }
+.muted { color:var(--muted); }
+footer { margin-top:48px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:800px) {
+  h1 { font-size:26px; }
+  .meaning { padding:18px 16px; }
+  .meaning h2 { font-size:22px; }
+  .kpis { grid-template-columns:1fr 1fr; }
+  .swipe-hint { display:block; color:var(--muted); font-size:12px; }
+  .chart { min-height:320px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Data Hunter · Trade intelligence</div>
+  <h1>India Port &amp; Trade Pulse</h1>
+  <div class="sub">2026-12-23 · 4 of 5 ports scored · missing values stay n/a</div>
+</div></header>
+<nav class="jump"><div class="wrap">
+  <a href="#coming">What's next</a>
+  <a href="#trends">Why these calls</a>
+  <a href="#track">Past track record</a>
+  <a href="#under">Under the hood</a>
+  <a href="#freshness">Freshness</a>
+</div></nav>
+<div class="wrap">
+  <section id="coming" class="meaning">
+    <div class="eyebrow">What's likely to happen next</div>
+    <h2>New Mangalore set to ease congestion</h2>
+    <p class="layman">Consumers may see slight delays in goods deliveries. Shipping companies will adjust schedules as New Mangalore clears queues. Overall trade flow is expected to improve soon.</p>
+  </section>
+  <section id="overview">
+    <div class="kpis">
+      <div class="kpi warn"><b class="num">0</b><span>Likely more congested next</span></div>
+      <div class="kpi normal"><b class="num">1</b><span>Likely easing / normal</span></div>
+      <div class="kpi watch"><b class="num">4</b><span>Watch / mixed</span></div>
+      <div class="kpi"><b class="num">33.3%</b><span>Past queue calls that were right · 3 of 9</span></div>
+    </div>
+    <div class='note'><b>Freshness caveat.</b> mangalore fell back to cached data. chennai fell back to cached data. deendayal fell back to cached data. grid_india fell back to cached data.</div>
+    <p class="swipe-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Port</th><th>What's likely next</th><th>Leading signal</th><th class="r">This port's past hit rate</th></tr></thead>
+        <tbody><tr data-name='Chennai'><td>Chennai</td><td><span class="pill watch">Watch / mixed</span></td><td>cargo 18,420 t; 12 ships at berth</td><td class='r'>n/a</td></tr><tr data-name='Deendayal'><td>Deendayal</td><td><span class="pill watch">Watch / mixed</span></td><td>not enough queue data for a directional call</td><td class='r'>n/a</td></tr><tr data-name='JNPA'><td>JNPA</td><td><span class="pill watch">Watch / mixed</span></td><td>cargo 417,433 t; cargo +36.7% vs previous print; 18 ships at berth</td><td class='r'>n/a</td></tr><tr data-name='New Mangalore'><td>New Mangalore</td><td><span class="pill normal">Likely easing / normal</span></td><td>7 ships waiting; queue -3 vs previous print; cargo 51,984 t; 10 ships at berth</td><td class='r'>25.0% (4 past calls)</td></tr><tr data-name='Paradip'><td>Paradip</td><td><span class="pill watch">Watch / mixed</span></td><td>11 ships waiting; queue -2 vs previous print; cargo 400,414 t; cargo +9.5% vs previous print; 9 ships at berth</td><td class='r'>40.0% (5 past calls)</td></tr></tbody>
+      </table>
+    </div>
+    <div class="downloads"><a class="dl" href="forward_calls.csv">Forward calls CSV</a><a class="dl" href="signals_and_backtest.json">Backtest JSON</a><a class="dl" href="port_pulse.csv">Port pulse CSV</a><a class="dl" href="port_history.csv">Port history CSV</a><a class="dl" href="trade_intelligence_report.pdf">Client PDF</a><a class="dl" href="summary.md">Markdown summary</a><a class="dl" href="run_summary.json">Run summary JSON</a></div>
+  </section>
+  <section id="trends">
+    <h2>The leading trends behind these calls</h2>
+    <p>The queue length and berth usage show how busy each port is, with cargo volumes indicating the scale of trade.</p>
+    <p>Shippers see possible delays where queues are growing, while easing queues mean faster loading. Industries dependent on coal, steel and other bulk goods will feel the timing of shipments, and households ultimately feel price changes from any slowdown or speed‑up in supply.</p>
+    <div class="charts">
+      <div>
+        <div class="chart" id="chart-anch"></div>
+        <p class="takeaway">A longer waiting line usually means ships, and the cargo on them, will take longer to get in.</p>
+      </div>
+      <div>
+        <div class="chart" id="chart-cargo"></div>
+        <p class="takeaway">This is how much cargo each port actually handled on the latest daily print.</p>
+      </div>
+      <div class="fallback">
+        <p class="muted">Chart images</p>
+        <img src='anchorage_queue.png' alt='Ships waiting outside each port'/>
+        <img src='cargo_throughput.png' alt='Cargo handled at each port'/>
+      </div>
+    </div>
+  </section>
+  <section id="track">
+    <h2>If this process ran in the past, would it have been right?</h2>
+    <p>The rule was right 3 times out of 9 calls, a hit rate of 33.3%, covering the period from 2026-12-14 to 2026-12-23.</p>
+    <p>We correctly predicted congestion in Mangalore on 2026-12-18, but missed the prediction for Mangalore on 2026-12-22.</p>
+    <p>The record is based on only nine next‑day pairs over a ten‑day span, so it may not reflect longer‑term performance.</p>
+    <p class="muted">Real window: 2026-12-14 to 2026-12-23.
+    Prints stored: 19. Scored next-day calls: 3 right of 9
+    (33.3%). Coal month: 2026-11.
+    Steel month: 2026-10. These monthly files are context only.</p>
+    <div class="chart" id="chart-hit"></div>
+    <p class="takeaway">Ports with more past next-day pairs have a more useful hit rate; a blank means there is not yet enough history.</p>
+    <h2 style="margin-top:24px">Past hits and misses</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Port</th><th>Decision date</th><th>What the rule called</th><th>Next print</th><th>Right or wrong</th></tr></thead>
+        <tbody><tr><td>Paradip</td><td>2026-12-16</td><td>Likely more congested / delays next</td><td>2026-12-17</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Paradip</td><td>2026-12-17</td><td>Likely more congested / delays next</td><td>2026-12-18</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Mangalore</td><td>2026-12-18</td><td>Likely more congested / delays next</td><td>2026-12-19</td><td><span class='pill normal'>Right</span></td></tr><tr><td>Paradip</td><td>2026-12-20</td><td>Likely more congested / delays next</td><td>2026-12-21</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Mangalore</td><td>2026-12-19</td><td>Likely more congested / delays next</td><td>2026-12-21</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Mangalore</td><td>2026-12-21</td><td>Likely easing / normal</td><td>2026-12-22</td><td><span class='pill warn'>Wrong</span></td></tr><tr><td>Mangalore</td><td>2026-12-22</td><td>Likely more congested / delays next</td><td>2026-12-23</td><td><span class='pill warn'>Wrong</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="under">
+    <h2>Under the hood</h2>
+    <p>These notes explain the technical measures in plain English before the full tables.</p>
+    <p><b>port pulse:</b> Port Pulse stands at 37.1 today.</p><p><b>turnaround:</b> Turnaround times are reflected by the number of ships at berth and waiting queues across ports.</p><p><b>anchorage:</b> Anchorage pressure is shown by ships waiting at each port, with New Mangalore having 7 ships waiting.</p><p><b>hit rate:</b> Hit rate is indicated by the cargo volumes compared to previous prints.</p><p><b>z score:</b> A z-score would compare today&#x27;s queue with a usual range; this report does not use a z-score.</p>
+    <ul><li>Chennai handled 18420 t of cargo with 12 ships at berth and is rated NORMAL.</li><li>JNPA processed 417433 t of cargo, a 36.7% increase, with 18 ships at berth and is rated NORMAL.</li><li>New Mangalore has 51984 t of cargo, 7 ships waiting, 10 ships at berth and is rated ELEVATED.</li></ul>
+    <p class="muted">Port Pulse index 37.1. 1 congested, 1 elevated, 2 normal, 1 n/a.</p>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search port"/>
+      <select id="sigf">
+        <option value="">All statuses</option>
+        <option>CONGESTED</option><option>ELEVATED</option><option>NORMAL</option><option>n/a</option>
+      </select>
+    </div>
+    <div class="table-scroll">
+      <table id="port-table">
+        <thead><tr>
+          <th>Port</th><th>Obs. date</th><th>Status</th>
+          <th class="r">Cargo t</th><th class="r">Vs baseline</th><th class="r">Ships waiting</th>
+          <th class="r">Berthed</th><th class="r">Berth use</th><th class="r">TEU</th>
+        </tr></thead>
+        <tbody><tr data-status='CONGESTED' data-name='Paradip'><td class='name'>Paradip</td><td>2026-12-21</td><td><span class="pill warn">CONGESTED</span></td><td class='r'><span class="num">400,414</span></td><td class='r'><span class="num">+2.8%</span></td><td class='r'><span class="num">11</span></td><td class='r'><span class="num">9</span></td><td class='r'><span class="num">56.2%</span></td><td class='r'><span class="num">n/a</span></td></tr><tr data-status='NORMAL' data-name='JNPA'><td class='name'>JNPA</td><td>2026-12-23</td><td><span class="pill normal">NORMAL</span></td><td class='r'><span class="num">417,433.0</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">18</span></td><td class='r'><span class="num">65.0%</span></td><td class='r'><span class="num">35,733</span></td></tr><tr data-status='ELEVATED' data-name='New Mangalore'><td class='name'>New Mangalore</td><td>2026-12-23</td><td><span class="pill watch">ELEVATED</span></td><td class='r'><span class="num">51,984</span></td><td class='r'><span class="num">-51.2%</span></td><td class='r'><span class="num">7</span></td><td class='r'><span class="num">10</span></td><td class='r'><span class="num">62.5%</span></td><td class='r'><span class="num">n/a</span></td></tr><tr data-status='NORMAL' data-name='Chennai'><td class='name'>Chennai</td><td>2026-12-21</td><td><span class="pill normal">NORMAL</span></td><td class='r'><span class="num">18,420</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">12</span></td><td class='r'><span class="num">60.0%</span></td><td class='r'><span class="num">n/a</span></td></tr><tr data-status='n/a' data-name='Deendayal'><td class='name'>Deendayal</td><td>2026-12-21</td><td><span class="pill na">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td><td class='r'><span class="num">n/a</span></td></tr></tbody>
+      </table>
+    </div>
+    <details class="drawer">
+      <summary>How the port board is scored</summary>
+      <p>A port is marked congested if at least 8 ships are waiting or berth use is at least 90%. It is elevated if at least 4 ships are waiting, berth use is at least 75%, or cargo is at least 15% below the prior baseline. Missing numbers stay n/a. JNPA does not publish a waiting-ship count, so that field stays n/a. Python computes every figure.</p>
+    </details>
+  </section>
+  <section id="freshness">
+    <h2>Freshness &amp; provenance</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Source</th><th>Last updated</th><th>Status</th><th>Endpoint</th></tr></thead>
+        <tbody><tr><td>paradip</td><td>2026-12-21</td><td>ok</td><td class='endpoint'>https://www.paradipport.gov.in/uploads/{yyyy}/{mm}/dtr{ddmm}.pdf</td></tr><tr><td>jnpa</td><td>2026-12-23</td><td>ok</td><td class='endpoint'>https://www.jnport.gov.in/page/daily-performance-report/L0RSb0dEcWVrQUxEM1VkaStJdG5xQT09</td></tr><tr><td>mangalore</td><td>2026-12-23</td><td>cached / stale</td><td class='endpoint'>https://newmangaloreport.gov.in/sites/default/files/dailyvessel/{dd}-{mm}-{yyyy}.pdf</td></tr><tr><td>chennai</td><td>2026-12-21</td><td>cached / stale</td><td class='endpoint'>https://api.chennaiport.gov.in/api/vessel-report-list</td></tr><tr><td>deendayal</td><td>2026-12-21</td><td>cached / stale</td><td class='endpoint'>https://www.deendayalport.gov.in/api/berthing-status-page?populate=*</td></tr><tr><td>coal</td><td>2026-11</td><td>ok</td><td class='endpoint'>https://coal.gov.in/public-information/monthly-statistics-at-glance</td></tr><tr><td>steel</td><td>2026-10</td><td>ok</td><td class='endpoint'>https://steel.gov.in/monthly-summary</td></tr><tr><td>grid_india</td><td>NLDC_PSP_2026-12-20.pdf</td><td>cached / stale</td><td class='endpoint'>https://webapi.grid-india.in/api/v1/file</td></tr><tr><td>trade_history</td><td>2026-12-23</td><td>ok</td><td class='endpoint'>/home/runner/work/datahunter/datahunter/baselines/trade_intelligence</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>Data Hunter · Figures adapted/derived; not official statistics; no endorsement. Missing = n/a.</footer>
+</div>
+<script>
+const DATA = {"ports": ["Paradip", "JNPA", "New Mangalore", "Chennai", "Deendayal"], "cargo": [400414.0, 417433.01, 51984.0, 18420.0, null], "anchorage": [11.0, null, 7.0, null, null], "status": ["CONGESTED", "NORMAL", "ELEVATED", "NORMAL", "n/a"], "per": [{"name": "paradip", "hit": 40.0}, {"name": "mangalore", "hit": 25.0}, {"name": "jnpa", "hit": null}, {"name": "chennai", "hit": null}, {"name": "deendayal", "hit": null}]};
+function drawCharts() {
+  if (!window.Plotly) {
+    document.querySelectorAll('.chart').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.fallback').forEach(el => el.style.display = 'block');
+    return;
+  }
+  document.querySelectorAll('.fallback').forEach(el => el.style.display = 'none');
+  const color = s => s === 'CONGESTED' ? '#b42318' : s === 'ELEVATED' ? '#b45309' : s === 'NORMAL' ? '#1f7a4d' : '#9ca3af';
+  const cargoY = DATA.ports.map((p,i) => DATA.cargo[i] == null ? 0 : DATA.cargo[i]);
+  const anchY = DATA.ports.map((p,i) => DATA.anchorage[i] == null ? 0 : DATA.anchorage[i]);
+  const narrow = window.innerWidth < 700;
+  const left = narrow ? 108 : 128;
+  Plotly.newPlot('chart-cargo', [{
+    type:'bar', orientation:'h', y:DATA.ports, x:cargoY,
+    marker:{color:DATA.status.map(color)},
+    text:DATA.cargo.map(v => v == null ? 'n/a' : v.toLocaleString()),
+    textposition:'outside', cliponaxis:false,
+    hovertemplate:'%{y}<br>%{text} t<extra></extra>'
+  }], {
+    margin:{l:left,r:72,t:48,b:44}, title:"Queue and cargo trends", paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{title:'Cargo handled, tonnes', automargin:true, gridcolor:'#eee', range:[0, Math.max(...cargoY) * 1.18 || 1]},
+    yaxis:{automargin:true},
+    font:{family:'IBM Plex Sans', size: narrow ? 11 : 12}, height: narrow ? 340 : 380
+  }, {displayModeBar:false, responsive:true});
+  Plotly.newPlot('chart-anch', [{
+    type:'bar', orientation:'h', y:DATA.ports, x:anchY,
+    marker:{color:DATA.status.map(color)},
+    text:DATA.anchorage.map(v => v == null ? 'n/a' : String(v)),
+    textposition:'outside', cliponaxis:false,
+    hovertemplate:'%{y}<br>%{text} waiting<extra></extra>'
+  }], {
+    margin:{l:left,r:48,t:48,b:44}, title:'How many ships are waiting outside each port', paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{title:'Ships waiting', automargin:true, gridcolor:'#eee', range:[0, Math.max(...anchY, 1) * 1.25]},
+    yaxis:{automargin:true},
+    font:{family:'IBM Plex Sans', size: narrow ? 11 : 12}, height: narrow ? 340 : 380
+  }, {displayModeBar:false, responsive:true});
+  const hits = DATA.per.filter(d => d.hit !== null && d.hit !== undefined);
+  Plotly.newPlot('chart-hit', [{
+    type:'bar', orientation:'h', y: hits.map(d => d.name), x: hits.map(d => d.hit),
+    marker:{color:'#1f4e79'},
+    hovertemplate:'%{y} %{x:.1f}% right<extra></extra>'
+  }], {
+    margin:{l:left,r:24,t:48,b:44}, title:"Recent call performance",
+    paper_bgcolor:'#fff', plot_bgcolor:'#fff',
+    xaxis:{title:'Share of past queue calls that were right (%)', range:[0,100], gridcolor:'#eee'},
+    yaxis:{automargin:true},
+    font:{family:'IBM Plex Sans', size: narrow ? 11 : 12}, height: 280
+  }, {displayModeBar:false, responsive:true});
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(drawCharts, 50));
+} else {
+  setTimeout(drawCharts, 50);
+}
+window.addEventListener('load', () => setTimeout(drawCharts, 80));
+function applyFilter() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const sig = document.getElementById('sigf').value;
+  document.querySelectorAll('#port-table tbody tr').forEach(tr => {
+    const okQ = !q || tr.dataset.name.toLowerCase().includes(q);
+    const okS = !sig || tr.dataset.status === sig;
+    tr.style.display = okQ && okS ? '' : 'none';
+  });
+}
+document.getElementById('q').addEventListener('input', applyFilter);
+document.getElementById('sigf').addEventListener('change', applyFilter);
+</script>
+</body>
+</html>
