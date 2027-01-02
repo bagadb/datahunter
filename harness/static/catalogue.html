@@ -12,7 +12,7 @@
   --navy: #111C2D;
   --navy-deep: #0B1320;
   --navy-soft: #182740;
-  --pink: #FF5484;
+  --pink: #1A2740;
   --pink-hover: #D82A62;
   --pink-light: #FF85A8;
   --pink-tint: rgba(255, 84, 132, 0.10);
@@ -94,7 +94,7 @@ a:hover { text-decoration: underline; }
 .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 40px; height: 40px; border-radius: 10px; background: var(--pink); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 14px rgba(255, 84, 132, 0.4); }
-.brand-mark span:nth-child(1) { background: #FF5484; }
+.brand-mark span:nth-child(1) { background: #1A2740; }
 .brand-mark span:nth-child(2) { background: #FFFFFF; }
 .brand-mark span:nth-child(3) { background: #111C2D; }
 .brand-mark span:nth-child(4) { background: #FF85A8; }
@@ -315,9 +315,62 @@ mark { background: rgba(255, 84, 132, 0.24); color: inherit; border-radius: 3px;
   .search-box { flex: 1 1 100%; }
 }
 </style>
+<style id="harness-retheme">
+:root {
+  --pink: #1A2740;
+  --pink-hover: #111C2D;
+  --pink-light: #D5DCE4;
+  --pink-tint: rgba(17, 28, 45, 0.06);
+  --pink-border: #C9D1DB;
+  --shadow-sm: 0 1px 2px rgba(17, 28, 45, 0.04);
+  --shadow-md: 0 1px 2px rgba(17, 28, 45, 0.04);
+  --shadow-lg: 0 2px 8px rgba(17, 28, 45, 0.08);
+}
+[data-theme="dark"] {
+  --pink: #D6DEE8;
+  --pink-hover: #F1F5F9;
+  --pink-light: #D6DEE8;
+  --pink-tint: rgba(214, 222, 232, 0.08);
+  --pink-border: #33445C;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+.hero { background: #111C2D; border-bottom: 1px solid #1C2A40; }
+.hero-checker, .hero-glow { display: none; }
+.brand-mark { box-shadow: none; border: 1px solid #2A3B55; background: #111C2D; }
+.brand-mark span:nth-child(1) { background: #F4F6F8; }
+.brand-mark span:nth-child(2) { background: #8FA0B5; }
+.brand-mark span:nth-child(3) { background: #1A2740; }
+.brand-mark span:nth-child(4) { background: #D5DCE4; }
+.brand-title span { color: #D5DCE4; }
+.btn-pink { background: #111C2D; color: #fff; border-color: #111C2D; box-shadow: none; }
+.btn-pink:hover { background: #1A2740; transform: none; color: #fff; }
+.hero .btn-pink { background: #fff; color: #111C2D; border-color: #fff; }
+.hero .btn-pink:hover { background: #E8EDF2; color: #111C2D; }
+[data-theme="dark"] .btn-pink { background: #E8EDF2; color: #111C2D; border-color: #E8EDF2; }
+.kpi-card:hover { transform: none; border-color: #3A4C66; }
+.kpi-card.active { background: #1A2740; border-color: #8FA0B5; }
+.col-pill.active, .chip.active, .page-btn.active, .view-btn.active { background: #111C2D; border-color: #111C2D; color: #fff; }
+[data-theme="dark"] .col-pill.active,
+[data-theme="dark"] .chip.active,
+[data-theme="dark"] .page-btn.active,
+[data-theme="dark"] .view-btn.active { background: #E8EDF2; border-color: #E8EDF2; color: #111C2D; }
+.search-input:focus { border-color: #8FA0B5; box-shadow: none; }
+.source-card:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+.source-card.shortlisted { border-top: 1px solid var(--border); }
+.drawer { box-shadow: var(--shadow-lg); }
+.drawer-head { border-bottom: 1px solid #1C2A40; }
+.drawer-close:hover { background: #1A2740; }
+.site-footer { border-top: 1px solid #1C2A40; }
+.compare-tray { border-color: #3A4C66; box-shadow: var(--shadow-sm); }
+.switch input:checked + .slider { background: #111C2D; }
+[data-theme="dark"] .switch input:checked + .slider { background: #8FA0B5; }
+.range-fill { background: #8FA0B5; }
+</style>
 </head>
 <body>
-<div style="background:#111C2D;color:#fff;border-bottom:3px solid #FF5484;padding:8px 14px;font:600 12px Poppins,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+<div style="background:#111C2D;color:#fff;border-bottom:1px solid #1C2A40;padding:8px 14px;font:600 12px Poppins,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;">
   <a href="/" style="color:#fff;text-decoration:none;">← Harness Reports</a>
   <span style="color:#CBD5E1;font-weight:500;">Catalogue · Lab and manual sync come later</span>
 </div>
@@ -713,7 +766,7 @@ mark { background: rgba(255, 84, 132, 0.24); color: inherit; border-radius: 3px;
   }
 
   function scoreColor(sc) {
-    if (sc >= 8) return "#FF5484";
+    if (sc >= 8) return "#1A2740";
     if (sc >= 6) return "#0D9473";
     if (sc >= 4) return "#3A6EA5";
     return "#94A3B8";
@@ -826,7 +879,7 @@ mark { background: rgba(255, 84, 132, 0.24); color: inherit; border-radius: 3px;
       var w = Math.max(2, Math.round((n / regMax) * 155));
       var active = state.regions.indexOf(r) !== -1;
       var dimmed = state.regions.length > 0 && !active;
-      var fill = active ? "#FF5484" : (r === "India" ? "#1E3A5F" : "#4A6484");
+      var fill = active ? "#1A2740" : (r === "India" ? "#1E3A5F" : "#4A6484");
       svgR += "<g class=\"bar-row" + (dimmed ? " dimmed" : "") + "\" data-chart=\"region\" data-val=\"" + escHtml(r) + "\">" +
         "<text x=\"0\" y=\"" + (y + 13) + "\" class=\"bar-label\">" + (REGION_FLAGS[r] || "") + " " + escHtml(r) + "</text>" +
         "<rect x=\"74\" y=\"" + (y + 3) + "\" width=\"" + w + "\" height=\"13\" rx=\"4\" fill=\"" + fill + "\" class=\"bar-fill\"/>" +
@@ -847,7 +900,7 @@ mark { background: rgba(255, 84, 132, 0.24); color: inherit; border-radius: 3px;
       var active = state.doms.indexOf(d) !== -1;
       var dimmed = state.doms.length > 0 && !active;
       var shortName = d.length > 18 ? d.slice(0, 17) + "…" : d;
-      var fill = active ? "#FF5484" : "#2D4B73";
+      var fill = active ? "#1A2740" : "#2D4B73";
       svgD += "<g class=\"bar-row" + (dimmed ? " dimmed" : "") + "\" data-chart=\"dom\" data-val=\"" + escHtml(d) + "\">" +
         "<title>" + escHtml(d) + ": " + n + "</title>" +
         "<text x=\"0\" y=\"" + (y + 12) + "\" class=\"bar-label\">" + escHtml(shortName) + "</text>" +
@@ -895,12 +948,12 @@ mark { background: rgba(255, 84, 132, 0.24); color: inherit; border-radius: 3px;
       var hs = scShort[sc] ? Math.max(3, Math.round((scShort[sc] / scMax) * 98)) : 0;
       var inRange = sc >= state.minScore && sc <= state.maxScore;
       var isExact = state.minScore === sc && state.maxScore === sc;
-      var fill = isExact ? "#FF5484" : (inRange ? "#2B4A73" : "#CBD5E1");
+      var fill = isExact ? "#1A2740" : (inRange ? "#2B4A73" : "#CBD5E1");
       svgS += "<g class=\"bar-row" + (inRange ? "" : " dimmed") + "\" data-chart=\"score\" data-val=\"" + sc + "\">" +
         "<title>Score " + sc + ": " + scTot[sc] + " sources (" + scShort[sc] + " shortlisted)</title>" +
         "<text x=\"" + (x + 11) + "\" y=\"" + (116 - h - 4) + "\" text-anchor=\"middle\" class=\"bar-val\" style=\"font-size:9.5px;\">" + scTot[sc] + "</text>" +
         "<rect x=\"" + x + "\" y=\"" + (116 - h) + "\" width=\"22\" height=\"" + h + "\" rx=\"4\" fill=\"" + fill + "\" class=\"bar-fill\"/>" +
-        (hs ? "<rect x=\"" + x + "\" y=\"" + (116 - hs) + "\" width=\"22\" height=\"" + hs + "\" rx=\"4\" fill=\"#FF5484\"/>" : "") +
+        (hs ? "<rect x=\"" + x + "\" y=\"" + (116 - hs) + "\" width=\"22\" height=\"" + hs + "\" rx=\"4\" fill=\"#1A2740\"/>" : "") +
         "<text x=\"" + (x + 11) + "\" y=\"133\" text-anchor=\"middle\" class=\"bar-label\" style=\"font-weight:700;\">" + sc + "</text></g>";
     }
     svgS += "</svg>";

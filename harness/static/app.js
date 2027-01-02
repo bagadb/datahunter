@@ -86,7 +86,7 @@ function reportCard(p) {
     </div>
     <div class="why">${why}${p.last_skip ? " Last skip: " + p.last_skip.reason + " at " + fmt(p.last_skip.recorded_at) : ""}</div>
     <div class="row" style="margin-top:12px">
-      <button class="btn btn-pink" data-run="${p.id}">Run now</button>
+      <button class="btn btn-primary" data-run="${p.id}">Run now</button>
       <button class="btn btn-ghost" data-open="${p.id}">Open report</button>
     </div>
   </article>`;
@@ -132,7 +132,7 @@ function renderDetail() {
         <div class="muted">Next scheduled run: ${d.next_run_at ? fmt(d.next_run_at) : "schedule off"} · Last publish: ${d.last_publish ? fmt(d.last_publish.finished_at) + " · " + d.last_publish.status : "never"}</div>
       </div>
       <div class="row">
-        <button class="btn btn-pink" id="btnRun">Run now</button>
+        <button class="btn btn-primary" id="btnRun">Run now</button>
       </div>
     </div>
     <div class="why">${(d.llm.primary && d.llm.primary.reachable) ? "LM Studio is reachable." : "LM Studio is not reachable. Commentary uses Groq if a key is set, otherwise the deterministic fallback."}</div>
@@ -160,7 +160,7 @@ function renderDetail() {
         <div class="row" style="margin-top:12px">
           <button class="btn btn-ghost" id="btnApprove" ${run.status === "ok" ? "" : "disabled"}>Approve</button>
           <button class="btn btn-ghost" id="btnReject">Reject</button>
-          <button class="btn btn-pink" id="btnPublish" ${run.publish_gate.ok ? "" : "disabled"}>Publish now</button>
+          <button class="btn btn-primary" id="btnPublish" ${run.publish_gate.ok ? "" : "disabled"}>Publish now</button>
         </div>
       </div>
       ${sectionTable(run)}
@@ -202,7 +202,7 @@ function renderDetail() {
       <div class="field"><label>LLM base URL</label><input id="cfgUrl" value="${cfg.llm_base_url}"></div>
       <div class="field"><label>LLM model</label><input id="cfgModel" value="${cfg.llm_model}"></div>
       <label class="toggle-row"><span>Groq fallback</span><span class="switch"><input type="checkbox" id="cfgFb" ${cfg.llm_fallback_enabled ? "checked" : ""}><span class="slider"></span></span></label>
-      <button class="btn btn-pink" id="btnSave">Save configuration</button>
+      <button class="btn btn-primary" id="btnSave">Save configuration</button>
       <div class="why">Saved on this PC in data/harness/harness.sqlite. The next run uses these settings.</div>
     </div>`;
     $("cfgProv").value = cfg.llm_provider;
