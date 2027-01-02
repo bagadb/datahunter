@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "n_checks": 26,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "five configured ports present",
+      "ok": true,
+      "detail": "rows=5",
+      "severity": "error"
+    },
+    {
+      "name": "status values are allowed",
+      "ok": true,
+      "detail": "['CONGESTED', 'NORMAL', 'n/a']",
+      "severity": "error"
+    },
+    {
+      "name": "missing cargo is NaN not zero-filled",
+      "ok": true,
+      "detail": "zero cargo only allowed when a source printed zero",
+      "severity": "error"
+    },
+    {
+      "name": "five ports in analysis table",
+      "ok": true,
+      "detail": "rows=5",
+      "severity": "error"
+    },
+    {
+      "name": "status vocabulary",
+      "ok": true,
+      "detail": "['CONGESTED', 'NORMAL', 'n/a']",
+      "severity": "error"
+    },
+    {
+      "name": "n/a ports do not invent cargo",
+      "ok": true,
+      "detail": "status n/a is allowed when operational metrics are missing",
+      "severity": "error"
+    },
+    {
+      "name": "pulse index within 0-100",
+      "ok": true,
+      "detail": "44.574480392558044",
+      "severity": "error"
+    },
+    {
+      "name": "port_pulse.csv written",
+      "ok": true,
+      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-24/port_pulse.csv",
+      "severity": "error"
+    },
+    {
+      "name": "published CSV keeps n/a for missing cargo",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "JNPA anchorage published as n/a",
+      "ok": true,
+      "detail": "n/a",
+      "severity": "error"
+    },
+    {
+      "name": "Paradip cargo matches archived PDF",
+      "ok": true,
+      "detail": "pdf=540763 table=540763.0",
+      "severity": "error"
+    },
+    {
+      "name": "Paradip anchorage matches archived PDF",
+      "ok": true,
+      "detail": "pdf=9 table=9.0",
+      "severity": "error"
+    },
+    {
+      "name": "JNPA cargo matches archived PDF",
+      "ok": true,
+      "detail": "pdf=227760.91 table=227760.91",
+      "severity": "error"
+    },
+    {
+      "name": "Mangalore anchorage matches archived PDF",
+      "ok": true,
+      "detail": "pdf=8 table=8.0",
+      "severity": "error"
+    },
+    {
+      "name": "run_summary stub exists",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "summary pulse matches analysis",
+      "ok": true,
+      "detail": "44.6",
+      "severity": "error"
+    },
+    {
+      "name": "client PDF exists",
+      "ok": true,
+      "detail": "/home/runner/work/datahunter/datahunter/output/trade_intelligence/2026-12-24/trade_intelligence_report.pdf",
+      "severity": "error"
+    },
+    {
+      "name": "client PDF licence footer",
+      "ok": true,
+      "detail": "                                                                                                                    Page 3\n\nFigures adapted/derived from official port and ministry publications; not official statistics; no endorsement by the port authorities, the Ministry of Coal, the Ministry of Steel,\nGrid-India or the Government of India. Missing ports and metrics are n/a and are never filled.\n\f",
+      "severity": "error"
+    },
+    {
+      "name": "client PDF does not print None or nan",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "csv pack exists",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "HTML brief exists",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "Markdown summary exists",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "HTML uses tabular numerals",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "HTML marks missing values n/a",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "Markdown marks missing values n/a",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "daily PDF snapshots archived",
+      "ok": true,
+      "detail": "archived=17",
+      "severity": "error"
+    }
+  ]
+}
